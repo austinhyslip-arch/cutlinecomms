@@ -46,3 +46,12 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 - `public/images/og.jpg` is the 1200x630 social preview image.
 - Case studies live in `src/data/cases.js` and render on `/work/` (short) and `/work/[slug]/` (full).
 - Industry pages live in `src/data/industries.js` and render at `/industries/[slug]/`.
+
+## Tracking and legal pages
+
+- `src/layouts/Base.astro` loads the Google tag (GTM-TTTKVXF4) and Microsoft Clarity (zt4hd0hxdc) in the head, as
+  `is:inline` scripts so Astro leaves them alone.
+- `/privacy/`, `/accessibility/` and `/terms/` share `src/components/LegalPage.astro`. Their "last updated" dates live in
+  `src/data/legal.js`. If a tracking script, host or form is added or removed, update the privacy page and its date.
+- The homepage ticker has a pause button for keyboard and touch users. The accessibility statement mentions it, so
+  keep it.

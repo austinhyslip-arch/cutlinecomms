@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import { site, nav } from '../data/site.js';
 import { industries } from '../data/industries.js';
+import { legalLinks } from '../data/legal.js';
 
 const year = new Date().getFullYear();
 ---
@@ -24,7 +25,12 @@ const year = new Date().getFullYear();
         {industries.map((ind) => <li><a href={`/industries/${ind.slug}/`}>{ind.name}</a></li>)}
         <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
       </ul>
-      <p>© {year} {site.name}. {site.location}.</p>
+      <div class="site-footer__legal">
+        <p>© {year} {site.name}. {site.location}</p>
+        <ul aria-label="Legal">
+          {legalLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
     </div>
   </div>
 </footer>
@@ -95,6 +101,17 @@ const year = new Date().getFullYear();
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+  }
+
+  .site-footer__legal p {
+    margin: 0;
   }
 
   .site-footer__bottom a {

@@ -1,0 +1,109 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site.js';
+import { legalUpdated } from '../data/legal.js';
+---
+
+<LegalPage
+  title="Privacy Policy | Cutline Communications"
+  description="How the Cutline Communications website handles your information, including the analytics tools it uses and how to reach Austin Hyslip with privacy questions."
+  heading="Privacy policy"
+  path="/privacy/"
+  updated={legalUpdated.privacy}
+>
+  <div class="legal__short">
+    <h2>The short version</h2>
+    <p>
+      This site has no forms or accounts, so I only get your personal details if you choose to email me. I use two
+      analytics tools to see how people use the site. I don't sell your information or use it for ads.
+    </p>
+  </div>
+
+  <h2>Who I am</h2>
+  <p>
+    This website belongs to {site.name}, a communications consultancy run by {site.owner}. When this policy says "I" or
+    "me," it means me. If you have a question about your information, email me at
+    {' '}<a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>What I collect when you email me</h2>
+  <p>
+    If you write to me, I get your name and email address along with whatever you put in your message. I use that to
+    reply and to talk about working together. I keep those emails for as long as they're useful for our work or my
+    records. If you'd like me to delete them, just ask.
+  </p>
+
+  <h2>Analytics on this site</h2>
+  <p>
+    I use two tools to understand which pages people read and where the site could be clearer. Both of them use cookies
+    and similar technology. Neither one tells me who you are by name.
+  </p>
+  <ul>
+    <li>
+      <strong>Google Analytics</strong>, loaded through Google Tag Manager, counts visits and shows me things like which
+      pages get read and roughly where visitors come from. Google's
+      {' '}<a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">page on how it uses data from sites that use its services</a>{' '}
+      explains more.
+    </li>
+    <li>
+      <strong>Microsoft Clarity</strong> shows how people move around a page, including clicks and scrolling, through
+      heatmaps and session recordings. The data is collected with first and third party cookies and is shared with
+      Microsoft, which may use it under its own terms. You can read how Microsoft collects and uses data in the
+      {' '}<a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener" target="_blank">Microsoft Privacy Statement</a>.
+    </li>
+  </ul>
+  <p>
+    These tools collect details like your IP address and device type, plus which pages you visit and for how long. Google and Microsoft keep this data for a limited time under their own retention settings.
+  </p>
+
+  <h2>Hosting</h2>
+  <p>
+    The site is hosted on Cloudflare. Like any web host, Cloudflare handles basic technical information about each
+    visit, such as your IP address, so it can deliver pages and protect the site from attacks. You can read the
+    {' '}<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare Privacy Policy</a>{' '}
+    for details.
+  </p>
+
+  <h2>What I don't do</h2>
+  <p>
+    I don't sell or rent your information. I don't share it with anyone for advertising. The only places it goes are
+    the services named on this page, which help me run the site.
+  </p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>You can block or delete cookies in your browser settings. The site works fine without them.</li>
+    <li>
+      You can stop Google Analytics from collecting your visits with Google's
+      {' '}<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">opt-out browser add-on</a>.
+    </li>
+    <li>Ad and tracker blockers will also stop both analytics tools from loading.</li>
+    <li>
+      You can ask me what information I have from you, and ask me to correct or delete it. Email
+      {' '}<a href={`mailto:${site.email}`}>{site.email}</a> and I'll take care of it.
+    </li>
+  </ul>
+  <p>
+    Some browsers send a "Do Not Track" signal. There's no shared standard for how sites should respond to it, so this
+    site doesn't change its behavior when it sees one. The choices above are the reliable way to opt out.
+  </p>
+
+  <h2>Visitors outside the U.S.</h2>
+  <p>
+    I'm based in the United States, and the services this site uses may process data in the U.S. and other countries.
+    If you live somewhere with privacy laws that give you specific rights, such as the right to access or erase your
+    data, email me and I'll help however I can.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This site is meant for businesses. It isn't directed at children under 13, and I don't knowingly collect
+    information from them.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If I change how the site handles information, I'll update this page and the date at the top. If you have any
+    question about it, email me at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>

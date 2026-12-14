@@ -1,0 +1,60 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site.js';
+import { legalUpdated } from '../data/legal.js';
+---
+
+<LegalPage
+  title="Accessibility Statement | Cutline Communications"
+  description="How the Cutline Communications website is built to be accessible, what limits are known and how to report a problem."
+  heading="Accessibility statement"
+  path="/accessibility/"
+  updated={legalUpdated.accessibility}
+>
+  <div class="legal__short">
+    <h2>The short version</h2>
+    <p>
+      I want everyone to be able to use this site. I've built it to meet the Web Content Accessibility Guidelines (WCAG)
+      2.2 at level AA. If something gets in your way, please email me and I'll fix it.
+    </p>
+  </div>
+
+  <h2>What I've done</h2>
+  <ul>
+    <li>Pages use proper headings and landmarks so screen readers can move through them easily.</li>
+    <li>Everything works with a keyboard, and you can always see where focus is.</li>
+    <li>Text and background colors are chosen to meet AA contrast levels.</li>
+    <li>Images have text descriptions, and purely decorative ones are hidden from screen readers.</li>
+    <li>The site works on small phone screens and at 200 percent zoom without scrolling sideways.</li>
+    <li>
+      If your device is set to reduce motion, the site turns off its animations. The scrolling text on the homepage also
+      has a pause button.
+    </li>
+  </ul>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>
+      Some work samples show screenshots of websites and documents I made for clients. Each one has a short
+      description, but the screenshot itself isn't a full text version of the page. I'm happy to send the text if that
+      helps.
+    </li>
+    <li>
+      Links to client websites and news stories go to sites I don't control, so I can't promise how accessible they
+      are.
+    </li>
+  </ul>
+
+  <h2>Tell me about a problem</h2>
+  <p>
+    If you run into a barrier, email me at <a href={`mailto:${site.email}`}>{site.email}</a>. Let me know which page
+    you were on and what happened. I usually reply within a couple of business days, and I can send any information
+    from the site in another format if you need it.
+  </p>
+
+  <h2>How I check</h2>
+  <p>
+    I test the site with a keyboard and at different screen sizes and zoom levels, and I check color contrast against
+    the WCAG guidelines. I review it again whenever I add new pages.
+  </p>
+</LegalPage>

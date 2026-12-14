@@ -1,0 +1,72 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site.js';
+import { legalUpdated } from '../data/legal.js';
+---
+
+<LegalPage
+  title="Terms of Use | Cutline Communications"
+  description="The terms for using the Cutline Communications website, including how prices and work samples on the site should be read."
+  heading="Terms of use"
+  path="/terms/"
+  updated={legalUpdated.terms}
+>
+  <div class="legal__short">
+    <h2>The short version</h2>
+    <p>
+      This site is here to show what I do and how to reach me. Prices on it are starting points, and the client work
+      belongs to the clients. Any project we take on together is covered by its own written agreement.
+    </p>
+  </div>
+
+  <h2>Using this site</h2>
+  <p>
+    By using this site you agree to these terms. If you don't agree, please don't use it. {site.name} is run by
+    {' '}{site.owner}, and "I" or "me" on this page means me.
+  </p>
+
+  <h2>Prices and services</h2>
+  <p>
+    The prices on this site are starting prices. They aren't an offer or a quote. Your final price depends on what we
+    learn on a first call and how much the work involves, and you'll get a written quote before anything starts. I can
+    update prices and services at any time.
+  </p>
+
+  <h2>No working relationship yet</h2>
+  <p>
+    Reading this site or sending me an email doesn't make us client and consultant. That starts when we both sign a
+    written agreement. Anything on this site is general information about my work, not advice for your specific
+    situation.
+  </p>
+
+  <h2>Work samples and other people's names</h2>
+  <p>
+    Work samples on this site were made for clients and employers, and they're shown here as examples of my work. The
+    company names and logos in them belong to their owners. Showing them doesn't mean those companies
+    endorse this site.
+  </p>
+
+  <h2>My content</h2>
+  <p>
+    The words and design on this site belong to me unless noted otherwise. You're welcome to share links to it.
+    Please ask before copying or republishing anything.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    This site links out to client websites and news stories. I don't control those sites and I'm not
+    responsible for what's on them.
+  </p>
+
+  <h2>No guarantees</h2>
+  <p>
+    I work to keep this site accurate and running, but it's provided as is. I can't promise it will always be available
+    or free of mistakes, and to the extent the law allows, I'm not liable for any loss that comes from using it.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    I may update these terms from time to time. The date at the top shows when they last changed. Questions are always
+    welcome at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>
