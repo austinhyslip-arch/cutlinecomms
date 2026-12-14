@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { site, nav } from '../data/site.js';
+import { industries } from '../data/industries.js';
 
 const year = new Date().getFullYear();
 ---
@@ -20,6 +21,7 @@ const year = new Date().getFullYear();
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li><a href="/contact/">Contact</a></li>
+        {industries.map((ind) => <li><a href={`/industries/${ind.slug}/`}>{ind.name}</a></li>)}
         <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
       </ul>
       <p>© {year} {site.name}. {site.location}.</p>

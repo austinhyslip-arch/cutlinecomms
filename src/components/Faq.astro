@@ -1,0 +1,162 @@
+---
+// Question and answer list. Also outputs FAQPage structured data so search engines and AI tools can read it.
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+  paper?: boolean;
+}
+const { items, title = 'Questions people ask', paper = false } = Astro.props;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.q,
+    acceptedAnswer: { '@type': 'Answer', text: i.a },
+  })),
+});
+---
+
+<section class:list={['section', 'faq', { 'section--paper': paper }]} id="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__head" data-reveal>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="display-m">{title}</h2>
+    </div>
+    <div class="faq__list">
+      {
+        items.map((i, n) => (
+          <details class="faq__item" open={n === 0} data-reveal style={`--delay: ${n * 0.04}s`}>
+            <summary>
+              <h3>{i.q}</h3>
+              <span class="faq__icon" aria-hidden="true" />
+            </summary>
+            <p>{i.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={jsonLd} />
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 960px) {
+    .faq__grid {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+    }
+
+    .faq__head {
+      position: sticky;
+      inset-block-start: 120px;
+      align-self: start;
+    }
+  }
+
+  .faq__head {
+    display: grid;
+    gap: 20px;
+  }
+
+  .faq__list {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .section--paper .faq__list,
+  .section--paper .faq__item {
+    border-color: var(--line-dark);
+  }
+
+  .faq__item {
+    border-block-end: 1px solid var(--line);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item h3 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    transition: color 0.3s;
+  }
+
+  .faq__item summary:hover h3 {
+    color: var(--red);
+  }
+
+  .section--paper .faq__item summary:hover h3 {
+    color: var(--red-deep);
+  }
+
+  .faq__icon {
+    position: relative;
+    flex-shrink: 0;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    transition:
+      transform 0.4s var(--ease),
+      background 0.3s;
+  }
+
+  .section--paper .faq__icon {
+    box-shadow: inset 0 0 0 1.5px var(--line-dark);
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    inline-size: 14px;
+    block-size: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .faq__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .faq__item[open] .faq__icon {
+    background: var(--red);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .faq__item[open] .faq__icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .faq__item p {
+    padding-block-end: 28px;
+    max-inline-size: 62ch;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+
+  .section--paper .faq__item p {
+    color: var(--muted-dark);
+  }
+</style>

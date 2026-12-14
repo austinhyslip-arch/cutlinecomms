@@ -1,0 +1,362 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { pricing, rates, money } from '../data/pricing.js';
+import { pricingFaq } from '../data/faq.js';
+
+const origin = Astro.site.href.replace(/\/$/, '');
+
+// Every offer as structured data, so search engines and AI tools can read the starting prices.
+const schema = [
+  {
+    '@type': 'OfferCatalog',
+    '@id': `${origin}/pricing/#catalog`,
+    name: 'Cutline Communications pricing',
+    url: `${origin}/pricing/`,
+    provider: { '@id': `${origin}/#org` },
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        name: 'Hourly consulting',
+        priceCurrency: 'USD',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: rates.hourly,
+          priceCurrency: 'USD',
+          unitText: 'hour',
+        },
+        seller: { '@id': `${origin}/#org` },
+      },
+      {
+        '@type': 'Offer',
+        name: '60-minute strategy call',
+        price: rates.call,
+        priceCurrency: 'USD',
+        seller: { '@id': `${origin}/#org` },
+      },
+      ...pricing.flatMap((cat) =>
+        cat.items.map((item) => ({
+          '@type': 'Offer',
+          name: item.name,
+          description: item.body,
+          url: `${origin}/pricing/#${item.id}`,
+          category: cat.title,
+          priceCurrency: 'USD',
+          priceSpecification: {
+            '@type': item.unit ? 'UnitPriceSpecification' : 'PriceSpecification',
+            minPrice: item.price,
+            priceCurrency: 'USD',
+            ...(item.unit ? { unitText: item.unit } : {}),
+          },
+          itemOffered: {
+            '@type': 'Service',
+            name: item.name,
+            provider: { '@id': `${origin}/#org` },
+          },
+          seller: { '@id': `${origin}/#org` },
+        })),
+      ),
+    ],
+  },
+];
+---
+
+<Base
+  title="Communications Consultant Pricing and Rates | Cutline Communications"
+  description="Published prices for every Cutline Communications service. A press release starts at $750 and a new website with messaging at $11,000. The hourly rate is $200."
+  schema={schema}
+  breadcrumbs={[{ name: 'Pricing', path: '/pricing/' }]}
+>
+  <PageHero>
+    <Fragment slot="title">Prices, out in the <span class="serif red">open.</span></Fragment>
+    <p>
+      Most agencies and consultants don't publish their prices. I'd rather you know up front. Every price here is a starting
+      point, and I'll confirm the exact number after a short call about your project.
+    </p>
+  </PageHero>
+
+  <section class="basics wrap" aria-label="Rates">
+    <div class="basic" data-reveal>
+      <span class="basic__label">Hourly rate</span>
+      <span class="basic__price">{money(rates.hourly)}<small>/hour</small></span>
+      <span class="basic__note">For advisory work and anything that doesn't fit a package.</span>
+    </div>
+    <div class="basic basic--red" data-reveal style="--delay: 0.06s">
+      <span class="basic__label">Strategy call</span>
+      <span class="basic__price">{money(rates.call)}<small> for 60 minutes</small></span>
+      <span class="basic__note">An hour on your messaging or a specific problem, with written notes after.</span>
+    </div>
+    <div class="basic" data-reveal style="--delay: 0.12s">
+      <span class="basic__label">Rush work</span>
+      <span class="basic__price">+{rates.rush}%</span>
+      <span class="basic__note">When you need something faster than the turnaround listed.</span>
+    </div>
+  </section>
+
+  <aside class="note wrap" aria-label="About these prices" data-reveal>
+    <p>
+      <strong>These are starting prices.</strong> Your final price depends on what we learn on our first call and how much the
+      work really involves. You'll get a written quote before anything starts, so there are no surprises.
+    </p>
+  </aside>
+
+  <nav class="jump wrap" aria-label="Price categories">
+    {pricing.map((cat) => <a href={`#${cat.id}`}>{cat.title}</a>)}
+  </nav>
+
+  {
+    pricing.map((cat, ci) => (
+      <section id={cat.id} class:list={['section', 'cat', { 'section--paper': ci % 2 === 1 }]}>
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <div data-reveal>
+              <p class="eyebrow">{cat.title}</p>
+              <h2 class="display-m cat__q">{cat.question}</h2>
+            </div>
+            {cat.service && (
+              <p class="lede" data-reveal style="--delay: 0.08s">
+                <a href={`/services/#${cat.service}`}>How this work goes</a>
+              </p>
+            )}
+          </div>
+          <ul class="offers">
+            {cat.items.map((item, i) => (
+              <li id={item.id} class:list={['offer', { 'offer--featured': item.featured }]} data-reveal style={`--delay: ${(i % 3) * 0.06}s`}>
+                {item.featured && <span class="offer__tag">{item.featured}</span>}
+                <h3 class="offer__name">{item.name}</h3>
+                <p class="offer__price">
+                  <span class="offer__from">From</span> {money(item.price)}{item.unit && <small>/{item.unit}</small>}
+                </p>
+                <p class="offer__body">{item.body}</p>
+                <p class="offer__time">
+                  <span aria-hidden="true">◷</span> {item.turnaround}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <Faq items={pricingFaq} title="Pricing questions" />
+
+  <CtaBand heading="Want an exact number?" />
+</Base>
+
+<style>
+  .basics {
+    display: grid;
+    gap: 16px;
+    padding-block: clamp(40px, 6vw, 64px) 8px;
+  }
+
+  @media (min-width: 900px) {
+    .basics {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .basic {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 28px;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .basic--red {
+    background: var(--red);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .basic__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .basic--red .basic__label,
+  .basic--red .basic__note {
+    color: var(--ink);
+  }
+
+  .basic__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .basic__price small {
+    font-size: 0.4em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .basic__note {
+    color: var(--muted);
+  }
+
+  .note p {
+    margin-block-start: 16px;
+    padding: 18px 22px;
+    border-inline-start: 3px solid var(--red);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    background: var(--ink-2);
+    color: var(--muted);
+    max-inline-size: 80ch;
+  }
+
+  .note strong {
+    color: var(--paper);
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 28px;
+  }
+
+  .jump a {
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .jump a:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .cat {
+    scroll-margin-block-start: 60px;
+  }
+
+  .cat__q {
+    margin-block-start: 16px;
+    max-inline-size: 18ch;
+  }
+
+  .cat .lede a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .offers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    scroll-margin-block-start: 110px;
+  }
+
+  .section--paper .offer {
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  .offer--featured {
+    box-shadow: inset 0 0 0 2px var(--red);
+  }
+
+  .section--paper .offer--featured {
+    box-shadow: inset 0 0 0 2px var(--red);
+  }
+
+  .offer__tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .offer__name {
+    font-size: 1.35rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .offer__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 3.4vw, 2.8rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .offer__price small {
+    font-size: 0.45em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .offer__from {
+    display: block;
+    margin-block-end: 6px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .section--paper .offer__from {
+    color: var(--red-deep);
+  }
+
+  .offer__body {
+    color: var(--muted);
+  }
+
+  .section--paper .offer__body,
+  .section--paper .offer__time {
+    color: var(--muted-dark);
+  }
+
+  .offer__time {
+    margin-block-start: auto;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .section--paper .offer__time {
+    border-color: var(--line-dark);
+  }
+</style>

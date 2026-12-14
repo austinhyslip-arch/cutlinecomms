@@ -4,20 +4,21 @@ import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Headshot from '../components/Headshot.astro';
 import { services } from '../data/services.js';
+import { industries } from '../data/industries.js';
 
-const outlets = ['USA Today', 'Forbes', 'STAT+', 'American Banker', 'Fintech Times'];
+const ticker = ['Messaging that matters', 'Message houses', 'ICP work', 'Brand stories', 'Custom websites', 'Executive writing', 'Sales stories'];
 
 const stats = [
   { count: 80, prefix: '$', suffix: 'M+', label: 'in business impact from executive visibility and integrated campaigns' },
-  { count: 20, suffix: 'M+', label: 'global impressions per campaign during my time at Feedzai' },
+  { count: 1500, label: 'blog followers at Ferrum Health, grown from zero at a 31% engagement rate' },
   { count: 8, suffix: 'x', label: 'more monthly MQLs at Ferrum Health, going from 10 to 80+' },
   { count: 2, suffix: 'x', label: 'ARR at Ferrum during a go-to-market shift I helped lead' },
 ];
 
 const featured = [
-  { company: 'Ferrum Health', field: 'Healthcare AI', stat: '2x', note: 'ARR while we repositioned for health system leaders' },
-  { company: 'Feedzai', field: 'Fintech and AI', stat: '150%+', note: 'more global media coverage in about six months' },
-  { company: 'Arvest Bank', field: 'Banking', stat: '67%', note: 'more earned media for a $26B bank' },
+  { slug: 'ferrum-health', company: 'Ferrum Health', field: 'Healthcare AI', stat: '2x', note: 'ARR while we repositioned for health system leaders' },
+  { slug: 'feedzai', company: 'Feedzai', field: 'Fintech and AI', stat: '150%+', note: 'more global media coverage in about six months' },
+  { slug: 'arvest-bank', company: 'Arvest Bank', field: 'Banking', stat: '67%', note: 'more earned media for a $26B bank' },
 ];
 ---
 
@@ -34,7 +35,7 @@ const featured = [
         </h1>
         <p class="lede" data-reveal style="--delay: 0.16s">
           I work with AI companies in healthcare and finance that have a strong product and a story that hasn't caught
-          up yet. I help them tell that story clearly and get it in front of the reporters and readers who matter to them.
+          up yet. I build the messaging that tells that story clearly, then turn it into the website and content that carry it.
         </p>
         <div class="hero__actions" data-reveal style="--delay: 0.24s">
           <a class="btn btn--red" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
@@ -55,7 +56,7 @@ const featured = [
     </div>
   </section>
 
-  <Marquee label="Earned coverage in" items={outlets} />
+  <Marquee label="What I do" items={ticker} />
 
   <!-- Why Cutline -->
   <section class="section why">
@@ -104,8 +105,8 @@ const featured = [
       <div class="section-head section-head--split">
         <h2 class="display-l" data-reveal>What I can <span class="serif red">help</span> with.</h2>
         <p class="lede" data-reveal style="--delay: 0.08s">
-          Bring me in for one piece or for all of it. Most projects start with the first one, because everything else gets
-          easier once the story is clear.
+          I work as an independent communications consultant, so you can bring me in for one piece or for all of it.
+          Most projects start with the first one, because everything else gets easier once the story is clear.
         </p>
       </div>
       <ol class="svc-list">
@@ -121,6 +122,33 @@ const featured = [
           ))
         }
       </ol>
+      <div class="svc-more" data-reveal>
+        <a class="btn btn--ghost" href="/pricing/">See pricing <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/services/">How each service works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section home-inds">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-l" data-reveal>Where I know the <span class="serif red">ground.</span></h2>
+        <p class="lede" data-reveal style="--delay: 0.08s">
+          I've spent the last several years in healthcare and finance, mostly at companies building AI.
+        </p>
+      </div>
+      <div class="home-inds__grid">
+        {
+          industries.map((ind, i) => (
+            <a class="home-ind" href={`/industries/${ind.slug}/`} data-reveal style={`--delay: ${i * 0.08}s`}>
+              <span class="home-ind__name">{ind.name}</span>
+              <span class="home-ind__card">{ind.card}</span>
+              <span class="home-ind__arrow" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -136,7 +164,7 @@ const featured = [
       <div class="cards">
         {
           featured.map((f, i) => (
-            <a class="card" href="/work/" data-spotlight data-reveal style={`--delay: ${i * 0.08}s`}>
+            <a class="card" href={`/work/${f.slug}/`} data-spotlight data-reveal style={`--delay: ${i * 0.08}s`}>
               <span class="card__field">{f.field}</span>
               <span class="card__stat">{f.stat}</span>
               <span class="card__note">{f.note}</span>
@@ -392,6 +420,13 @@ const featured = [
   }
 
   /* Services list */
+  .svc-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 36px;
+  }
+
   .svc-list {
     list-style: none;
     margin: 0;
@@ -493,6 +528,78 @@ const featured = [
       inline-size: 44px;
       block-size: 44px;
     }
+  }
+
+  /* Industries */
+  .home-inds {
+    padding-block-start: 0;
+  }
+
+  .home-inds__grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 760px) {
+    .home-inds__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .home-ind {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    align-content: end;
+    min-block-size: 300px;
+    padding: clamp(28px, 4vw, 44px);
+    padding-inline-end: 96px;
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgb(232 73 45 / 0.22), transparent 60%),
+      var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.5s var(--ease), background 0.5s var(--ease);
+  }
+
+  .home-ind:hover {
+    transform: translateY(-6px);
+  }
+
+  .home-ind__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .home-ind__card {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-inline-size: 36ch;
+  }
+
+  .home-ind__arrow {
+    position: absolute;
+    inset-block-start: 28px;
+    inset-inline-end: 28px;
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.3rem;
+    transition: transform 0.5s var(--ease), background 0.3s;
+  }
+
+  .home-ind:hover .home-ind__arrow {
+    background: var(--red);
+    transform: rotate(-45deg);
   }
 
   /* Featured work cards */

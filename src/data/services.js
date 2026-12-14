@@ -1,68 +1,85 @@
 // Services, used on the homepage list and the services page.
-// Every "proof" line comes straight from Austin's resume. Don't add numbers that aren't there.
+// Every "proof" line comes from Austin's resume or work he has confirmed. Don't add numbers that aren't there.
+// Austin does not offer media pitching. Press releases are writing only.
 export const services = [
   {
-    id: 'positioning',
+    id: 'messaging',
     num: '01',
-    title: 'Positioning and messaging',
-    blurb: 'Figuring out what you actually do and saying it so the right buyer gets it on the first read.',
+    title: 'Messaging and positioning',
+    from: 'From $3,500',
     intro:
-      "If your website and your sales team describe the company in different ways, this is the place to start. We figure out who you're really selling to and what they need to hear. Then I write it down in a way the whole team can use.",
+      "Most companies with a strong product have a messaging problem, not a product problem. We start with who you're really selling to, then build the message house that everything else comes from. When we're done, your website and your sales team say the same thing.",
     includes: [
-      'Positioning statement and messaging framework',
-      'Website and landing page copy',
-      'The story behind your pitch deck',
+      'ICP work: who buys, who decides and what they need to hear',
+      'A message house with your core message and proof points',
+      'Positioning against the alternatives your buyers consider',
       'Messaging for new audiences or a new market',
     ],
     proof:
-      'At Ferrum Health I helped move the pitch away from radiology department buyers and toward health system executives. ARR doubled over that stretch, and the new story was part of why.',
+      'At Ferrum Health I helped move the message away from radiology department buyers and toward health system executives. ARR doubled over that stretch, and the new story was part of why.',
   },
   {
-    id: 'pr',
+    id: 'brand',
     num: '02',
-    title: 'PR and media relations',
-    blurb: 'Pitches and bylines that reporters can actually use.',
+    title: 'Brand and storytelling',
+    from: 'From $5,000',
     intro:
-      "Good coverage usually starts with a pitch that makes a reporter's job easier. I write those along with the releases and bylines that go with them. If you already have an agency, I'm happy to work alongside them.",
+      "A brand is mostly the story people repeat about you. I help you find that story and give it a voice your whole team can use, whether they're writing a LinkedIn post or a board update.",
     includes: [
-      'Media plan and target outlet list',
-      'Pitches and press releases',
-      'Executive bylines and op-eds',
-      'Interview prep for spokespeople',
-      'Reporting that shows what the coverage did',
+      'Your brand story, written down',
+      'Voice and tone guide with real examples',
+      'Company boilerplate and leadership bios',
+      'Founder and executive stories that show up the same everywhere',
     ],
     proof:
-      'Placements include USA Today and Forbes, plus trade outlets like American Banker and STAT+. At Feedzai, global media coverage grew more than 150% while I was there.',
+      'I spent four years as a TV anchor and reporter before moving into communications. Finding the story and telling it plainly is the part of this work I know best.',
+  },
+  {
+    id: 'websites',
+    num: '03',
+    title: 'Websites and messaging',
+    from: 'From $2,000',
+    intro:
+      "Your website is usually where a buyer decides whether they get it. I write the messaging and build the site myself with custom code, not a template. You stay hands free and step in to review at the points that matter.",
+    includes: [
+      'Messaging and copy for every page',
+      'A custom site built with hand-written HTML and CSS',
+      'Pages that load fast and work well on phones',
+      'Review rounds at the key points, and I handle the rest',
+      'Launch support and a clean handoff',
+    ],
+    proof:
+      'I built and wrote the messaging for the Ferrum Health and HeartSciences websites. I did the same for Vinestops, a local food marketplace.',
   },
   {
     id: 'content',
-    num: '03',
-    title: 'Content and owned channels',
-    blurb: "A blog and newsletter people open because it's worth their time.",
+    num: '04',
+    title: 'Content and executive writing',
+    from: 'From $200',
     intro:
-      "Owned channels take patience. I set up a plan your team can actually keep up with, and I write a good share of it myself.",
+      "Once the message is clear, content is how people actually hear it. I write the blog posts and executive articles, plus the releases and LinkedIn posts that keep a company visible. I write the press release, and your team or agency handles outreach.",
     includes: [
-      'Content plan and editorial calendar',
       'Blog posts and customer stories',
-      'Email newsletters and nurture programs',
-      'Webinars and conference content',
-      'Company and executive social',
+      'Ghostwritten executive articles and op-eds',
+      'LinkedIn posts and carousels',
+      'Press releases and media kits',
+      'Newsletters and webinar content',
     ],
     proof:
-      'At Ferrum I started the blog from zero and grew it to 1,500 followers. Average email opens per send went from 4 to somewhere between 150 and 200.',
+      'At Ferrum I started the blog from zero and grew it to 1,500 followers. A ghostwritten piece I wrote there outperformed everything else we published.',
   },
   {
     id: 'enablement',
-    num: '04',
+    num: '05',
     title: 'Sales enablement',
-    blurb: 'Decks and training that help your sales team tell the same story.',
+    from: 'From $800',
     intro:
-      'Marketing works better when sales is telling the same story. I build the materials and then help the team get comfortable using them.',
+      'Messaging only works if sales is telling the same story. I build the materials and then help the team get comfortable using them.',
     includes: [
-      'Pitch decks and one-pagers',
-      'Executive briefings and RFP responses',
-      'Sales training and ongoing coaching',
-      'Conference collateral',
+      'Pitch deck story and copy',
+      'One-pagers and executive briefings',
+      'Sales messaging workshops and coaching',
+      'Conference messaging and materials',
     ],
     proof:
       'I built training and ongoing coaching for a team of four sales directors at Ferrum. The sales cycle got shorter, and our conference materials ended up in every active deal.',

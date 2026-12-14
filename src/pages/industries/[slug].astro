@@ -1,0 +1,223 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Samples from '../../components/Samples.astro';
+import Faq from '../../components/Faq.astro';
+import { industries } from '../../data/industries.js';
+import { cases } from '../../data/cases.js';
+
+export function getStaticPaths() {
+  return industries.map((ind) => ({ params: { slug: ind.slug }, props: { ind } }));
+}
+
+const { ind } = Astro.props;
+const related = cases.filter((c) => ind.cases.includes(c.slug));
+const origin = Astro.site.href.replace(/\/$/, '');
+
+const schema = [
+  {
+    '@type': 'Service',
+    name: ind.title.split(' | ')[0],
+    serviceType: 'Communications consulting',
+    description: ind.description,
+    provider: { '@id': `${origin}/#org` },
+    areaServed: { '@type': 'Country', name: 'United States' },
+    url: `${origin}/industries/${ind.slug}/`,
+  },
+];
+---
+
+<Base
+  title={ind.title}
+  description={ind.description}
+  schema={schema}
+  breadcrumbs={[{ name: ind.name, path: `/industries/${ind.slug}/` }]}
+>
+  <PageHero eyebrow={ind.name}>
+    <Fragment slot="title">{ind.h1}{' '}<span class="serif red">{ind.h1Accent}</span></Fragment>
+    <p>{ind.lede}</p>
+  </PageHero>
+
+  <section class="section problems">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display-m" data-reveal>What usually gets in the way.</h2>
+      </div>
+      <ol class="problems__list">
+        {
+          ind.problems.map((p, i) => (
+            <li data-reveal style={`--delay: ${i * 0.08}s`}>
+              <span class="problems__n">0{i + 1}</span>
+              <p>{p}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper help">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-m" data-reveal>How I help.</h2>
+        <p class="lede" data-reveal style="--delay: 0.08s">
+          You can bring me in for one of these or all of them. <a href="/services/">See all services</a>.
+        </p>
+      </div>
+      <div class="help__grid">
+        {
+          ind.help.map((h, i) => (
+            <div class="help__item" data-reveal style={`--delay: ${i * 0.06}s`}>
+              <h3>{h.title}</h3>
+              <p>{h.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section proof">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-m" data-reveal>Results from this space.</h2>
+        <div class="proof__links" data-reveal style="--delay: 0.08s">
+          {
+            related.map((c) => (
+              <a class="btn btn--ghost" href={`/work/${c.slug}/`}>
+                {c.company} case study <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <ul class="proof__grid">
+        {
+          ind.proof.map((p, i) => (
+            <li data-reveal style={`--delay: ${i * 0.07}s`}>
+              <span class="proof__big">{p.big}</span>
+              <span class="proof__small">{p.small}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Samples only={ind.sampleGroups} industry={ind.slug} heading="Work from this space." />
+
+  <Faq items={ind.faq} title={ind.faqTitle} paper />
+
+  <CtaBand />
+</Base>
+
+<style>
+  .problems__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .problems__list li {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    padding: 32px;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .problems__n {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--red);
+  }
+
+  .problems__list p {
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  .help .lede a {
+    color: var(--ink);
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .help__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px 28px;
+  }
+
+  .help__item {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-block-start: 20px;
+    border-block-start: 3px solid var(--red);
+  }
+
+  .help__item h3 {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .help__item p {
+    color: var(--muted-dark);
+  }
+
+  .proof__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .proof__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .proof__grid li {
+    display: grid;
+    gap: 10px;
+    padding: 28px 24px;
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .proof__grid li:first-child {
+    background: var(--red);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .proof__big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .proof__small {
+    color: var(--muted);
+  }
+
+  .proof__grid li:first-child .proof__small {
+    color: var(--ink);
+  }
+</style>

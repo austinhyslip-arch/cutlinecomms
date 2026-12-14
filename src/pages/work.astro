@@ -3,94 +3,16 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Samples from '../components/Samples.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import { cases, earlier } from '../data/cases.js';
 
-// Every fact and number below comes from Austin's resume. Don't add or round anything up.
-const cases = [
-  {
-    company: 'Ferrum Health',
-    field: 'Healthcare AI',
-    years: '2025 to 2026',
-    role: 'Director of Communications',
-    situation:
-      'Ferrum had no in-house communications when I joined. The company was also starting to sell to entire health systems instead of individual radiology departments, and the story had to change along with it.',
-    did: [
-      'Built the communications function on my own over nine months',
-      'Rewrote the messaging for health system executives instead of department buyers',
-      'Built sales training and ongoing coaching for four sales directors',
-      'Ran co-marketing with large partners like Google and Microsoft',
-      'Led content and sales materials for five major industry conferences',
-      'Landed coverage in STAT+',
-    ],
-    results: [
-      { big: '2x', small: 'ARR during the repositioning' },
-      { big: '10 → 80+', small: 'monthly MQLs' },
-      { big: '0 → 1,500', small: 'blog followers at a 31% average engagement rate' },
-      { big: '4 → 150+', small: 'average email opens per send' },
-    ],
-  },
-  {
-    company: 'Feedzai',
-    field: 'Fintech and AI',
-    years: '2024 to 2025',
-    role: 'Global PR Manager',
-    situation:
-      'Feedzai uses AI to help banks fight fraud, and it sells around the world. The company needed a communications function that could earn coverage in many markets at once.',
-    did: [
-      'Set up the communications function and grew it from there',
-      'Built media relationships well beyond the U.S.',
-      'Wrote the pitches and bylines behind each campaign',
-      'Created a way to measure PR impact that leadership could actually use',
-      'Managed our outside PR agency partners',
-    ],
-    results: [
-      { big: '150%+', small: 'more global AI and fintech coverage' },
-      { big: '20M+', small: 'global impressions per campaign' },
-      { big: 'Tier 1', small: 'placements in USA Today and Forbes' },
-    ],
-  },
-  {
-    company: 'Arvest Bank',
-    field: 'Banking',
-    years: '2022 to 2024',
-    role: 'Public Relations Manager',
-    situation:
-      "Arvest is a $26 billion bank. My job was to get its experts in front of more reporters and give them stories worth telling.",
-    did: [
-      'Wrote targeted pitches and press releases',
-      "Built stories around the bank's own subject matter experts",
-      'Kept up existing media relationships and added new ones',
-      'Supported product launches and executive visibility',
-    ],
-    results: [
-      { big: '67%', small: 'more earned media coverage' },
-      { big: '20%', small: 'lift in brand awareness' },
-    ],
-  },
-];
-
-const earlier = [
-  {
-    company: 'Mercy Hospital',
-    role: 'Customer Communications Manager',
-    years: '2021 to 2022',
-    note: 'Started a new patient communications program and beat quarterly engagement goals by more than 20%.',
-  },
-  {
-    company: 'Advanced Family Medicine',
-    role: 'Communications',
-    years: '2021',
-    note: 'Led launch communications for new services and helped grow their share of the local market.',
-  },
-  {
-    company: 'Nexstar Broadcasting',
-    role: 'Main Anchor and Reporter',
-    years: '2017 to 2020',
-    note: 'Produced four news stories a day and edited up to 15 more. This is where I learned to explain things fast.',
-  },
-];
 ---
 
-<Base title="Work" description="Case studies from Austin Hyslip's communications work in healthcare and finance.">
+<Base
+  title="Communications Case Studies in Healthcare and Finance | Cutline Communications"
+  description="Case studies and work samples from Austin Hyslip, including Ferrum Health and Feedzai. Real results from communications work in healthcare AI and fintech."
+  breadcrumbs={[{ name: 'Work', path: '/work/' }]}
+>
   <PageHero eyebrow="Work">
     <Fragment slot="title">What the work <span class="serif red">led to.</span></Fragment>
     <p>
@@ -99,46 +21,7 @@ const earlier = [
     </p>
   </PageHero>
 
-  {
-    cases.map((c, i) => (
-      <article class:list={['section', 'case', { 'section--paper': i % 2 === 1 }]}>
-        <div class="wrap">
-          <header class="case__head" data-reveal>
-            <span class="case__index" aria-hidden="true">0{i + 1}</span>
-            <div>
-              <p class="case__meta">
-                {c.field} <span aria-hidden="true">/</span> {c.years}
-              </p>
-              <h2 class="display-l">{c.company}</h2>
-              <p class="case__role">{c.role}</p>
-            </div>
-          </header>
-
-          <ul class="case__results">
-            {c.results.map((r, j) => (
-              <li data-reveal style={`--delay: ${j * 0.07}s`}>
-                <span class="case__big">{r.big}</span>
-                <span class="case__small">{r.small}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="case__body">
-            <div data-reveal>
-              <h3 class="case__label">The situation</h3>
-              <p class="case__situation">{c.situation}</p>
-            </div>
-            <div data-reveal style="--delay: 0.08s">
-              <h3 class="case__label">What I did</h3>
-              <ul class="case__did">
-                {c.did.map((d) => <li>{d}</li>)}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-    ))
-  }
+  {cases.map((c, i) => <CaseStudy c={c} i={i} paper={i % 2 === 1} />)}
 
   <Samples />
 
@@ -170,150 +53,6 @@ const earlier = [
 </Base>
 
 <style>
-  .case__head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: clamp(16px, 3vw, 40px);
-    align-items: end;
-    margin-block-end: clamp(40px, 6vw, 72px);
-  }
-
-  .case__index {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(4rem, 11vw, 9rem);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    color: transparent;
-    -webkit-text-stroke: 2px var(--red);
-  }
-
-  .case__meta {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-block-end: 12px;
-  }
-
-  .section--paper .case__meta,
-  .section--paper .case__role {
-    color: var(--muted-dark);
-  }
-
-  .case__role {
-    margin-block-start: 12px;
-    font-size: 1.15rem;
-    color: var(--muted);
-  }
-
-  .case__results {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    list-style: none;
-    margin: 0 0 clamp(40px, 6vw, 72px);
-    padding: 0;
-  }
-
-  .case__results li {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-    padding: 28px 24px;
-    border-radius: var(--radius-m);
-    background: var(--ink-2);
-    box-shadow: inset 0 0 0 1px var(--line);
-  }
-
-  .section--paper .case__results li {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .case__results li:first-child,
-  .section--paper .case__results li:first-child {
-    background: var(--red);
-    color: var(--ink);
-    box-shadow: none;
-  }
-
-  .case__big {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
-    letter-spacing: -0.05em;
-    line-height: 1;
-  }
-
-  .case__small {
-    color: var(--muted);
-  }
-
-  .case__results li:first-child .case__small {
-    color: var(--ink);
-  }
-
-  .case__body {
-    display: grid;
-    gap: 40px;
-  }
-
-  @media (min-width: 900px) {
-    .case__body {
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
-    }
-  }
-
-  .case__label {
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-block-end: 16px;
-  }
-
-  .section--paper .case__label {
-    color: var(--red-deep);
-  }
-
-  .case__situation {
-    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-    line-height: 1.5;
-  }
-
-  .case__did {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .case__did li {
-    position: relative;
-    padding-block: 12px;
-    padding-inline-start: 26px;
-    border-block-end: 1px solid var(--line);
-  }
-
-  .section--paper .case__did li {
-    border-color: var(--line-dark);
-  }
-
-  .case__did li::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: 50%;
-    inline-size: 14px;
-    block-size: 3px;
-    background: var(--red);
-    border-radius: 2px;
-  }
-
   .earlier {
     border-block-start: 1px solid var(--line);
   }

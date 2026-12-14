@@ -9,6 +9,13 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 - No "X, Y, and Z" three-part comma lists in sentences. Break them up or use two items.
 - Plain, humble, human. No marketing language or buzzwords ("leverage", "synergy", "thought leadership", etc).
 
+## Positioning
+
+- Lead with messaging, ICP work, the message house, brand storytelling, custom websites and content.
+- Austin does NOT offer media pitching or media relations as a service. Press releases are writing only. Past PR results stay in case studies as history.
+- Prices live in `src/data/pricing.js` and show on `/pricing/`, the services page, the FAQ and `public/llms.txt`. Keep them in sync.
+- Public email is austin@cutlinecomms.com (forwarded by Cloudflare Email Routing). Never put a personal address in the code.
+
 ## Facts
 
 - Every number and claim comes from Austin's resume. Don't invent clients, numbers, or pricing.
@@ -27,3 +34,15 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 
 - `npm run dev` for local development
 - `npm run build` outputs the static site to `dist/`
+
+## SEO and AI search
+
+- Austin is a communications consultant, not only a PR consultant. Titles and copy say "communications", with PR as one part.
+- Every page passes a full `title` and `description` to `Base.astro`. Titles follow "Keyword phrase | Cutline Communications".
+- `Base.astro` outputs site-wide JSON-LD (Organization, Person, WebSite, WebPage) plus any `schema` and `breadcrumbs` a page passes.
+- `Faq.astro` outputs FAQPage data. Industry pages output Service data. Case pages output Article data.
+- The sitemap comes from `@astrojs/sitemap`. `public/robots.txt` points to it. Pass `noindex` for pages that shouldn't be indexed.
+- `public/llms.txt` is a plain summary for AI tools. Update it when pages or facts change.
+- `public/images/og.jpg` is the 1200x630 social preview image.
+- Case studies live in `src/data/cases.js` and render on `/work/` (short) and `/work/[slug]/` (full).
+- Industry pages live in `src/data/industries.js` and render at `/industries/[slug]/`.

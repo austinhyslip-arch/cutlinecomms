@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+import Samples from '../../components/Samples.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { cases } from '../../data/cases.js';
+import { industries } from '../../data/industries.js';
+
+export function getStaticPaths() {
+  return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, i } }));
+}
+
+const { c, i } = Astro.props;
+const industry = industries.find((ind) => ind.cases.includes(c.slug));
+const others = cases.filter((o) => o.slug !== c.slug);
+const origin = Astro.site.href.replace(/\/$/, '');
+
+const description = c.meta;
+
+const schema = [
+  {
+    '@type': 'Article',
+    headline: `${c.company} case study`,
+    description,
+    author: { '@id': `${origin}/#austin` },
+    publisher: { '@id': `${origin}/#org` },
+    about: { '@type': 'Organization', name: c.company },
+    mainEntityOfPage: `${origin}/work/${c.slug}/`,
+    image: `${origin}/images/og.jpg`,
+  },
+];
+---
+
+<Base
+  title={`${c.company} Case Study: ${c.field} Communications | Cutline Communications`}
+  description={description}
+  schema={schema}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Work', path: '/work/' },
+    { name: c.company, path: `/work/${c.slug}/` },
+  ]}
+>
+  <CaseStudy c={c} i={i} full />
+
+  {industry && (
+    <section class="wrap more-in">
+      <p data-reveal>
+        More on how I work in this space:
+        <a href={`/industries/${industry.slug}/`}>communications for {industry.name.toLowerCase()}</a>.
+      </p>
+    </section>
+  )}
+
+  {c.sampleGroups && <Samples only={c.sampleGroups} company={c.slug} heading={`Samples from ${c.company}.`} />}
+
+  <section class="section others">
+    <div class="wrap">
+      <h2 class="display-m" data-reveal>More case studies.</h2>
+      <div class="others__grid">
+        {
+          others.map((o, n) => (
+            <a class="other" href={`/work/${o.slug}/`} data-spotlight data-reveal style={`--delay: ${n * 0.08}s`}>
+              <span class="other__field">{o.field}</span>
+              <span class="other__name">{o.company}</span>
+              <span class="other__stat">
+                {o.results[0].big} <span>{o.results[0].small}</span>
+              </span>
+              <span class="other__go" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .more-in {
+    padding-block-end: 24px;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .more-in a {
+    color: var(--paper);
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .others {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .others__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-block-start: 40px;
+  }
+
+  .other {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    padding: 32px;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .other::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .other:hover {
+    transform: translateY(-4px);
+  }
+
+  .other:hover::before {
+    opacity: 1;
+  }
+
+  .other__field {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .other__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .other__stat {
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .other__stat span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .other__go {
+    position: absolute;
+    inset-block-start: 28px;
+    inset-inline-end: 28px;
+    font-size: 1.4rem;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .other:hover .other__go {
+    transform: translateX(4px);
+  }
+</style>

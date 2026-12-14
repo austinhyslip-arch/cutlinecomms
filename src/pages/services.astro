@@ -2,19 +2,25 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
 import { services } from '../data/services.js';
+import { servicesFaq } from '../data/faq.js';
+import { industries } from '../data/industries.js';
 
 const models = [
   {
     title: 'A set project',
-    body: 'A launch or a messaging refresh, with an agreed scope and an end date.',
+    from: 'From $750',
+    body: 'A message house, a new website or a launch, with an agreed scope and an end date.',
   },
   {
-    title: 'Monthly support',
-    body: 'Ongoing PR or content help for teams that need steady output but not a full-time hire.',
+    title: 'Monthly content',
+    from: 'From $3,500/month',
+    body: 'Steady content and executive writing for teams that need output but not a full-time hire.',
   },
   {
     title: 'Fractional comms lead',
+    from: 'From $8,000/month',
     body: "Part-time leadership for a company that needs someone to own communications but isn't ready to hire for it.",
   },
 ];
@@ -23,16 +29,20 @@ const steps = [
   { title: 'We talk', body: "A short call about where things stand and what you need. If I'm not the right fit, I'll say so." },
   { title: 'I listen and read', body: "I talk with your team and read what you've already put out. Customer conversations help a lot if we can get them." },
   { title: 'We agree on the story', body: 'You get a draft of the core message to react to. We go back and forth until it sounds like you.' },
-  { title: 'I put it to work', body: 'Then it shows up where it counts, whether that means press or the deck your sales team uses tomorrow.' },
+  { title: 'I put it to work', body: 'Then it shows up where it counts, whether that means your website or the deck your sales team uses tomorrow.' },
 ];
 ---
 
-<Base title="Services" description="How Cutline Communications helps companies with complicated products tell a clearer story.">
+<Base
+  title="Communications Services for Healthcare and Fintech Companies | Cutline Communications"
+  description="Messaging, ICP work and custom websites for AI companies in healthcare and finance. Published prices, from a single project to a fractional communications lead."
+  breadcrumbs={[{ name: 'Services', path: '/services/' }]}
+>
   <PageHero>
-    <Fragment slot="title">Help with the parts of marketing that run on <span class="serif red">words.</span></Fragment>
+    <Fragment slot="title">Communications help for healthcare and fintech <span class="serif red">companies.</span></Fragment>
     <p>
-      Most teams I work with have a good product and a story that hasn't caught up to it yet. Here's where I can help.
-      You can bring me in for one piece or for the whole thing.
+      Most teams I work with are AI companies in healthcare and finance with a good product and a story that hasn't
+      caught up to it yet. Here's where I can help. You can bring me in for one piece or for the whole thing.
     </p>
   </PageHero>
 
@@ -47,6 +57,10 @@ const steps = [
           <div class="svc__head" data-reveal>
             <span class="svc__num" aria-hidden="true">{s.num}</span>
             <h2 class="display-m">{s.title}</h2>
+            <a class="svc__price" href={`/pricing/#${s.id === 'enablement' ? 'sales' : s.id === 'content' ? 'writing' : s.id === 'websites' ? 'websites' : 'strategy'}`}>
+              {s.from} <span aria-hidden="true">→</span>
+              <span class="sr-only">See pricing</span>
+            </a>
           </div>
           <div class="svc__body">
             <p class="svc__intro" data-reveal>{s.intro}</p>
@@ -82,6 +96,7 @@ const steps = [
             <div class="model" data-spotlight data-reveal style={`--delay: ${i * 0.08}s`}>
               <span class="model__dot" aria-hidden="true" />
               <h3>{m.title}</h3>
+              <span class="model__from">{m.from}</span>
               <p>{m.body}</p>
             </div>
           ))
@@ -110,10 +125,100 @@ const steps = [
     </div>
   </section>
 
+  <section class="section inds">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-m" data-reveal>Industries I know best.</h2>
+        <p class="lede" data-reveal style="--delay: 0.08s">The same services, shaped around how each market buys and what its buyers need to hear.</p>
+      </div>
+      <div class="inds__grid">
+        {
+          industries.map((ind, i) => (
+            <a class="ind" href={`/industries/${ind.slug}/`} data-spotlight data-reveal style={`--delay: ${i * 0.08}s`}>
+              <span class="ind__name">{ind.name}</span>
+              <span class="ind__card">{ind.card}</span>
+              <span class="ind__go">Communications for {ind.name.toLowerCase()} <span aria-hidden="true">→</span></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Faq items={servicesFaq} />
+
   <CtaBand heading="Not sure where to start? That's normal." />
 </Base>
 
 <style>
+  .inds__grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 760px) {
+    .inds__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .ind {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-block-size: 280px;
+    padding: clamp(28px, 4vw, 44px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .ind::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.28), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .ind:hover {
+    transform: translateY(-6px);
+  }
+
+  .ind:hover::before {
+    opacity: 1;
+  }
+
+  .ind__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .ind__card {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-inline-size: 40ch;
+  }
+
+  .ind__go {
+    margin-block-start: auto;
+    font-weight: 600;
+  }
+
+  .ind:hover .ind__go {
+    color: var(--red);
+  }
+
   .jump {
     display: flex;
     flex-wrap: wrap;
@@ -285,6 +390,37 @@ const steps = [
 
   .model:hover::before {
     opacity: 1;
+  }
+
+  .svc__price {
+    display: inline-flex;
+    gap: 8px;
+    margin-block-start: 20px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .svc__price:hover {
+    transform: translateX(4px);
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .model__from {
+    font-weight: 700;
+    color: var(--red);
   }
 
   .model__dot {

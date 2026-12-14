@@ -7,15 +7,103 @@ import { site } from '../data/site.js';
 interface Props {
   title?: string;
   description?: string;
+  schema?: object[];
+  breadcrumbs?: { name: string; path: string }[];
+  ogType?: string;
+  noindex?: boolean;
 }
 
 const {
-  title,
-  description = 'Cutline Communications helps companies with complicated products explain what they do in plain language. Run by Austin Hyslip.',
+  title = `Communications Consultant for Healthcare and Fintech | ${site.name}`,
+  description = 'Austin Hyslip helps AI companies in healthcare and finance tell a clear story, from ICP work and messaging to the website and content that carry it.',
+  schema = [],
+  breadcrumbs = [],
+  ogType = 'website',
+  noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Clear stories for complicated companies`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/images/og.jpg', Astro.site).href;
+const origin = Astro.site.href.replace(/\/$/, '');
+
+// Site-wide structured data: who Cutline is, who runs it, and the site itself.
+const graph = [
+  {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': `${origin}/#org`,
+    name: site.name,
+    alternateName: 'Cutline',
+    url: `${origin}/`,
+    logo: `${origin}/favicon.svg`,
+    image: `${origin}/images/og.jpg`,
+    email: site.email,
+    description:
+      'Communications consultancy for AI companies in healthcare and finance. Messaging, ICP work and brand storytelling, turned into custom websites and content.',
+    founder: { '@id': `${origin}/#austin` },
+    areaServed: { '@type': 'Country', name: 'United States' },
+    knowsAbout: [
+      'Communications strategy',
+      'Messaging and positioning',
+      'Message house',
+      'Ideal customer profile (ICP)',
+      'Brand storytelling',
+      'Press release writing',
+      'Executive ghostwriting',
+      'Website messaging',
+      'Website development',
+      'Content strategy',
+      'Sales enablement',
+      'Healthcare AI',
+      'Fintech',
+      'Banking',
+    ],
+    sameAs: [site.linkedin],
+    hasOfferCatalog: { '@id': `${origin}/pricing/#catalog` },
+    priceRange: '$200 to $11,000',
+  },
+  {
+    '@type': 'Person',
+    '@id': `${origin}/#austin`,
+    name: 'Austin Hyslip',
+    jobTitle: 'Founder and Communications Consultant',
+    worksFor: { '@id': `${origin}/#org` },
+    image: `${origin}/images/austin-hyslip.jpg`,
+    url: `${origin}/about/`,
+    sameAs: [site.linkedin],
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Arkansas State University' },
+    knowsAbout: ['Communications', 'Messaging', 'Brand storytelling', 'Website development', 'Healthcare AI', 'Fintech'],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${origin}/#website`,
+    url: `${origin}/`,
+    name: site.name,
+    publisher: { '@id': `${origin}/#org` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': `${origin}/#website` },
+    about: { '@id': `${origin}/#org` },
+  },
+];
+
+if (breadcrumbs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: `${origin}${b.path}`,
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...graph, ...schema] });
 ---
 
 <!doctype html>
@@ -23,17 +111,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#18191e" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
+    <meta name="author" content="Austin Hyslip" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:image" content={new URL("/images/austin-hyslip.jpg", Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cutline Communications logo with Austin Hyslip's headshot" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={jsonLd} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

@@ -3,7 +3,7 @@ export const site = {
   name: 'Cutline Communications',
   short: 'Cutline',
   owner: 'Austin Hyslip',
-  email: 'hello@cutlinecomms.com',
+  email: 'austin@cutlinecomms.com',
   linkedin: 'https://www.linkedin.com/in/austin-hyslip',
   location: 'Remote, based in the U.S.',
 };
@@ -11,5 +11,6 @@ export const site = {
 export const nav = [
   { href: '/services/', label: 'Services' },
   { href: '/work/', label: 'Work' },
+  { href: '/pricing/', label: 'Pricing' },
   { href: '/about/', label: 'About' },
 ];

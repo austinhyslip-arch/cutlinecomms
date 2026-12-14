@@ -1,0 +1,216 @@
+---
+// One case study. On the Work page it renders short (full=false) and links to its own page.
+// On /work/[slug]/ it renders in full with the company name as the page's h1.
+interface Props {
+  c: any;
+  i: number;
+  full?: boolean;
+  paper?: boolean;
+}
+const { c, i, full = false, paper = false } = Astro.props;
+const Heading = full ? 'h1' : 'h2';
+const Label = full ? 'h2' : 'h3';
+---
+
+<article class:list={['section', 'case', { 'section--paper': paper, 'case--full': full }]}>
+  <div class="wrap">
+    <header class="case__head" data-reveal>
+      <span class="case__index" aria-hidden="true">0{i + 1}</span>
+      <div>
+        <p class="case__meta">
+          {c.field} <span aria-hidden="true">/</span> {c.years}
+        </p>
+        <Heading class="display-l">{c.company}</Heading>
+        <p class="case__role">{c.role}</p>
+      </div>
+    </header>
+
+    <ul class="case__results">
+      {c.results.map((r, j) => (
+        <li data-reveal style={`--delay: ${j * 0.07}s`}>
+          <span class="case__big">{r.big}</span>
+          <span class="case__small">{r.small}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="case__body">
+      <div data-reveal>
+        <Label class="case__label">The situation</Label>
+        <p class="case__situation">{c.situation}</p>
+        {!full && (
+          <a class="btn btn--ghost case__more" href={`/work/${c.slug}/`}>
+            Read the full {c.company} case study <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+      {full && (
+        <div data-reveal style="--delay: 0.08s">
+          <h2 class="case__label">What I did</h2>
+          <ul class="case__did">
+            {c.did.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .case__head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(16px, 3vw, 40px);
+    align-items: end;
+    margin-block-end: clamp(40px, 6vw, 72px);
+  }
+
+  .case__index {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(4rem, 11vw, 9rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--red);
+  }
+
+  .case__meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-block-end: 12px;
+  }
+
+  .section--paper .case__meta,
+  .section--paper .case__role {
+    color: var(--muted-dark);
+  }
+
+  .case__role {
+    margin-block-start: 12px;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  .case__results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0 0 clamp(40px, 6vw, 72px);
+    padding: 0;
+  }
+
+  .case__results li {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 28px 24px;
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .section--paper .case__results li {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .case__results li:first-child,
+  .section--paper .case__results li:first-child {
+    background: var(--red);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .case__big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .case__small {
+    color: var(--muted);
+  }
+
+  .case__results li:first-child .case__small {
+    color: var(--ink);
+  }
+
+  .case__body {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 900px) {
+    .case__body {
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+    }
+  }
+
+  .case__label {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-block-end: 16px;
+  }
+
+  .section--paper .case__label {
+    color: var(--red-deep);
+  }
+
+  .case__situation {
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    line-height: 1.5;
+  }
+
+  .case__did {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case__did li {
+    position: relative;
+    padding-block: 12px;
+    padding-inline-start: 26px;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .section--paper .case__did li {
+    border-color: var(--line-dark);
+  }
+
+  .case__did li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    inline-size: 14px;
+    block-size: 3px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .case__more {
+    margin-block-start: 28px;
+  }
+
+  .section--paper .case__more {
+    --fg: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--line-dark);
+  }
+
+  .case--full {
+    padding-block-start: clamp(130px, 16vw, 190px);
+  }
+</style>

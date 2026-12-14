@@ -19,5 +19,5 @@ npm run dev
 
 ## Email
 
-The site uses hello@cutlinecomms.com. Set it up for free under the domain's Email > Email Routing in Cloudflare,
+The site uses austin@cutlinecomms.com. Set it up for free under the domain's Email > Email Routing in Cloudflare,
 and forward it to your personal inbox. To change the address, edit `src/data/site.js`.

@@ -2,13 +2,31 @@
 // Work samples, grouped by type. Each card links out to the original piece.
 import { sampleGroups } from '../data/samples.js';
 
-const groups = sampleGroups.map((g) => ({ ...g, items: g.items.filter((i) => i.url) }));
+interface Props {
+  only?: string[];
+  heading?: string;
+  company?: string;
+  industry?: string;
+}
+const { only, heading, company, industry } = Astro.props;
+
+const groups = sampleGroups
+  .filter((g) => !only || only.includes(g.id))
+  .map((g) => ({
+    ...g,
+    items: g.items.filter(
+      (i) => i.url && (!company || i.company === company) && (!industry || i.industry === industry),
+    ),
+  }))
+  .filter((g) => g.items.length);
 ---
 
 <section class="section samples" id="samples">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <h2 class="display-l" data-reveal>Samples of the <span class="serif red">work.</span></h2>
+      <h2 class="display-l" data-reveal>
+        {heading ? heading : <Fragment>Samples of the <span class="serif red">work.</span></Fragment>}
+      </h2>
       <p class="lede" data-reveal style="--delay: 0.08s">
         A few pieces I wrote or placed. Each one opens the original in a new tab.
       </p>
@@ -24,7 +42,16 @@ const groups = sampleGroups.map((g) => ({ ...g, items: g.items.filter((i) => i.u
           <ul class:list={['grid', `grid--${g.items.filter((i) => !i.featured).length}`]}>
             {g.items.map((item, i) => (
               <li class:list={{ 'is-featured': item.featured }} data-reveal style={`--delay: ${i * 0.06}s`}>
-                <a class="sample" href={item.url} target="_blank" rel="noopener" data-spotlight>
+                <a class:list={['sample', { 'sample--site': item.image }]} href={item.url} target="_blank" rel="noopener" data-spotlight>
+                  {item.image && (
+                    <span class="browser" aria-hidden="true">
+                      <span class="browser__bar">
+                        <span class="browser__dots"><i /><i /><i /></span>
+                        <span class="browser__url">{item.title}</span>
+                      </span>
+                      <img src={item.image} width="1200" height="750" alt="" loading="lazy" decoding="async" />
+                    </span>
+                  )}
                   <span class="sample__top">
                     <span class="sample__kind">{item.kind}</span>
                     {item.tag && <span class="sample__tag">{item.tag}</span>}
@@ -37,7 +64,7 @@ const groups = sampleGroups.map((g) => ({ ...g, items: g.items.filter((i) => i.u
                   {item.body && <span class="sample__body">{item.body}</span>}
                   {item.quote && <span class="sample__quote serif">“{item.quote}”</span>}
                   <span class="sample__go">
-                    Read it <span aria-hidden="true">↗</span>
+                    {item.image ? 'Visit the site' : 'Read it'} <span aria-hidden="true">↗</span>
                     <span class="sr-only">(opens in a new tab)</span>
                   </span>
                 </a>
@@ -231,6 +258,70 @@ const groups = sampleGroups.map((g) => ({ ...g, items: g.items.filter((i) => i.u
 
   .is-featured .sample:hover .sample__go {
     color: var(--red-deep);
+  }
+
+  .sample--site {
+    padding-block-start: clamp(16px, 2vw, 20px);
+  }
+
+  .browser {
+    display: block;
+    margin-block-end: 8px;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: var(--ink-3);
+    box-shadow:
+      0 30px 60px -30px rgb(0 0 0 / 0.7),
+      0 0 0 1px var(--line);
+    transition: transform 0.6s var(--ease);
+  }
+
+  .sample--site:hover .browser {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background: var(--ink);
+  }
+
+  .browser__dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .browser__dots i {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+
+  .browser__dots i:first-child {
+    background: var(--red);
+  }
+
+  .browser__url {
+    flex: 1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ink-2);
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .browser img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
   }
 
   .sr-only {
