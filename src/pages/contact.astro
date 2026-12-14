@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const helpful = [
+  'What your company does, in your own words',
+  "What isn't working right now, or what's coming up",
+  'Your timing, and a budget range if you have one',
+];
+---
+
+<Base title="Contact" description="Get in touch with Cutline Communications.">
+  <PageHero eyebrow="Contact">
+    <Fragment slot="title">Let's <span class="serif red">talk.</span></Fragment>
+    <p>
+      Email is the easiest way to reach me. Tell me a little about your company and what you're trying to get done. I read
+      every note myself and usually reply within a couple of days.
+    </p>
+  </PageHero>
+
+  <section class="section contact">
+    <div class="wrap contact__grid">
+      <a class="mail" href={`mailto:${site.email}`} data-spotlight data-reveal>
+        <span class="mail__label">Email</span>
+        <span class="mail__address">{site.email}</span>
+        <span class="mail__go" aria-hidden="true">→</span>
+      </a>
+
+      <div class="contact__side">
+        <a class="li" href={site.linkedin} target="_blank" rel="noopener" data-reveal style="--delay: 0.06s">
+          <span class="mail__label">LinkedIn</span>
+          <span class="li__name">Austin Hyslip <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <div class="helpful" data-reveal style="--delay: 0.12s">
+          <h2 class="mail__label">Helpful to include</h2>
+          <ul>
+            {helpful.map((h) => <li>{h}</li>)}
+          </ul>
+          <p>Don't worry about getting it perfect. A few sentences is plenty to start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 960px) {
+    .contact__grid {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .mail,
+  .li,
+  .helpful {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: var(--radius-l);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .mail {
+    align-content: space-between;
+    min-block-size: 360px;
+    background: var(--red);
+    color: var(--ink);
+    transition: transform 0.5s var(--ease);
+  }
+
+  .mail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .mail:hover::before {
+    opacity: 1;
+  }
+
+  .mail:hover {
+    transform: translateY(-6px);
+  }
+
+  .mail__label {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .mail__address {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 5vw, 3.6rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .mail__go {
+    display: grid;
+    place-items: center;
+    inline-size: 64px;
+    block-size: 64px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 1.5rem;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .mail:hover .mail__go {
+    transform: rotate(-45deg);
+  }
+
+  .contact__side {
+    display: grid;
+    gap: 20px;
+  }
+
+  .li {
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background 0.3s;
+  }
+
+  .li .mail__label,
+  .helpful .mail__label {
+    color: var(--muted);
+  }
+
+  .li:hover {
+    background: var(--ink-3);
+  }
+
+  .li__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+  }
+
+  .helpful {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .helpful .mail__label {
+    color: var(--muted-dark);
+  }
+
+  .helpful ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .helpful li {
+    position: relative;
+    padding-block: 10px;
+    padding-inline-start: 26px;
+    border-block-end: 1px solid var(--line-dark);
+  }
+
+  .helpful li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    inline-size: 14px;
+    block-size: 3px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .helpful p {
+    color: var(--muted-dark);
+    font-size: 0.95rem;
+  }
+</style>

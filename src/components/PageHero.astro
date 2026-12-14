@@ -1,0 +1,53 @@
+---
+// Shared hero for inner pages.
+interface Props {
+  eyebrow: string;
+}
+const { eyebrow } = Astro.props;
+---
+
+<section class="page-hero grain">
+  <div class="page-hero__glow" aria-hidden="true"></div>
+  <div class="wrap page-hero__inner">
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h1 class="display-l" data-reveal style="--delay: 0.08s"><slot name="title" /></h1>
+    <div class="lede" data-reveal style="--delay: 0.16s"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(150px, 20vw, 230px) clamp(64px, 9vw, 120px);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .page-hero__glow {
+    position: absolute;
+    inset-block-start: -30%;
+    inset-inline-end: -10%;
+    inline-size: min(70vw, 820px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(232 73 45 / 0.35), rgb(124 92 255 / 0.12) 45%, transparent 70%);
+    filter: blur(30px);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  .page-hero__inner {
+    position: relative;
+    display: grid;
+    gap: 28px;
+  }
+
+  .page-hero h1 {
+    max-inline-size: 16ch;
+  }
+
+  @keyframes drift {
+    to {
+      transform: translate(-8%, 12%) scale(1.1);
+    }
+  }
+</style>

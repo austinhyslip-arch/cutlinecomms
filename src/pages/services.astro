@@ -1,0 +1,338 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services.js';
+
+const models = [
+  {
+    title: 'A set project',
+    body: 'A launch or a messaging refresh, with an agreed scope and an end date.',
+  },
+  {
+    title: 'Monthly support',
+    body: 'Ongoing PR or content help for teams that need steady output but not a full-time hire.',
+  },
+  {
+    title: 'Fractional comms lead',
+    body: "Part-time leadership for a company that needs someone to own communications but isn't ready to hire for it.",
+  },
+];
+
+const steps = [
+  { title: 'We talk', body: "A short call about where things stand and what you need. If I'm not the right fit, I'll say so." },
+  { title: 'I listen and read', body: "I talk with your team and read what you've already put out. Customer conversations help a lot if we can get them." },
+  { title: 'We agree on the story', body: 'You get a draft of the core message to react to. We go back and forth until it sounds like you.' },
+  { title: 'I put it to work', body: 'Then it shows up where it counts, whether that means press or the deck your sales team uses tomorrow.' },
+];
+---
+
+<Base title="Services" description="How Cutline Communications helps companies with complicated products tell a clearer story.">
+  <PageHero eyebrow="Services">
+    <Fragment slot="title">Help with the parts of marketing that run on <span class="serif red">words.</span></Fragment>
+    <p>
+      Most teams I work with have a good product and a story that hasn't caught up to it yet. Here's where I can help.
+      You can bring me in for one piece or for the whole thing.
+    </p>
+  </PageHero>
+
+  <nav class="jump wrap" aria-label="Services on this page">
+    {services.map((s) => <a href={`#${s.id}`}><span>{s.num}</span> {s.title}</a>)}
+  </nav>
+
+  {
+    services.map((s, i) => (
+      <section id={s.id} class:list={['section', 'svc', { 'section--paper': i % 2 === 1 }]}>
+        <div class="wrap svc__grid">
+          <div class="svc__head" data-reveal>
+            <span class="svc__num" aria-hidden="true">{s.num}</span>
+            <h2 class="display-m">{s.title}</h2>
+          </div>
+          <div class="svc__body">
+            <p class="svc__intro" data-reveal>{s.intro}</p>
+            <div class="svc__cols">
+              <div data-reveal style="--delay: 0.06s">
+                <h3 class="svc__label">What this usually includes</h3>
+                <ul class="svc__list">
+                  {s.includes.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div class="svc__proof" data-reveal style="--delay: 0.12s">
+                <h3 class="svc__label">Where I've done it</h3>
+                <p>{s.proof}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section models">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-m" data-reveal>Ways to work together.</h2>
+        <p class="lede" data-reveal style="--delay: 0.08s">
+          Every company is at a different stage, so I keep this flexible. We'll figure out the right shape on our first call.
+        </p>
+      </div>
+      <div class="models__grid">
+        {
+          models.map((m, i) => (
+            <div class="model" data-spotlight data-reveal style={`--delay: ${i * 0.08}s`}>
+              <span class="model__dot" aria-hidden="true" />
+              <h3>{m.title}</h3>
+              <p>{m.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper steps">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>How it usually goes</p>
+        <h2 class="display-m" data-reveal style="--delay: 0.06s">Four steps, no mystery.</h2>
+      </div>
+      <ol class="steps__list">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--delay: ${i * 0.08}s`}>
+              <span class="steps__n">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand heading="Not sure where to start? That's normal." />
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 28px;
+  }
+
+  .jump a {
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .jump a span {
+    color: var(--red);
+    font-weight: 600;
+    margin-inline-end: 4px;
+  }
+
+  .jump a:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .svc {
+    scroll-margin-block-start: 60px;
+  }
+
+  .svc__grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 960px) {
+    .svc__grid {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+    }
+
+    .svc__head {
+      position: sticky;
+      inset-block-start: 120px;
+      align-self: start;
+    }
+  }
+
+  .svc__num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--red);
+    margin-block-end: 20px;
+  }
+
+  .svc__intro {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .svc__cols {
+    display: grid;
+    gap: 32px;
+    margin-block-start: 48px;
+  }
+
+  @media (min-width: 640px) {
+    .svc__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .svc__label {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-block-end: 16px;
+  }
+
+  .section--paper .svc__label {
+    color: var(--muted-dark);
+  }
+
+  .svc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .svc__list li {
+    padding-block: 12px;
+    border-block-end: 1px solid var(--line);
+    padding-inline-start: 26px;
+    position: relative;
+  }
+
+  .section--paper .svc__list li {
+    border-color: var(--line-dark);
+  }
+
+  .svc__list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    inline-size: 14px;
+    block-size: 3px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .svc__proof {
+    align-self: start;
+    padding: 28px;
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .section--paper .svc__proof {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .section--paper .svc__proof .svc__label {
+    color: var(--muted);
+  }
+
+  .models__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .model {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding: 36px 32px 40px;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .model::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .model:hover::before {
+    opacity: 1;
+  }
+
+  .model__dot {
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-block-end: 24px;
+  }
+
+  .model h3 {
+    font-size: 1.7rem;
+  }
+
+  .model p {
+    color: var(--muted);
+  }
+
+  .steps__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steps__list li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-block-start: 20px;
+    border-block-start: 3px solid var(--ink);
+  }
+
+  .steps__n {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--red-deep);
+  }
+
+  .steps__list h3 {
+    font-size: 1.5rem;
+  }
+
+  .steps__list p {
+    color: var(--muted-dark);
+  }
+</style>

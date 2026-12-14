@@ -1,0 +1,290 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site.js';
+
+const facts = [
+  { k: 'Based', v: site.location },
+  { k: 'Started in', v: 'Local TV news' },
+  { k: 'Mostly worked in', v: 'Healthcare and finance' },
+  { k: 'Education', v: 'B.A. in Communications, Arkansas State University' },
+];
+
+const timeline = [
+  { years: '2025 to 2026', role: 'Director of Communications', org: 'Ferrum Health' },
+  { years: '2024 to 2025', role: 'Global PR Manager', org: 'Feedzai' },
+  { years: '2022 to 2024', role: 'Public Relations Manager', org: 'Arvest Bank' },
+  { years: '2021 to 2022', role: 'Customer Communications Manager', org: 'Mercy Hospital' },
+  { years: '2021', role: 'Communications and Product Marketing', org: 'Advanced Family Medicine' },
+  { years: '2017 to 2020', role: 'Main Anchor and Reporter', org: 'Nexstar Broadcasting' },
+];
+
+const promises = [
+  {
+    title: 'Plain language',
+    body: "If a sentence needs a second read, it needs another draft. That goes for my writing too.",
+  },
+  {
+    title: 'Straight answers',
+    body: "I'll tell you when something isn't working, and I'll tell you when I'm not the right person for the job.",
+  },
+  {
+    title: 'Hands on',
+    body: 'You work with me directly. I write the first drafts myself and stay close to the work.',
+  },
+];
+---
+
+<Base title="About" description="Austin Hyslip is a former TV reporter who now helps companies with complicated products explain themselves.">
+  <PageHero eyebrow="About">
+    <Fragment slot="title">Hi, I'm <span class="serif red">Austin.</span></Fragment>
+    <p>
+      I run Cutline Communications. For about ten years I've been helping people understand things. First it was on the
+      evening news, and since then it's been inside companies that were hard to explain.
+    </p>
+  </PageHero>
+
+  <section class="section story">
+    <div class="wrap story__grid">
+      <div class="story__text">
+        <p data-reveal>
+          I started as a TV reporter and anchor. Most days I had a few hours to take something messy and make it make sense
+          for people at home. That habit never really left.
+        </p>
+        <p data-reveal>
+          After the newsroom I moved into healthcare communications. From there I went to PR at a bank and then global PR at
+          a fintech company. Most recently I led communications at Ferrum Health, a healthcare AI company, where I built the
+          function from scratch.
+        </p>
+        <p data-reveal>
+          Across all of it the hard part was the same. Good companies often struggle to say what they do in a way that
+          sticks. I like that problem a lot, and I started Cutline so I could spend more of my time on it.
+        </p>
+      </div>
+
+      <aside class="facts" data-reveal aria-label="Quick facts">
+        <div class="facts__mark" aria-hidden="true">AH</div>
+        <dl>
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="btn btn--ghost facts__link" href={site.linkedin} target="_blank" rel="noopener">
+          LinkedIn <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper promises">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>What you can expect</p>
+        <h2 class="display-m" data-reveal style="--delay: 0.06s">How I like to work.</h2>
+      </div>
+      <div class="promises__grid">
+        {
+          promises.map((p, i) => (
+            <div class="promise" data-reveal style={`--delay: ${i * 0.08}s`}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section timeline">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Experience</p>
+        <h2 class="display-m" data-reveal style="--delay: 0.06s">The short version.</h2>
+      </div>
+      <ol class="timeline__list">
+        {
+          timeline.map((t, i) => (
+            <li data-reveal style={`--delay: ${i * 0.05}s`}>
+              <span class="timeline__years">{t.years}</span>
+              <span class="timeline__role">{t.role}</span>
+              <span class="timeline__org">{t.org}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .story__grid {
+    display: grid;
+    gap: 56px;
+  }
+
+  @media (min-width: 960px) {
+    .story__grid {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 96px;
+      align-items: start;
+    }
+  }
+
+  .story__text {
+    display: grid;
+    gap: 28px;
+    font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+    line-height: 1.55;
+  }
+
+  .story__text p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 4.4em;
+    line-height: 0.82;
+    margin-inline-end: 12px;
+    margin-block-start: 6px;
+    color: var(--red);
+  }
+
+  .facts {
+    position: relative;
+    padding: 36px 32px;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+
+  @media (min-width: 960px) {
+    .facts {
+      position: sticky;
+      inset-block-start: 120px;
+    }
+  }
+
+  .facts__mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 112px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 900;
+    font-size: 2.6rem;
+    letter-spacing: -0.06em;
+    margin-block-end: 28px;
+    overflow: hidden;
+  }
+
+  .facts__mark::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: 4px;
+    background: var(--red);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  .facts dl {
+    margin: 0;
+  }
+
+  .facts dl div {
+    padding-block: 14px;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+  }
+
+  .facts__link {
+    margin-block-start: 28px;
+  }
+
+  .promises__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px 32px;
+  }
+
+  .promise {
+    display: grid;
+    gap: 14px;
+    padding-block-start: 22px;
+    border-block-start: 3px solid var(--red);
+  }
+
+  .promise h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  }
+
+  .promise p {
+    color: var(--muted-dark);
+  }
+
+  .timeline__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .timeline__list li {
+    display: grid;
+    gap: 4px 32px;
+    padding-block: 24px;
+    border-block-end: 1px solid var(--line);
+    transition: padding 0.4s var(--ease);
+  }
+
+  @media (min-width: 800px) {
+    .timeline__list li {
+      grid-template-columns: 180px 1fr auto;
+      align-items: baseline;
+    }
+
+    .timeline__list li:hover {
+      padding-inline-start: 16px;
+    }
+  }
+
+  .timeline__years {
+    color: var(--red);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timeline__role {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    letter-spacing: -0.03em;
+  }
+
+  .timeline__org {
+    color: var(--muted);
+  }
+</style>
