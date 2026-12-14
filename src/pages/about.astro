@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Headshot from '../components/Headshot.astro';
 import { site } from '../data/site.js';
 
 const facts = [
@@ -16,7 +17,7 @@ const timeline = [
   { years: '2024 to 2025', role: 'Global PR Manager', org: 'Feedzai' },
   { years: '2022 to 2024', role: 'Public Relations Manager', org: 'Arvest Bank' },
   { years: '2021 to 2022', role: 'Customer Communications Manager', org: 'Mercy Hospital' },
-  { years: '2021', role: 'Communications and Product Marketing', org: 'Advanced Family Medicine' },
+  { years: '2021', role: 'Communications', org: 'Advanced Family Medicine' },
   { years: '2017 to 2020', role: 'Main Anchor and Reporter', org: 'Nexstar Broadcasting' },
 ];
 
@@ -64,7 +65,7 @@ const promises = [
       </div>
 
       <aside class="facts" data-reveal aria-label="Quick facts">
-        <div class="facts__mark" aria-hidden="true">AH</div>
+        <div class="facts__photo"><Headshot eager caption="Austin Hyslip, founder." /></div>
         <dl>
           {
             facts.map((f) => (
@@ -172,30 +173,8 @@ const promises = [
     }
   }
 
-  .facts__mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    inline-size: 112px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-weight: 900;
-    font-size: 2.6rem;
-    letter-spacing: -0.06em;
-    margin-block-end: 28px;
-    overflow: hidden;
-  }
-
-  .facts__mark::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 50%;
-    block-size: 4px;
-    background: var(--red);
-    box-shadow: 0 0 0 2px var(--ink);
+  .facts__photo {
+    margin-block-end: 20px;
   }
 
   .facts dl {

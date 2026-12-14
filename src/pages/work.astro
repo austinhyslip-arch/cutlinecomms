@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Samples from '../components/Samples.astro';
 
 // Every fact and number below comes from Austin's resume. Don't add or round anything up.
 const cases = [
@@ -76,7 +77,7 @@ const earlier = [
   },
   {
     company: 'Advanced Family Medicine',
-    role: 'Communications and Product Marketing',
+    role: 'Communications',
     years: '2021',
     note: 'Led launch communications for new services and helped grow their share of the local market.',
   },
@@ -138,6 +139,8 @@ const earlier = [
       </article>
     ))
   }
+
+  <Samples />
 
   <section class="section earlier">
     <div class="wrap">

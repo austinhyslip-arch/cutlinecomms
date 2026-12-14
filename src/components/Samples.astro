@@ -1,0 +1,244 @@
+---
+// Work samples, grouped by type. Each card links out to the original piece.
+import { sampleGroups } from '../data/samples.js';
+
+const groups = sampleGroups.map((g) => ({ ...g, items: g.items.filter((i) => i.url) }));
+---
+
+<section class="section samples" id="samples">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 class="display-l" data-reveal>Samples of the <span class="serif red">work.</span></h2>
+      <p class="lede" data-reveal style="--delay: 0.08s">
+        A few pieces I wrote or placed. Each one opens the original in a new tab.
+      </p>
+    </div>
+
+    {
+      groups.map((g) => (
+        <div class="group" id={g.id}>
+          <div class="group__head" data-reveal>
+            <h3>{g.title}</h3>
+            <p>{g.intro}</p>
+          </div>
+          <ul class:list={['grid', `grid--${g.items.filter((i) => !i.featured).length}`]}>
+            {g.items.map((item, i) => (
+              <li class:list={{ 'is-featured': item.featured }} data-reveal style={`--delay: ${i * 0.06}s`}>
+                <a class="sample" href={item.url} target="_blank" rel="noopener" data-spotlight>
+                  <span class="sample__top">
+                    <span class="sample__kind">{item.kind}</span>
+                    {item.tag && <span class="sample__tag">{item.tag}</span>}
+                  </span>
+                  <span class="sample__outlet">
+                    {item.outlet}
+                    {item.date && <span class="sample__date"> / {item.date}</span>}
+                  </span>
+                  <span class="sample__title">{item.title}</span>
+                  {item.body && <span class="sample__body">{item.body}</span>}
+                  {item.quote && <span class="sample__quote serif">“{item.quote}”</span>}
+                  <span class="sample__go">
+                    Read it <span aria-hidden="true">↗</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .samples {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .group + .group {
+    margin-block-start: clamp(56px, 8vw, 96px);
+  }
+
+  .group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block-end: 20px;
+    margin-block-end: 24px;
+    border-block-end: 3px solid var(--red);
+  }
+
+  .group__head h3 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+  }
+
+  .group__head p {
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 760px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .is-featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .grid li {
+    display: flex;
+  }
+
+  .sample {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    inline-size: 100%;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .sample::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.22), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .sample:hover {
+    transform: translateY(-4px);
+  }
+
+  .sample:hover::before {
+    opacity: 1;
+  }
+
+  .is-featured .sample {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .sample__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .sample__kind {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .is-featured .sample__kind {
+    color: var(--red-deep);
+  }
+
+  .sample__tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .sample__outlet {
+    font-weight: 600;
+  }
+
+  .sample__date {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .is-featured .sample__date {
+    color: var(--muted-dark);
+  }
+
+  .sample__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .is-featured .sample__title {
+    font-size: clamp(1.9rem, 4vw, 3.2rem);
+    max-inline-size: 22ch;
+  }
+
+  .sample__body {
+    color: var(--muted);
+    max-inline-size: 62ch;
+  }
+
+  .is-featured .sample__body {
+    color: var(--muted-dark);
+    font-size: 1.1rem;
+  }
+
+  .sample__quote {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    line-height: 1.2;
+    padding-inline-start: 16px;
+    border-inline-start: 3px solid var(--red);
+  }
+
+  .is-featured .sample__quote {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+  }
+
+  .sample__go {
+    margin-block-start: auto;
+    padding-block-start: 12px;
+    font-weight: 600;
+  }
+
+  .sample:hover .sample__go {
+    color: var(--red);
+  }
+
+  .is-featured .sample:hover .sample__go {
+    color: var(--red-deep);
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

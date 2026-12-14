@@ -30,7 +30,10 @@ const helpful = [
       <div class="contact__side">
         <a class="li" href={site.linkedin} target="_blank" rel="noopener" data-reveal style="--delay: 0.06s">
           <span class="mail__label">LinkedIn</span>
-          <span class="li__name">Austin Hyslip <span aria-hidden="true">↗</span></span>
+          <span class="li__who">
+            <img class="li__avatar" src="/images/austin-hyslip-160.webp" width="160" height="160" alt="" loading="lazy" />
+            <span class="li__name">Austin Hyslip <span aria-hidden="true">↗</span></span>
+          </span>
         </a>
 
         <div class="helpful" data-reveal style="--delay: 0.12s">
@@ -147,6 +150,20 @@ const helpful = [
 
   .li:hover {
     background: var(--ink-3);
+  }
+
+  .li__who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .li__avatar {
+    inline-size: 64px;
+    block-size: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px var(--ink-2), 0 0 0 5px var(--red);
   }
 
   .li__name {

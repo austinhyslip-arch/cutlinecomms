@@ -1,7 +1,7 @@
 ---
 // Shared hero for inner pages.
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
 }
 const { eyebrow } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { eyebrow } = Astro.props;
 <section class="page-hero grain">
   <div class="page-hero__glow" aria-hidden="true"></div>
   <div class="wrap page-hero__inner">
-    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
     <h1 class="display-l" data-reveal style="--delay: 0.08s"><slot name="title" /></h1>
     <div class="lede" data-reveal style="--delay: 0.16s"><slot /></div>
   </div>

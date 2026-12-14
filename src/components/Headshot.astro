@@ -1,0 +1,82 @@
+---
+// Austin's headshot, shown the way a newspaper runs a photo: image on top, a red rule,
+// then the cutline (caption) underneath. That's the idea behind the company name.
+interface Props {
+  caption?: string;
+  tilt?: boolean;
+  eager?: boolean;
+}
+const { caption, tilt = false, eager = false } = Astro.props;
+---
+
+<figure class:list={['headshot', { 'headshot--tilt': tilt }]}>
+  <div class="headshot__frame">
+    <img
+      src="/images/austin-hyslip.webp"
+      srcset="/images/austin-hyslip-400.webp 400w, /images/austin-hyslip.webp 800w"
+      sizes="(min-width: 960px) 380px, 90vw"
+      width="800"
+      height="800"
+      alt="Austin Hyslip, smiling, in a navy blazer and checked shirt"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
+  {caption && <figcaption class="headshot__cutline">{caption}</figcaption>}
+</figure>
+
+<style>
+  .headshot {
+    margin: 0;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .headshot--tilt {
+    transform: rotate(-2.5deg);
+  }
+
+  .headshot--tilt:hover {
+    transform: rotate(0deg);
+  }
+
+  .headshot__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--ink-3);
+    box-shadow:
+      0 40px 80px -36px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+
+  .headshot__frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform 1s var(--ease);
+  }
+
+  .headshot:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Warm wash at the bottom so the photo sits into the dark page */
+  .headshot__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgb(24 25 30 / 0.35));
+    pointer-events: none;
+  }
+
+  .headshot__cutline {
+    margin-block-start: 16px;
+    padding-block-start: 12px;
+    border-block-start: 3px solid var(--red);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+</style>
