@@ -113,7 +113,7 @@ const featured = [
         {
           services.map((s, i) => (
             <li data-reveal style={`--delay: ${i * 0.06}s`}>
-              <a class="svc-row" href={`/services/#${s.id}`}>
+              <a class="svc-row" href={`/services/${s.slug}/`}>
                 <span class="svc-row__num">{s.num}</span>
                 <span class="svc-row__title">{s.title}</span>
                 <span class="svc-row__arrow" aria-hidden="true">→</span>

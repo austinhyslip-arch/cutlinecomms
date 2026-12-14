@@ -34,7 +34,7 @@ const steps = [
 ---
 
 <Base
-  title="Communications Services for Healthcare and Fintech Companies | Cutline Communications"
+  title="Healthcare and Fintech Communications Services | Cutline"
   description="Messaging, ICP work and custom websites for AI companies in healthcare and finance. Published prices, from a single project to a fractional communications lead."
   breadcrumbs={[{ name: 'Services', path: '/services/' }]}
 >
@@ -60,6 +60,9 @@ const steps = [
             <a class="svc__price" href={`/pricing/#${s.id === 'enablement' ? 'sales' : s.id === 'content' ? 'writing' : s.id === 'websites' ? 'websites' : 'strategy'}`}>
               {s.from} <span aria-hidden="true">→</span>
               <span class="sr-only">See pricing</span>
+            </a>
+            <a class="svc__more" href={`/services/${s.slug}/`}>
+              More about {s.title.toLowerCase()} <span aria-hidden="true">→</span>
             </a>
           </div>
           <div class="svc__body">
@@ -409,13 +412,20 @@ const steps = [
     transform: translateX(4px);
   }
 
-  .sr-only {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+  .svc__more {
+    display: block;
+    margin-block-start: 16px;
+    font-weight: 600;
+    text-decoration-color: var(--red);
+    text-underline-offset: 4px;
+  }
+
+  .svc__more:hover {
+    color: var(--red);
+  }
+
+  .section--paper .svc__more:hover {
+    color: var(--red-deep);
   }
 
   .model__from {

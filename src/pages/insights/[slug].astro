@@ -1,0 +1,412 @@
+---
+// One page per article in src/content/insights/. Each one links back to the service it's about.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services.js';
+import { formatDate, readMinutes } from '../../data/insights.js';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('insights')).sort((a, b) => b.data.date - a.data.date);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const service = services.find((s) => s.id === d.service);
+const more = posts.filter((p) => p.id !== post.id).slice(0, 3);
+const origin = Astro.site.href.replace(/\/$/, '');
+const path = `/insights/${post.id}/`;
+const minutes = readMinutes(post.body);
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${origin}${path}#article`,
+    headline: d.title,
+    description: d.description,
+    datePublished: d.date.toISOString().slice(0, 10),
+    dateModified: (d.updated ?? d.date).toISOString().slice(0, 10),
+    author: { '@id': `${origin}/#austin` },
+    publisher: { '@id': `${origin}/#org` },
+    mainEntityOfPage: `${origin}${path}`,
+    image: `${origin}/images/og.jpg`,
+    about: service ? { '@id': `${origin}/services/${service.slug}/#service` } : undefined,
+  },
+];
+---
+
+<Base
+  title={d.seoTitle}
+  description={d.description}
+  schema={schema}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Insights', path: '/insights/' },
+    { name: d.title, path },
+  ]}
+>
+  <PageHero eyebrow="Insights">
+    <Fragment slot="title">{d.title}</Fragment>
+    <p>{d.dek}</p>
+  </PageHero>
+
+  <section class="section section--paper article">
+    <div class="wrap">
+      <div class="byline">
+        <img src="/images/austin-hyslip-160.webp" width="160" height="160" alt="" loading="lazy" />
+        <p>
+          <a href="/about/">Austin Hyslip</a>
+          <span><time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time> · {minutes} min read</span>
+        </p>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        service && (
+          <aside class="hire" aria-label="Related service">
+            <p class="hire__label">Want help with this?</p>
+            <p class="hire__title">{service.title}</p>
+            <p>{service.intro}</p>
+            <a class="btn btn--red" href={`/services/${service.slug}/`}>
+              See how it works and what it costs <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </aside>
+        )
+      }
+
+      {
+        d.sources.length > 0 && (
+          <div class="sources">
+            <h2>Sources</h2>
+            <ol>
+              {d.sources.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener">{s.label}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    more.length > 0 && (
+      <section class="section more">
+        <div class="wrap">
+          <h2 class="display-m">Keep reading.</h2>
+          <ul class="more__list">
+            {more.map((p) => (
+              <li>
+                <a href={`/insights/${p.id}/`}>
+                  <span class="more__title">{p.data.title}</span>
+                  <span class="more__meta">{readMinutes(p.body)} min read</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>
+
+<style>
+  .article .wrap {
+    max-inline-size: calc(72ch + 2 * var(--gutter));
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-block-end: 40px;
+    color: var(--ink);
+  }
+
+  .byline img {
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .byline p {
+    display: grid;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .byline a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .byline span {
+    font-size: 0.92rem;
+    color: var(--muted-dark);
+  }
+
+  .prose {
+    color: var(--ink);
+    font-size: 1.12rem;
+    line-height: 1.7;
+  }
+
+  .prose :global(h2) {
+    margin-block: 2em 0.5em;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .prose :global(h3) {
+    margin-block: 1.6em 0.4em;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-block: 0 1.1em;
+  }
+
+  .prose :global(li) {
+    margin-block-end: 0.5em;
+  }
+
+  .prose :global(a) {
+    color: var(--red-deep);
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(a:hover) {
+    color: var(--ink);
+  }
+
+  .prose :global(blockquote) {
+    margin: 1.6em 0;
+    padding-inline-start: 22px;
+    border-inline-start: 4px solid var(--red);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+
+  .prose :global(table) {
+    display: block;
+    inline-size: 100%;
+    overflow-x: auto;
+    margin-block: 1.4em;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 12px 14px;
+    border-block-end: 1px solid var(--line-dark);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+  }
+
+  /* A simple message house diagram, used inside an article. */
+  .prose :global(.house) {
+    display: grid;
+    gap: 10px;
+    margin-block: 1.6em;
+    text-align: center;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .prose :global(.house__roof) {
+    padding: 28px 24px 22px;
+    clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .prose :global(.house__roof strong),
+  .prose :global(.house__base strong),
+  .prose :global(.house__pillar strong) {
+    display: block;
+    margin-block-end: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .prose :global(.house__roof strong) {
+    margin-block-start: 30px;
+    color: var(--red);
+  }
+
+  .prose :global(.house__pillars) {
+    display: grid;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .prose :global(.house__pillars) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .prose :global(.house__pillar) {
+    padding: 18px;
+    border-radius: var(--radius-s);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  .prose :global(.house__pillar strong) {
+    color: var(--red-deep);
+  }
+
+  .prose :global(.house__pillar span) {
+    display: block;
+    margin-block-start: 10px;
+    padding-block-start: 10px;
+    border-block-start: 1px dashed var(--line-dark);
+    color: var(--muted-dark);
+    font-size: 0.92rem;
+  }
+
+  .prose :global(.house__base) {
+    padding: 18px;
+    border-radius: var(--radius-s);
+    background: var(--paper-2);
+  }
+
+  .prose :global(.house__note) {
+    margin-block-start: -0.4em;
+    font-size: 0.9rem;
+    color: var(--muted-dark);
+    text-align: center;
+  }
+
+  .hire {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-block: 56px 48px;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: var(--radius-l);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .hire p {
+    margin: 0;
+  }
+
+  .hire__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .hire__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.03em;
+  }
+
+  .hire .btn {
+    margin-block-start: 8px;
+  }
+
+  .sources {
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .sources h2 {
+    margin-block-end: 12px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+  }
+
+  .sources ol {
+    margin: 0;
+    padding-inline-start: 1.3em;
+  }
+
+  .sources li {
+    margin-block-end: 6px;
+  }
+
+  .sources a {
+    color: var(--red-deep);
+    overflow-wrap: anywhere;
+  }
+
+  .more__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+
+  .more__list a {
+    display: grid;
+    gap: 10px;
+    block-size: 100%;
+    padding: 24px;
+    border-radius: var(--radius-m);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .more__list a:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .more__title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .more__meta {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+</style>

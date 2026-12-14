@@ -57,3 +57,16 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
   keep it.
 - IndexNow: `public/b692f73b54944d269ca48907bbccc101.txt` is the key file. Keep it. After a deploy that adds or changes
   pages, run `npm run indexnow` to tell Bing about every URL in the live sitemap.
+
+## Service pages
+
+- Each service in `src/data/services.js` has its own page at `/services/[slug]/` (`src/pages/services/[slug].astro`),
+  with its own title, description and FAQ in the same file. Prices on those pages come from `pricing.js` through each
+  service's `pricingIds`, so never type a price into a service page. Keep page titles at 60 characters or fewer.
+
+## Insights (blog)
+
+- Articles are Markdown files in `src/content/insights/`, checked by `src/content.config.js`. Each one names the
+  `service` it supports, so it shows up on that service page, and lists its `sources`. Every statistic must link to a
+  real source in that list. `seoTitle` must stay at 60 characters or fewer.
+- After publishing a new article, add it to `public/llms.txt` and run `npm run indexnow` once it's live.

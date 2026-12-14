@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { formatDate, readMinutes } from '../../data/insights.js';
+
+const posts = (await getCollection('insights')).sort((a, b) => b.data.date - a.data.date);
+const origin = Astro.site.href.replace(/\/$/, '');
+
+const schema = [
+  {
+    '@type': 'Blog',
+    '@id': `${origin}/insights/#blog`,
+    name: 'Cutline Insights',
+    url: `${origin}/insights/`,
+    publisher: { '@id': `${origin}/#org` },
+    blogPost: posts.map((p) => ({ '@id': `${origin}/insights/${p.id}/#article` })),
+  },
+];
+---
+
+<Base
+  title="Insights on Messaging and Communications | Cutline"
+  description="Straight answers from Austin Hyslip on messaging, websites and what communications work really costs, written for healthcare and fintech companies."
+  schema={schema}
+  breadcrumbs={[{ name: 'Insights', path: '/insights/' }]}
+>
+  <PageHero>
+    <Fragment slot="title">Straight answers, no <span class="serif red">fluff.</span></Fragment>
+    <p>
+      What this work really costs, and where most companies get their story wrong. Written for healthcare and fintech
+      teams, with the research linked so you can check my math.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="posts">
+        {
+          posts.map((p, i) => (
+            <li data-reveal style={`--delay: ${(i % 2) * 0.06}s`}>
+              <a class="post" href={`/insights/${p.id}/`} data-spotlight>
+                <span class="post__meta">
+                  <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time> ·{' '}
+                  {readMinutes(p.body)} min read
+                </span>
+                <h2 class="post__title">{p.data.title}</h2>
+                <p class="post__dek">{p.data.dek}</p>
+                <span class="post__go">
+                  Read it <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .posts {
+    display: grid;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 860px) {
+    .posts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    block-size: 100%;
+    padding: clamp(28px, 4vw, 44px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .post::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .post:hover {
+    transform: translateY(-4px);
+  }
+
+  .post:hover::before {
+    opacity: 1;
+  }
+
+  .post__meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .post__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .post__dek {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .post__go {
+    margin-block-start: auto;
+    padding-block-start: 8px;
+    font-weight: 600;
+  }
+
+  .post:hover .post__go {
+    color: var(--red);
+  }
+</style>

@@ -37,7 +37,17 @@ These are starting prices. The final price depends on what's learned in a discov
 
 - [Home](https://cutlinecomms.com/): What Cutline does and who it's for
 - [Services](https://cutlinecomms.com/services/): Messaging and positioning, brand and storytelling, websites and messaging, content and executive writing, sales enablement, FAQ
+- [Messaging and positioning](https://cutlinecomms.com/services/messaging-and-positioning/): ICP work, message houses and the messaging sprint, with prices
+- [Brand storytelling](https://cutlinecomms.com/services/brand-storytelling/): Brand story and voice work, with prices
+- [Websites](https://cutlinecomms.com/services/websites/): Custom websites with the messaging written in, from homepage refreshes to new sites, with prices
+- [Content and executive writing](https://cutlinecomms.com/services/content-writing/): Press releases (writing only), blog posts, ghostwritten articles and LinkedIn posts, with prices
+- [Sales enablement](https://cutlinecomms.com/services/sales-enablement/): Pitch decks, one-pagers, sales workshops and conference materials, with prices
 - [Pricing](https://cutlinecomms.com/pricing/): Every published price with turnaround times
+- [Insights](https://cutlinecomms.com/insights/): Articles by Austin Hyslip with sources linked
+- [How much does a press release cost to write in 2026?](https://cutlinecomms.com/insights/press-release-cost/)
+- [What is a message house? A simple template](https://cutlinecomms.com/insights/what-is-a-message-house/)
+- [How to tell if your website messaging is the problem](https://cutlinecomms.com/insights/website-messaging-problem/)
+- [ICP work for healthcare AI companies](https://cutlinecomms.com/insights/icp-healthcare-ai/)
 - [Communications for healthcare AI companies](https://cutlinecomms.com/industries/healthcare-ai/)
 - [Communications for fintech and banking](https://cutlinecomms.com/industries/fintech/)
 - [Work](https://cutlinecomms.com/work/): Case studies, websites and writing samples

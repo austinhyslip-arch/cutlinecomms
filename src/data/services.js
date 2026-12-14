@@ -1,9 +1,37 @@
-// Services, used on the homepage list and the services page.
+// Services, used on the homepage list, the services page and each page under /services/[slug]/.
+// pricingIds point at items in pricing.js, so prices only live in one place.
 // Every "proof" line comes from Austin's resume or work he has confirmed. Don't add numbers that aren't there.
 // Austin does not offer media pitching. Press releases are writing only.
 export const services = [
   {
     id: 'messaging',
+    slug: 'messaging-and-positioning',
+    pageTitle: 'Messaging and Positioning Consultant | Cutline',
+    description:
+      'Messaging and positioning for AI companies in healthcare and finance. ICP work starts at $3,500 and a message house at $4,000.',
+    h1: 'Messaging and positioning for healthcare and fintech',
+    h1Accent: 'companies.',
+    pricingIds: ['icp', 'message-house', 'messaging-sprint'],
+    samples: [],
+    caseSlug: 'ferrum-health',
+    faq: [
+      {
+        q: 'What is a message house?',
+        a: 'A message house is a one-page framework that holds your core message at the top, the three or four pillars that support it and the proof points under each pillar. It keeps your website and your sales team saying the same thing. A message house from Cutline starts at $4,000.',
+      },
+      {
+        q: 'What is ICP work?',
+        a: "ICP stands for ideal customer profile. It's the work of defining who actually buys from you, who makes the decision and what each of them needs to hear. Good messaging starts here, because you can't write for everyone at once. ICP work starts at $3,500.",
+      },
+      {
+        q: 'How long does messaging work take?',
+        a: 'ICP work and a message house each take about 2 weeks. The messaging sprint covers both, plus new homepage copy, in about 3 weeks. Most of that time goes to talking with your team and reading what your customers say.',
+      },
+      {
+        q: 'Should we fix our messaging before we redo our website?',
+        a: "Usually, yes. A new website built on a message that isn't settled tends to get rewritten within a year. If you need both, the messaging sprint gets the message right and writes your homepage from it, so the rest of the site has something solid to build on.",
+      },
+    ],
     num: '01',
     title: 'Messaging and positioning',
     from: 'From $3,500',
@@ -20,6 +48,29 @@ export const services = [
   },
   {
     id: 'brand',
+    slug: 'brand-storytelling',
+    pageTitle: 'Brand Storytelling Consultant | Cutline Communications',
+    description:
+      'Brand story and voice work for healthcare and fintech companies. A written brand story and a voice guide your team can use, from $5,000.',
+    h1: 'A brand story your whole team can',
+    h1Accent: 'use.',
+    pricingIds: ['brand-story'],
+    samples: [],
+    caseSlug: null,
+    faq: [
+      {
+        q: "What's the difference between messaging and a brand story?",
+        a: "Messaging is what you say to a specific buyer to show why you're the right choice. A brand story is the bigger picture of who you are and why the company exists. The two should agree, and if you only have budget for one, I'd usually start with messaging.",
+      },
+      {
+        q: "What's in a voice and tone guide?",
+        a: 'It describes how your company sounds in writing, with before and after examples from your own materials. The goal is that anyone on your team can write a post or an email that sounds like the company.',
+      },
+      {
+        q: 'How much does brand story work cost?',
+        a: 'Brand story and voice work starts at $5,000 and takes about 3 weeks. Along with the story and the voice guide, you get company boilerplate and leadership bios.',
+      },
+    ],
     num: '02',
     title: 'Brand and storytelling',
     from: 'From $5,000',
@@ -36,6 +87,33 @@ export const services = [
   },
   {
     id: 'websites',
+    slug: 'websites',
+    pageTitle: 'Website Messaging and Custom Sites | Cutline Communications',
+    description:
+      'Custom websites with the messaging written in, for healthcare and fintech companies. Rebuilds start at $8,000 and new sites at $11,000.',
+    h1: 'Websites with the messaging built',
+    h1Accent: 'in.',
+    pricingIds: ['homepage-refresh', 'site-remessage', 'site-rebuild', 'site-new', 'extra-page', 'care-plan'],
+    samples: ['websites'],
+    caseSlug: 'ferrum-health',
+    faq: [
+      {
+        q: 'How much does a website rebuild cost compared to a new site?',
+        a: 'Re-messaging your current site starts at $4,500 for up to 5 pages. A rebuild that keeps your brand and content starts at $8,000. A new site built from scratch with the messaging written in starts at $11,000 for up to 6 pages.',
+      },
+      {
+        q: 'Do you use WordPress or a template?',
+        a: "No. I build each site with hand-written code, which keeps it fast and makes it look like your company instead of a theme. If you'd rather stay on your current platform, I can write the messaging and copy for your developer to put in.",
+      },
+      {
+        q: 'How much of my time does a website take?',
+        a: 'Not much. I handle the writing and the build. You review at a few key points, starting with the messaging and ending with the finished site before it goes live.',
+      },
+      {
+        q: 'What happens after launch?',
+        a: "You get a clean handoff so the site is yours. If you'd rather not deal with updates, the website care plan covers small changes and fixes for $350 a month.",
+      },
+    ],
     num: '03',
     title: 'Websites and messaging',
     from: 'From $2,000',
@@ -53,6 +131,33 @@ export const services = [
   },
   {
     id: 'content',
+    slug: 'content-writing',
+    pageTitle: 'Content and Executive Writing | Cutline Communications',
+    description:
+      'Ghostwritten executive articles and blog posts for healthcare and fintech companies, plus press releases. Press releases start at $750.',
+    h1: 'Content and executive writing that sounds like',
+    h1Accent: 'you.',
+    pricingIds: ['press-release', 'media-kit', 'launch-kit', 'blog-post', 'exec-article', 'linkedin-post', 'case-study', 'content-retainer'],
+    samples: ['writing', 'releases'],
+    caseSlug: 'ferrum-health',
+    faq: [
+      {
+        q: 'How much does a press release cost?',
+        a: "A press release from Cutline starts at $750 and takes about 3 business days. That covers the writing and edits. I don't do media pitching, so you or your agency send it out. For a bigger announcement, the launch writing kit at $2,500 adds a blog post, 4 LinkedIn posts and a website announcement.",
+      },
+      {
+        q: 'How much does a blog post or ghostwritten article cost?',
+        a: 'A blog post starts at $800 and a ghostwritten executive article or op-ed starts at $1,200. LinkedIn posts are $200 each, or 8 a month for $1,400.',
+      },
+      {
+        q: 'How does ghostwriting work?',
+        a: "I start with a short interview with your executive, then write the piece in their voice. They review it and we go back and forth until it sounds like something they'd say. Their name goes on it.",
+      },
+      {
+        q: 'Do you pitch reporters?',
+        a: "No. I write the press releases and executive articles, and your team or agency handles outreach. I've managed agency partners before, so I'm happy to work alongside yours.",
+      },
+    ],
     num: '04',
     title: 'Content and executive writing',
     from: 'From $200',
@@ -70,6 +175,33 @@ export const services = [
   },
   {
     id: 'enablement',
+    slug: 'sales-enablement',
+    pageTitle: 'Sales Enablement Consultant | Cutline Communications',
+    description:
+      'Pitch decks and one-pagers for healthcare and fintech sales teams, plus workshops that help reps use the new story. One-pagers start at $800.',
+    h1: 'Sales materials that tell the same',
+    h1Accent: 'story.',
+    pricingIds: ['one-pager', 'pitch-deck', 'sales-workshop', 'conference'],
+    samples: [],
+    caseSlug: 'ferrum-health',
+    faq: [
+      {
+        q: 'What is sales enablement?',
+        a: "It's everything that helps your sales team sell, from the pitch deck to the way reps explain what you do on a call. My part is the story and the words, then the coaching that helps the team use them.",
+      },
+      {
+        q: 'Do you design the pitch deck?',
+        a: 'I write the story arc and the words on every slide. Your designer or your existing deck template handles the look.',
+      },
+      {
+        q: 'How much does a pitch deck cost?',
+        a: 'Pitch deck story and copy starts at $3,500 and takes about 2 weeks. It works for a sales deck or a fundraising deck.',
+      },
+      {
+        q: 'What happens in a sales messaging workshop?',
+        a: "It's a half-day working session with your sales team. We go through the message together and practice using it, and the team keeps the materials. Workshops start at $3,500.",
+      },
+    ],
     num: '05',
     title: 'Sales enablement',
     from: 'From $800',

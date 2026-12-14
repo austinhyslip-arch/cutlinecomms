@@ -1,0 +1,344 @@
+---
+// One page per service, built from services.js. Prices come from pricing.js through each service's pricingIds.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Samples from '../../components/Samples.astro';
+import Faq from '../../components/Faq.astro';
+import { services } from '../../data/services.js';
+import { pricing, money } from '../../data/pricing.js';
+import { cases } from '../../data/cases.js';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props;
+const origin = Astro.site.href.replace(/\/$/, '');
+const path = `/services/${s.slug}/`;
+
+const allItems = pricing.flatMap((cat) => cat.items.map((item) => ({ ...item, cat: cat.id })));
+const offers = s.pricingIds.map((id) => allItems.find((item) => item.id === id)).filter(Boolean);
+const related = s.caseSlug ? cases.find((c) => c.slug === s.caseSlug) : null;
+const others = services.filter((o) => o.id !== s.id);
+const reading = (await getCollection('insights')).filter((p) => p.data.service === s.id);
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${origin}${path}#service`,
+    name: s.title,
+    serviceType: s.title,
+    description: s.description,
+    provider: { '@id': `${origin}/#org` },
+    areaServed: { '@type': 'Country', name: 'United States' },
+    url: `${origin}${path}`,
+    offers: offers.map((item) => ({
+      '@type': 'Offer',
+      name: item.name,
+      description: item.body,
+      url: `${origin}/pricing/#${item.id}`,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: item.price,
+        priceCurrency: 'USD',
+        minPrice: item.price,
+        ...(item.unit ? { unitText: item.unit.toUpperCase() } : {}),
+      },
+    })),
+  },
+];
+---
+
+<Base
+  title={s.pageTitle}
+  description={s.description}
+  schema={schema}
+  breadcrumbs={[
+    { name: 'Services', path: '/services/' },
+    { name: s.title, path },
+  ]}
+>
+  <PageHero eyebrow={s.title}>
+    <Fragment slot="title">{s.h1}{' '}<span class="serif red">{s.h1Accent}</span></Fragment>
+    <p>{s.intro}</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap detail">
+      <div data-reveal>
+        <h2 class="display-m">What you get.</h2>
+        <ul class="detail__list">
+          {s.includes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <aside class="detail__proof" data-reveal style="--delay: 0.08s">
+        <h2 class="detail__label">Where I've done it</h2>
+        <p>{s.proof}</p>
+        {related && (
+          <a class="detail__link" href={`/work/${related.slug}/`}>
+            Read the {related.company} case study <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="prices">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-m" data-reveal>What it costs.</h2>
+        <p class="lede" data-reveal style="--delay: 0.08s">
+          These are starting prices. You'll get a written quote after a short call, before anything starts.
+          {' '}<a href="/pricing/">See every price</a>.
+        </p>
+      </div>
+      <ul class="offers">
+        {
+          offers.map((item, i) => (
+            <li class:list={['offer', { 'offer--featured': item.featured }]} data-reveal style={`--delay: ${(i % 3) * 0.06}s`}>
+              {item.featured && <span class="offer__tag">{item.featured}</span>}
+              <h3 class="offer__name">{item.name}</h3>
+              <p class="offer__price">
+                <span class="offer__from">From</span> {money(item.price)}
+                {item.unit && <small>/{item.unit}</small>}
+              </p>
+              <p class="offer__body">{item.body}</p>
+              <p class="offer__time">{item.turnaround}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {s.samples.length > 0 && <Samples only={s.samples} heading="Examples of this work." />}
+
+  <Faq items={s.faq} title={`${s.title} questions`} paper={s.samples.length > 0} />
+
+  {
+    reading.length > 0 && (
+      <section class="section reading">
+        <div class="wrap">
+          <h2 class="display-m" data-reveal>Read more on this.</h2>
+          <ul class="more__list">
+            {reading.map((p) => (
+              <li data-reveal>
+                <a href={`/insights/${p.id}/`}>
+                  <span class="more__title">{p.data.title}</span>
+                  <span class="more__from">Read the article</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section more">
+    <div class="wrap">
+      <h2 class="display-m" data-reveal>Other ways I can help.</h2>
+      <ul class="more__list">
+        {
+          others.map((o, i) => (
+            <li data-reveal style={`--delay: ${i * 0.05}s`}>
+              <a href={`/services/${o.slug}/`}>
+                <span class="more__title">{o.title}</span>
+                <span class="more__from">{o.from}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .detail {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 960px) {
+    .detail {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+  }
+
+  .detail__list {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+
+  .detail__list li {
+    position: relative;
+    padding-block: 14px;
+    padding-inline-start: 28px;
+    border-block-end: 1px solid var(--line);
+    font-size: 1.1rem;
+  }
+
+  .detail__list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc(14px + 0.8em);
+    inline-size: 14px;
+    block-size: 3px;
+    border-radius: 2px;
+    background: var(--red);
+  }
+
+  .detail__proof {
+    display: grid;
+    gap: 16px;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .detail__label {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .detail__link {
+    font-weight: 600;
+    text-decoration-color: var(--red);
+    text-underline-offset: 4px;
+  }
+
+  .detail__link:hover {
+    color: var(--red);
+  }
+
+  .section--paper .lede a {
+    color: var(--red-deep);
+  }
+
+  .offers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border-radius: var(--radius-m);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+    color: var(--ink);
+  }
+
+  .offer--featured {
+    box-shadow: inset 0 0 0 2px var(--red);
+  }
+
+  .offer__tag {
+    align-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .offer__name {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .offer__price {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+  }
+
+  .offer__price small {
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .offer__from {
+    font-size: 0.45em;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--muted-dark);
+  }
+
+  .offer__body {
+    margin: 0;
+    color: var(--muted-dark);
+  }
+
+  .offer__time {
+    margin: auto 0 0;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--line-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .more__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+
+  .more__list a {
+    display: grid;
+    gap: 6px;
+    padding: 24px;
+    border-radius: var(--radius-m);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .more__list a:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .more__title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .reading + .more {
+    padding-block-start: 0;
+  }
+
+  .more__from {
+    color: var(--red);
+    font-weight: 600;
+  }
+</style>

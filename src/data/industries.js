@@ -4,7 +4,7 @@ export const industries = [
     slug: 'healthcare-ai',
     name: 'Healthcare AI',
     faqTitle: 'Healthcare AI questions',
-    title: 'Communications for Healthcare AI Companies | Cutline Communications',
+    title: 'Healthcare AI Communications | Cutline Communications',
     description:
       'Messaging, ICP work and custom websites for healthcare AI companies that sell to health systems. From Austin Hyslip, former Director of Communications at Ferrum Health.',
     h1: 'Communications for healthcare AI',
@@ -61,7 +61,7 @@ export const industries = [
     slug: 'fintech',
     name: 'Fintech and banking',
     faqTitle: 'Fintech and banking questions',
-    title: 'Communications for Fintech and Banking Companies | Cutline Communications',
+    title: 'Fintech and Banking Communications | Cutline Communications',
     description:
       'Messaging, brand storytelling and executive writing for fintech companies and banks. From Austin Hyslip, former Global PR Manager at Feedzai.',
     h1: 'Communications for fintech and',

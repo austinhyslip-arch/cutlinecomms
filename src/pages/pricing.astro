@@ -5,6 +5,9 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { pricing, rates, money } from '../data/pricing.js';
 import { pricingFaq } from '../data/faq.js';
+import { services } from '../data/services.js';
+
+const serviceSlug = (id) => services.find((s) => s.id === id)?.slug;
 
 const origin = Astro.site.href.replace(/\/$/, '');
 
@@ -64,7 +67,7 @@ const schema = [
 ---
 
 <Base
-  title="Communications Consultant Pricing and Rates | Cutline Communications"
+  title="Communications Consultant Pricing | Cutline Communications"
   description="Published prices for every Cutline Communications service. A press release starts at $750 and a new website with messaging at $11,000. The hourly rate is $200."
   schema={schema}
   breadcrumbs={[{ name: 'Pricing', path: '/pricing/' }]}
@@ -117,7 +120,7 @@ const schema = [
             </div>
             {cat.service && (
               <p class="lede" data-reveal style="--delay: 0.08s">
-                <a href={`/services/#${cat.service}`}>How this work goes</a>
+                <a href={`/services/${serviceSlug(cat.service)}/`}>How this work goes</a>
               </p>
             )}
           </div>
