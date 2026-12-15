@@ -1,6 +1,6 @@
 # Cutline Communications
 
-> Cutline Communications is a communications consultancy run by Austin Hyslip. It builds messaging for AI companies in healthcare and finance, starting with ICP work and a message house. That messaging then becomes the brand story and the custom-built website, plus the content and sales materials that carry it. Cutline writes press releases and executive articles but does not do media pitching. Fully remote, based in the U.S. Prices are published.
+> Cutline Communications is a communications consultancy run by Austin Hyslip. It builds messaging for AI companies in healthcare and finance, starting with ICP work and a message house. That messaging then becomes the brand story and the custom-built website, plus the content and sales materials that carry it. Cutline writes press releases and executive articles, and can send releases out on a newswire, but does not do media pitching. Fully remote, based in the U.S. Prices are published.
 
 Austin Hyslip has ten years of communications experience. Most recently he was Director of Communications at Ferrum Health, a healthcare AI company. Before that he was Global PR Manager at Feedzai, an AI fraud prevention company. Earlier roles include PR Manager at Arvest Bank and communications roles at Mercy Hospital and Advanced Family Medicine. He started his career as a TV news anchor and reporter. B.A. in Communications, Arkansas State University.
 
@@ -22,7 +22,8 @@ These are starting prices. The final price depends on what's learned in a discov
 - Website rebuild, up to 6 pages: $8,000 (4 to 6 weeks)
 - New website built from scratch with messaging, up to 6 pages: $11,000 (6 to 8 weeks)
 - Extra website page: $750. Website care plan: $350/month.
-- Press release, writing only with no pitching: $750 (3 business days)
+- Press release, written and edited, no pitching: $750 (3 business days)
+- Newswire distribution, sending a finished release through a wire like PR Newswire or Business Wire: $200 plus the wire's own fee at cost
 - Media kit: $2,000 (2 weeks)
 - Launch writing kit, with a press release, a blog post, 4 LinkedIn posts and a website announcement: $2,500 (2 weeks)
 - Blog post: $800 (1 week)
@@ -40,7 +41,7 @@ These are starting prices. The final price depends on what's learned in a discov
 - [Brand positioning and messaging strategy](https://cutlinecomms.com/services/messaging-and-positioning/): ICP work, message houses, the value proposition and positioning statement, and the messaging sprint, with prices
 - [Brand storytelling](https://cutlinecomms.com/services/brand-storytelling/): Brand story and voice work, with prices
 - [Websites](https://cutlinecomms.com/services/websites/): Custom websites with the messaging written in, from homepage refreshes to new sites, with prices
-- [Content and executive writing](https://cutlinecomms.com/services/content-writing/): Press releases (writing only), blog posts, ghostwritten articles and LinkedIn posts, with prices
+- [Content and executive writing](https://cutlinecomms.com/services/content-writing/): Press releases with optional newswire distribution, blog posts, ghostwritten articles and LinkedIn posts, with prices
 - [Sales enablement](https://cutlinecomms.com/services/sales-enablement/): Pitch decks, one-pagers, sales workshops and conference materials, with prices
 - [Pricing](https://cutlinecomms.com/pricing/): Every published price with turnaround times
 - [Insights](https://cutlinecomms.com/insights/): Articles by Austin Hyslip with sources linked

@@ -106,7 +106,14 @@ export const pricing = [
         name: 'Press release',
         price: 750,
         turnaround: '3 business days',
-        body: 'Written and edited, ready for you or your agency to send. Writing only, no media pitching.',
+        body: 'Written and edited, ready for you to send, or I can send it for you. No media pitching.',
+      },
+      {
+        id: 'wire-distribution',
+        name: 'Newswire distribution',
+        price: 200,
+        turnaround: 'Add-on to a press release',
+        body: "I send your finished release through the wire you pick, like PR Newswire or Business Wire. The wire's own fee is passed through at cost.",
       },
       {
         id: 'media-kit',

@@ -1,7 +1,7 @@
 // Services, used on the homepage list, the services page and each page under /services/[slug]/.
 // pricingIds point at items in pricing.js, so prices only live in one place.
 // Every "proof" line comes from Austin's resume or work he has confirmed. Don't add numbers that aren't there.
-// Austin does not offer media pitching. Press releases are writing only.
+// Austin does not offer media pitching. Press releases are writing, plus optional newswire distribution.
 // costsHeading is the H2 over each page's prices. extra is an optional section shown after "What you get."
 // Its paragraphs are trusted HTML, so links can go inside them.
 export const services = [
@@ -152,13 +152,13 @@ export const services = [
       'Ghostwritten executive articles and blog posts for healthcare and fintech companies, plus press releases. Press releases start at $750.',
     h1: 'Content and executive writing that sounds like',
     h1Accent: 'you.',
-    pricingIds: ['press-release', 'media-kit', 'launch-kit', 'blog-post', 'exec-article', 'linkedin-post', 'case-study', 'content-retainer'],
+    pricingIds: ['press-release', 'wire-distribution', 'media-kit', 'launch-kit', 'blog-post', 'exec-article', 'linkedin-post', 'case-study', 'content-retainer'],
     samples: ['writing', 'releases'],
     caseSlug: 'ferrum-health',
     faq: [
       {
         q: 'How much does a press release cost?',
-        a: "A press release from Cutline starts at $750 and takes about 3 business days. That covers the writing and edits. I don't do media pitching, so you or your agency send it out. For a bigger announcement, the launch writing kit at $2,500 adds a blog post, 4 LinkedIn posts and a website announcement.",
+        a: "A press release from Cutline starts at $750 and takes about 3 business days. That covers the writing and edits. If you want me to send it through a newswire like PR Newswire or Business Wire, that's $200 more plus the wire's own fee at cost. I don't do media pitching. For a bigger announcement, the launch writing kit at $2,500 adds a blog post, 4 LinkedIn posts and a website announcement.",
       },
       {
         q: 'How much does a blog post or ghostwritten article cost?',

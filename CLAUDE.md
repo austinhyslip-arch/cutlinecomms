@@ -12,7 +12,7 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 ## Positioning
 
 - Lead with messaging, ICP work, the message house, brand storytelling, custom websites and content.
-- Austin does NOT offer media pitching or media relations as a service. Press releases are writing only. Past PR results stay in case studies as history.
+- Austin does NOT offer media pitching or media relations as a service. Press releases are writing, plus optional newswire distribution at $200 on top of the wire's own fee. Still no pitching. Past PR results stay in case studies as history.
 - Prices live in `src/data/pricing.js` and show on `/pricing/`, the services page, the FAQ and `public/llms.txt`. Keep them in sync.
 - Public email is austin@cutlinecomms.com (forwarded by Cloudflare Email Routing). Never put a personal address in the code.
 

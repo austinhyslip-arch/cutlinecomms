@@ -46,7 +46,7 @@ export const servicesFaq = [
 export const pricingFaq = [
   {
     q: 'How much does a press release cost?',
-    a: "A press release from Cutline starts at $750 and takes about 3 business days. That covers the writing and edits. I don't do media pitching, so you or your agency send it out. For a bigger announcement, the launch writing kit at $2,500 adds a blog post, 4 LinkedIn posts and a website announcement.",
+    a: "A press release from Cutline starts at $750 and takes about 3 business days. That covers the writing and edits. If you want me to send it through a newswire like PR Newswire or Business Wire, that's $200 more plus the wire's own fee at cost. I don't do media pitching. For a bigger announcement, the launch writing kit at $2,500 adds a blog post, 4 LinkedIn posts and a website announcement.",
   },
   {
     q: 'How much does a message house cost?',
