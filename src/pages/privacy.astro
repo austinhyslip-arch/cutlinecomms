@@ -15,7 +15,7 @@ import { legalUpdated } from '../data/legal.js';
     <h2>The short version</h2>
     <p>
       This site has no accounts, so I only get your personal details if you email me or book a call. I use two
-      analytics tools to see how people use the site, but only if you say yes in the cookie banner. I don't sell your
+      analytics tools to see how people use the site, and you can turn them off any time. I don't sell your
       information.
     </p>
   </div>
@@ -45,8 +45,8 @@ import { legalUpdated } from '../data/legal.js';
   <h2>Analytics on this site</h2>
   <p>
     I use two tools to understand which pages people read and where the site could be clearer. Both of them use cookies
-    and similar technology. Neither one tells me who you are by name. Neither one loads until you allow analytics in
-    the cookie banner, and you can change that choice any time. The
+    and similar technology. Neither one tells me who you are by name. In the United States and most other places they're
+    on by default and you can turn them off. In the EU, the UK and Switzerland they only load if you say yes. The
     {' '}<a href="/cookies/">cookie policy</a>{' '}
     lists every cookie and what it does.
   </p>
@@ -86,8 +86,8 @@ import { legalUpdated } from '../data/legal.js';
   <h2>Your choices</h2>
   <ul>
     <li>
-      You can change your cookie choice at any time with the "Cookie settings" link at the bottom of every page. Saying
-      no keeps both analytics tools off.
+      You can change your cookie choice at any time with the "Cookie settings" link at the bottom of every page. Turning
+      analytics off stops both tools.
     </li>
     <li>You can also block or delete cookies in your browser settings. The site works fine without them.</li>
     <li>
@@ -101,8 +101,10 @@ import { legalUpdated } from '../data/legal.js';
     </li>
   </ul>
   <p>
-    Some browsers send a "Do Not Track" signal. There's no shared standard for how sites should respond to it, so this
-    site doesn't change its behavior when it sees one. The choices above are the reliable way to opt out.
+    If your browser sends a Global Privacy Control signal, the site treats it as a request not to share your visit for
+    advertising and keeps marketing cookies off. Some browsers also send an older "Do Not Track" signal. There's no
+    shared standard for how sites should respond to that one, so this site doesn't change its behavior when it sees it.
+    The choices above are the reliable way to opt out.
   </p>
 
   <h2>Visitors outside the U.S.</h2>

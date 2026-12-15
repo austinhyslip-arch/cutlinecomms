@@ -49,11 +49,17 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 
 ## Tracking and legal pages
 
-- Tracking is consent gated. `src/layouts/Base.astro` sets Google Consent Mode to denied by default and defines
+- Tracking has two modes. `functions/_middleware.js` (a Cloudflare Pages Function) sets `data-region` on `<html>`
+  from the visitor's country: `opt-in` for the EU, EEA, UK, Switzerland and unknown countries, `opt-out` everywhere
+  else. With no attribute (local preview) the page acts as opt-in. In opt-out regions analytics and marketing start on
+  (marketing stays off if the browser sends Global Privacy Control). `public/_routes.json` keeps the function off
+  static assets.
+- `src/layouts/Base.astro` sets Google Consent Mode to denied by default and defines
   `window.cutlineApplyConsent`, which is the only thing that loads the Google tag (GTM-TTTKVXF4, if analytics or
   marketing is allowed) and Microsoft Clarity (zt4hd0hxdc, if analytics is allowed), then sends Clarity `consentv2`.
   Never add a tracking script that loads outside that function.
-- `src/components/CookieBanner.astro` is the banner. Accept all and Reject all stay equally prominent. The choice lives
+- `src/components/CookieBanner.astro` is a small notice: OK and Settings in opt-out regions, Accept, Reject and Choose
+  in opt-in regions, where Accept and Reject stay equally prominent. Keep it small. The choice lives
   in localStorage `cutline-consent` as `{ v: 1, analytics, marketing, at }`. Any `[data-cookie-settings]` element
   reopens it (the footer has one). Withdrawing consent clears tracking cookies and reloads. If a new tracker or cookie
   is added, list it on `/cookies/` and update its date.

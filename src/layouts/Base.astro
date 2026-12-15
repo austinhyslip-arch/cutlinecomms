@@ -118,10 +118,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
   <head>
     <meta charset="utf-8" />
     <!--
-      Consent first. Nothing that tracks visitors loads until they choose in the cookie banner.
-      Google Consent Mode starts with everything denied. Once a visitor makes a choice, cutlineApplyConsent()
-      updates Consent Mode and loads Google Tag Manager (GTM-TTTKVXF4) and Microsoft Clarity (zt4hd0hxdc).
-      A saved choice is applied right away on later visits. The banner itself lives in CookieBanner.astro.
+      Two consent modes, picked by functions/_middleware.js, which sets data-region on <html> from the visitor's country.
+      opt-in  (EU, EEA, UK, Switzerland, or unknown): nothing tracks until the visitor says yes in the cookie banner.
+      opt-out (everywhere else, including the US): analytics runs by default and visitors can turn it off. Marketing
+      also runs by default unless the browser sends Global Privacy Control.
+      cutlineApplyConsent() is the only thing that loads Google Tag Manager (GTM-TTTKVXF4) and Microsoft Clarity
+      (zt4hd0hxdc). A saved choice always wins. The banner itself lives in CookieBanner.astro.
     -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -138,6 +140,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
       gtag('js', new Date());
 
       window.cutlineApplyConsent = function (c) {
+        window.__cutlineConsent = c;
         var on = function (b) { return b ? 'granted' : 'denied'; };
         gtag('consent', 'update', {
           analytics_storage: on(c.analytics),
@@ -171,10 +174,17 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
         }
       };
 
-      try {
-        var saved = JSON.parse(localStorage.getItem('cutline-consent'));
-        if (saved && saved.v === 1) window.cutlineApplyConsent(saved);
-      } catch (e) {}
+      (function () {
+        var region = document.documentElement.getAttribute('data-region') === 'opt-out' ? 'opt-out' : 'opt-in';
+        window.cutlineRegion = region;
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem('cutline-consent')); } catch (e) {}
+        if (saved && saved.v === 1) {
+          window.cutlineApplyConsent(saved);
+        } else if (region === 'opt-out') {
+          window.cutlineApplyConsent({ v: 1, analytics: true, marketing: !navigator.globalPrivacyControl, implied: true });
+        }
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

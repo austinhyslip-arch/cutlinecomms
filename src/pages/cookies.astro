@@ -14,8 +14,9 @@ import { legalUpdated } from '../data/legal.js';
   <div class="legal__short">
     <h2>The short version</h2>
     <p>
-      Analytics and marketing cookies only run if you say yes in the cookie banner. If you say no, or never answer, they
-      stay off and the site works the same. You can change your mind any time.
+      How cookies work here depends on where you are. In the United States and most other places, analytics and
+      marketing cookies are on by default and you can turn them off. In the EU, the UK and Switzerland, they stay off
+      unless you say yes. Either way the site works the same, and you can change your mind any time.
     </p>
     <p>
       <button class="cookie-policy__btn" type="button" data-cookie-settings>Change my cookie settings</button>
@@ -51,7 +52,7 @@ import { legalUpdated } from '../data/legal.js';
 
   <h2>Analytics</h2>
   <p>
-    These only run if you allow analytics. They help me see which pages people read and where the site could be
+    These run if analytics is on for you, either by default or because you said yes. They help me see which pages people read and where the site could be
     clearer. Neither tool tells me who you are by name.
   </p>
   <ul>
@@ -71,7 +72,7 @@ import { legalUpdated } from '../data/legal.js';
 
   <h2>Marketing</h2>
   <p>
-    These only run if you allow marketing. They let Google and Microsoft use your visit to measure ads and for
+    These run if marketing is on for you. They let Google and Microsoft use your visit to measure ads and for
     advertising. If you leave this off, Google tags on this site run in a limited mode that doesn't store ad cookies.
   </p>
   <ul>
@@ -89,17 +90,39 @@ import { legalUpdated } from '../data/legal.js';
     {' '}<a href="https://policies.google.com/technologies/cookies" rel="noopener" target="_blank">Google cookie policy</a>.
   </p>
 
-  <h2>How Google and Microsoft use consent</h2>
+  <h2>Where you are changes the default</h2>
   <p>
-    This site uses Google Consent Mode and the Microsoft Clarity consent setting. Until you choose, both are told that
-    analytics and ad storage are denied. Google Tag Manager and Clarity don't load at all unless you allow analytics or
-    marketing. If you allow analytics but not marketing, they're told so and ad cookies stay off.
+    The site checks which country your visit comes from, using the location Cloudflare already works out from your
+    IP address. It doesn't store that or use it for anything else.
+  </p>
+  <ul>
+    <li>
+      <strong>In the EU, the EEA, the UK and Switzerland</strong>, and anywhere the country can't be told, nothing
+      beyond the necessary cookies runs until you choose in the cookie notice.
+    </li>
+    <li>
+      <strong>Everywhere else, including the United States</strong>, analytics and marketing cookies are on when you
+      arrive. A small notice says so, and you can turn either one off in Cookie settings.
+    </li>
+  </ul>
+
+  <h2>Global Privacy Control</h2>
+  <p>
+    If your browser sends a Global Privacy Control signal, the site treats it as a request not to share your visit for
+    advertising, so marketing cookies stay off unless you turn them on yourself.
+  </p>
+
+  <h2>How Google and Microsoft are told</h2>
+  <p>
+    This site uses Google Consent Mode and the Microsoft Clarity consent setting, so both tools are told what's allowed
+    for your visit. When analytics and marketing are both off, Google Tag Manager and Clarity don't load at all. If
+    analytics is on but marketing is off, they're told so and ad cookies stay off.
   </p>
 
   <h2>Changing your choice</h2>
   <p>
     Use the "Cookie settings" link at the bottom of any page, or the button at the top of this one. If you turn off
-    something you had allowed before, the site removes the cookies it can reach and reloads the page without those
+    something that was on, the site removes the cookies it can reach and reloads the page without those
     tools. You can also block or clear cookies in your browser settings at any time.
   </p>
 
