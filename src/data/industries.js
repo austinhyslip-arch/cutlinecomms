@@ -4,10 +4,10 @@ export const industries = [
     slug: 'healthcare-ai',
     name: 'Healthcare AI',
     faqTitle: 'Healthcare AI questions',
-    title: 'Healthcare AI Communications | Cutline Communications',
+    title: 'Healthcare AI Marketing and Communications | Cutline',
     description:
       'Messaging, ICP work and custom websites for healthcare AI companies that sell to health systems. From Austin Hyslip, former Director of Communications at Ferrum Health.',
-    h1: 'Communications for healthcare AI',
+    h1: 'Healthcare marketing and communications for AI',
     h1Accent: 'companies.',
     lede:
       'Selling AI to health systems means earning the trust of clinicians and executives who are careful for good reason. I help healthcare AI companies explain what they do in a way those buyers believe.',
@@ -55,17 +55,22 @@ export const industries = [
         q: 'Have you worked in healthcare outside of AI?',
         a: 'Yes. Before Ferrum I ran customer communications at Mercy Hospital and led communications for Advanced Family Medicine.',
       },
+      {
+        // Draft answer. Austin to review before it ships.
+        q: 'How is this different from a healthcare marketing agency?',
+        a: 'An agency usually brings a team and handles things like ad buying and media. Cutline is just me, so you work with the person doing the work. The focus is messaging and the website and content built from it. My prices are published, so you know the cost before we talk.',
+      },
     ],
   },
   {
     slug: 'fintech',
     name: 'Fintech and banking',
     faqTitle: 'Fintech and banking questions',
-    title: 'Fintech and Banking Communications | Cutline Communications',
+    title: 'Fintech Marketing and Communications | Cutline',
     description:
       'Messaging, brand storytelling and executive writing for fintech companies and banks. From Austin Hyslip, former Global PR Manager at Feedzai.',
-    h1: 'Communications for fintech and',
-    h1Accent: 'banking.',
+    h1: 'Marketing and communications for fintech and banking',
+    h1Accent: 'companies.',
     lede:
       "Fintech buyers hear big claims every day. I help fintech companies and banks build messaging that's specific and easy to believe, then carry it into the website and content.",
     card: 'Messaging and executive writing for fintech companies and banks.',
@@ -103,6 +108,11 @@ export const industries = [
       {
         q: 'Have you worked with banks as well as fintech companies?',
         a: 'Yes. I was the public relations manager at Arvest Bank, a $26 billion bank, before leading global PR at Feedzai.',
+      },
+      {
+        // Draft answer. Austin to review before it ships. Kept short so it doesn't repeat the pitching answer below.
+        q: 'How is this different from a fintech PR agency?',
+        a: "The biggest difference is that I don't pitch reporters. For press, I write the release and help you judge whether it's really news, and I can research which outlets fit. Most of my work is messaging and the website and content built from it. My prices are published, so you know the cost before we talk.",
       },
       {
         q: 'Do you handle media pitching for fintech companies?',
