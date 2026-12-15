@@ -3,6 +3,7 @@
 export const cases = [
   {
     slug: 'ferrum-health',
+    testimonials: ['ferrum-health'],
     meta: 'How Austin Hyslip built communications from scratch at Ferrum Health and helped reposition the company for health system leaders while ARR doubled.',
     sampleGroups: ['websites', 'writing', 'releases'],
     company: 'Ferrum Health',

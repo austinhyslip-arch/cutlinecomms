@@ -26,6 +26,7 @@ export const services = [
     pricingIds: ['icp', 'message-house', 'messaging-sprint'],
     samples: [],
     caseSlug: 'ferrum-health',
+    testimonials: ['ferrum-health'],
     faq: [
       {
         q: 'What is a message house?',
@@ -109,7 +110,7 @@ export const services = [
     h1Accent: 'in.',
     pricingIds: ['homepage-refresh', 'site-remessage', 'site-rebuild', 'site-new', 'extra-page', 'care-plan'],
     samples: ['websites'],
-    testimonial: 'heartsciences',
+    testimonials: ['heartsciences'],
     caseSlug: 'ferrum-health',
     faq: [
       {
@@ -155,7 +156,7 @@ export const services = [
     h1Accent: 'you.',
     pricingIds: ['press-release', 'wire-distribution', 'media-kit', 'launch-kit', 'blog-post', 'exec-article', 'linkedin-post', 'case-study', 'content-retainer'],
     samples: ['writing', 'releases'],
-    testimonial: 'heartsciences',
+    testimonials: ['heartsciences'],
     caseSlug: 'ferrum-health',
     faq: [
       {
@@ -200,6 +201,7 @@ export const services = [
     h1: 'Sales enablement content that tells one',
     h1Accent: 'story.',
     pricingIds: ['one-pager', 'pitch-deck', 'sales-workshop', 'conference'],
+    testimonials: ['ferrum-health'],
     samples: [],
     caseSlug: 'ferrum-health',
     faq: [

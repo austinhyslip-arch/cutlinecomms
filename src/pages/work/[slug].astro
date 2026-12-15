@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 import Samples from '../../components/Samples.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Testimonial from '../../components/Testimonial.astro';
 import { cases } from '../../data/cases.js';
 import { industries } from '../../data/industries.js';
 
@@ -42,6 +43,8 @@ const schema = [
   ]}
 >
   <CaseStudy c={c} i={i} full />
+
+  {c.testimonials && <Testimonial ids={c.testimonials} />}
 
   {industry && (
     <section class="wrap more-in">

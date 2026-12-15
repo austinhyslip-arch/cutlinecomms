@@ -45,7 +45,7 @@ export const industries = [
       { big: '0 → 1,500', small: 'blog followers at Ferrum' },
     ],
     cases: ['ferrum-health'],
-    testimonial: 'heartsciences',
+    testimonials: ['ferrum-health', 'heartsciences'],
     sampleGroups: ['websites', 'writing', 'releases'],
     faq: [
       {

@@ -45,7 +45,8 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 - `public/llms.txt` is a plain summary for AI tools. Update it when pages or facts change.
 - `public/images/og.jpg` is the 1200x630 social preview image.
 - Client quotes live in `src/data/testimonials.js` and render through `src/components/Testimonial.astro`. Only add a
-  quote the person approved word for word. Services and industries opt in with a `testimonial` id. Keep `public/llms.txt`
+  quote the person approved word for word. Services, industries and cases opt in with a `testimonials` array of ids. The heading says
+  "In their words", not "clients", because John Wilson worked with Austin in-house at Ferrum. Keep `public/llms.txt`
   in sync.
 - Case studies live in `src/data/cases.js` and render on `/work/` (short) and `/work/[slug]/` (full).
 - Industry pages live in `src/data/industries.js` and render at `/industries/[slug]/`.
