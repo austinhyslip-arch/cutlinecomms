@@ -26,7 +26,9 @@ const ratio = (t) => (t.logoOnDark.endsWith('.svg') ? 31 / 82 : 117 / 600);
       {
         items.map((t, i) => (
           <figure class="tq__card" data-reveal style={`--delay: ${0.06 + i * 0.08}s`}>
-            <span class="tq__mark" aria-hidden="true">“</span>
+            <svg class="tq__mark" viewBox="0 0 44 36" aria-hidden="true" focusable="false">
+              <path d="M0 36V22C0 10 6 2 18 0l1.5 5C12.5 7 9.5 11.5 9 16h9v20Z M25 36V22C25 10 31 2 43 0l1.5 5C37.5 7 34.5 11.5 34 16h9v20Z" />
+            </svg>
             <blockquote class="tq__quote">
               <p>{t.quote}</p>
             </blockquote>
@@ -94,12 +96,10 @@ const ratio = (t) => (t.logoOnDark.endsWith('.svg') ? 31 / 82 : 117 / 600);
 
   .tq__mark {
     display: block;
-    block-size: 0.5em;
-    margin-block-end: 0.12em;
-    font-family: var(--font-serif);
-    font-size: clamp(4.5rem, 8vw, 6.5rem);
-    line-height: 0.9;
-    color: var(--red);
+    inline-size: clamp(36px, 4vw, 48px);
+    block-size: auto;
+    margin-block-end: clamp(18px, 2.5vw, 26px);
+    fill: var(--red);
   }
 
   .tq__quote {
@@ -109,15 +109,17 @@ const ratio = (t) => (t.logoOnDark.endsWith('.svg') ? 31 / 82 : 117 / 600);
 
   .tq__quote p {
     margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(1.35rem, 2.3vw, 1.9rem);
-    line-height: 1.35;
-    letter-spacing: -0.005em;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
   }
 
   @media (min-width: 1000px) {
     .tq__grid--two .tq__quote p {
-      font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
     }
   }
 
