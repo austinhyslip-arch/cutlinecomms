@@ -82,6 +82,8 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
   `service` it supports, so it shows up on that service page, and lists its `sources`. Every statistic must link to a
   real source in that list. `seoTitle` must stay at 60 characters or fewer.
 - After publishing a new article, add it to `public/llms.txt` and run `npm run indexnow` once it's live.
+- Unapproved articles wait in `drafts/insights/`, outside `src/`, so they can't be published by accident. See
+  `drafts/README.md` for how to publish one.
 
 ## Free templates
 
