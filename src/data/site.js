@@ -6,6 +6,14 @@ export const site = {
   email: 'austin@cutlinecomms.com',
   linkedin: 'https://www.linkedin.com/in/austin-hyslip',
   location: 'Remote, based in the U.S.',
+  // Google Calendar booking page. `url` is the public link (used when JavaScript is off or the pop-up can't load).
+  // `embed` is the same page in Google's embeddable form, shown inside the site's own pop-up.
+  booking: {
+    url: 'https://calendar.app.google/YoCneR5wxNbqrgLX6',
+    embed:
+      'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1NYpNweuuMjcO6jhjaGY0ALZepStyPPL1DyOErKaFVj31gfbIsx72dBfmkv3I8d9KkeqtqQ0xX?gv=true',
+    minutes: 30,
+  },
 };
 
 export const nav = [

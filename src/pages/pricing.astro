@@ -6,6 +6,7 @@ import Faq from '../components/Faq.astro';
 import { pricing, rates, money } from '../data/pricing.js';
 import { pricingFaq } from '../data/faq.js';
 import { services } from '../data/services.js';
+import { site } from '../data/site.js';
 
 const serviceSlug = (id) => services.find((s) => s.id === id)?.slug;
 
@@ -76,7 +77,7 @@ const schema = [
     <Fragment slot="title">Prices, out in the <span class="serif red">open.</span></Fragment>
     <p>
       Most agencies and consultants don't publish their prices. I'd rather you know up front. Every price here is a starting
-      point, and I'll confirm the exact number after a short call about your project.
+      point, and I'll confirm the exact number after a <a href={site.booking.url} data-book>short call</a> about your project.
     </p>
   </PageHero>
 

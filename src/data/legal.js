@@ -1,6 +1,6 @@
 // Dates shown at the top of the legal pages. Update a date whenever that page's text changes.
 export const legalUpdated = {
-  privacy: 'December 14, 2026',
+  privacy: 'December 15, 2026',
   accessibility: 'December 14, 2026',
   terms: 'December 14, 2026',
 };

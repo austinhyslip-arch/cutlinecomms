@@ -11,7 +11,10 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="site-footer__top">
       <p class="site-footer__ask">Have a story that isn't landing yet?</p>
-      <a class="site-footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="site-footer__reach">
+        <a class="site-footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="site-footer__book" href={site.booking.url} data-book>Or book a {site.booking.minutes}-minute call <span aria-hidden="true">→</span></a>
+      </div>
     </div>
 
     <a href="/" class="site-footer__mark" aria-label="Cutline Communications, home">
@@ -22,6 +25,7 @@ const year = new Date().getFullYear();
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li><a href="/contact/">Contact</a></li>
+        <li><a href="/templates/">Free templates</a></li>
         {industries.map((ind) => <li><a href={`/industries/${ind.slug}/`}>{ind.name}</a></li>)}
         <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
       </ul>
@@ -68,6 +72,22 @@ const year = new Date().getFullYear();
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
     overflow-wrap: anywhere;
+  }
+
+  .site-footer__reach {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .site-footer__book {
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .site-footer__book:hover {
+    color: var(--red);
   }
 
   .site-footer__mail:hover {

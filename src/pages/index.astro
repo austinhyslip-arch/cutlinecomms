@@ -4,7 +4,10 @@ import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Headshot from '../components/Headshot.astro';
 import { services } from '../data/services.js';
+import { site } from '../data/site.js';
 import { industries } from '../data/industries.js';
+import { getCollection } from 'astro:content';
+import { readMinutes } from '../data/insights.js';
 
 const ticker = ['Messaging that matters', 'Message houses', 'ICP work', 'Brand stories', 'Custom websites', 'Executive writing', 'Sales stories'];
 
@@ -20,6 +23,7 @@ const featured = [
   { slug: 'feedzai', company: 'Feedzai', field: 'Fintech and AI', stat: '150%+', note: 'more global media coverage in about six months' },
   { slug: 'arvest-bank', company: 'Arvest Bank', field: 'Banking', stat: '67%', note: 'more earned media for a $26B bank' },
 ];
+const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.data.date).slice(0, 3);
 ---
 
 <Base>
@@ -38,7 +42,7 @@ const featured = [
           up yet. I build the messaging that tells that story clearly, then turn it into the website and content that carry it.
         </p>
         <div class="hero__actions" data-reveal style="--delay: 0.24s">
-          <a class="btn btn--red" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--red" href={site.booking.url} data-book>Book a call <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/work/">See the work</a>
         </div>
       </div>
@@ -178,10 +182,118 @@ const featured = [
     </div>
   </section>
 
+  <!-- Latest insights -->
+  <section class="section section--paper notes">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 class="display-l" data-reveal>Straight <span class="serif">answers.</span></h2>
+        <div class="notes__actions" data-reveal style="--delay: 0.08s">
+          <a class="btn btn--ghost notes__btn" href="/insights/">All insights <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="notes__free" href="/templates/">Free templates</a>
+        </div>
+      </div>
+      <ul class="notes__list">
+        {
+          latest.map((p, i) => (
+            <li data-reveal style={`--delay: ${i * 0.08}s`}>
+              <a class="note" href={`/insights/${p.id}/`}>
+                <span class="note__meta">{readMinutes(p.body)} min read</span>
+                <span class="note__title">{p.data.title}</span>
+                <span class="note__dek">{p.data.dek}</span>
+                <span class="note__go">
+                  Read it <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <CtaBand />
 </Base>
 
 <style>
+  /* Latest insights */
+  .notes__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .notes__btn {
+    --fg: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--line-dark);
+  }
+
+  .notes__free {
+    font-weight: 600;
+    color: var(--red-deep);
+    text-underline-offset: 4px;
+  }
+
+  .notes__list {
+    display: grid;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 900px) {
+    .notes__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    block-size: 100%;
+    padding: 28px;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .note:hover {
+    transform: translateY(-4px);
+  }
+
+  .note__meta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--red-deep);
+  }
+
+  .note__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .note__dek {
+    color: var(--muted-dark);
+  }
+
+  .note__go {
+    margin-block-start: auto;
+    padding-block-start: 8px;
+    font-weight: 600;
+  }
+
+  .note:hover .note__go {
+    color: var(--red-deep);
+  }
+
   /* Hero */
   .hero {
     position: relative;

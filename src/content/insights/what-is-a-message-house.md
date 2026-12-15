@@ -30,7 +30,7 @@ So your website and your content are doing the selling before your team ever get
 
 ## The template
 
-Copy this. Fill it in. Don't overthink the first draft.
+Copy this. Fill it in. Don't overthink the first draft. If you'd rather work in a document, [download the free message house template](/templates/message-house-template/) as a Word file.
 
 <div class="house" role="img" aria-label="Message house template. A roof labeled core message, three pillars each with a supporting point and proof, and a foundation of facts.">
   <div class="house__roof"><strong>Core message</strong>One sentence that says who you help and what changes for them. If a buyer remembered nothing else, this is what you'd want it to be.</div>

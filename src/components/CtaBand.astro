@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site.js';
 // Big closing call to action used at the bottom of most pages.
 interface Props {
   heading?: string;
@@ -10,9 +11,12 @@ const { heading = 'Tell me what you’re trying to say.' } = Astro.props;
   <div class="wrap cta__inner" data-reveal>
     <h2 class="display-l">{heading}</h2>
     <p class="lede">
-      Send a note with where things stand. I'll read it myself and get back to you within a couple of days.
+      Grab a time on my calendar, or send a note with where things stand. Either way, you'll hear back from me.
     </p>
-    <a class="btn btn--red cta__btn" href="/contact/">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="cta__actions">
+      <a class="btn btn--red cta__btn" href={site.booking.url} data-book>Book a {site.booking.minutes}-minute call <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost cta__btn" href="/contact/">Send a note instead</a>
+    </div>
   </div>
 </section>
 
@@ -37,6 +41,13 @@ const { heading = 'Tell me what you’re trying to say.' } = Astro.props;
 
   .cta .lede {
     max-inline-size: 46ch;
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
   }
 
   .cta__btn {

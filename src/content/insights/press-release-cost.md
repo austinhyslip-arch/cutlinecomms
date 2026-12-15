@@ -65,6 +65,9 @@ Read that again. Reporters still want press releases. They just don't trust the 
 
 ## What a release worth paying for looks like
 
+If you're writing your own, start with my [free press release template](/templates/press-release-template/). It has a note on every section. Then check your draft against this list.
+
+
 - **A headline that states the news.** If you deleted every adjective, would there still be a story?
 - **The point in the first two sentences.** Reporters skim, and so does everyone else.
 - **A quote a human would actually say.** "We're thrilled to announce" is not a quote. It's filler with quotation marks around it.

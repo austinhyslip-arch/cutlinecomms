@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { templates } from '../../data/templates.js';
+
+const origin = Astro.site.href.replace(/\/$/, '');
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${origin}/templates/#collection`,
+    name: 'Free communications templates',
+    hasPart: templates.map((t) => ({ '@id': `${origin}/templates/${t.slug}/#template` })),
+  },
+];
+---
+
+<Base
+  title="Free Communications Templates (Word) | Cutline"
+  description="Free Word templates for a press release, a message house and an ideal customer profile, with a guide to every section. No email required."
+  schema={schema}
+  breadcrumbs={[{ name: 'Templates', path: '/templates/' }]}
+>
+  <PageHero>
+    <Fragment slot="title">Free templates. <span class="serif red">Take them.</span></Fragment>
+    <p>
+      The same starting points I use with clients, with a note on every section so you know what goes where. They're
+      Word files that open in Google Docs, and you don't have to give me your email.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="tpls">
+        {
+          templates.map((t, i) => (
+            <li data-reveal style={`--delay: ${i * 0.06}s`}>
+              <a class="tpl-card" href={`/templates/${t.slug}/`} data-spotlight>
+                <span class="tpl-card__doc" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <h2 class="tpl-card__name">{t.name}</h2>
+                <p class="tpl-card__lede">{t.lede}</p>
+                <span class="tpl-card__go">
+                  See it and download <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Rather have it done for you?" />
+</Base>
+
+<style>
+  .tpls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tpl-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    block-size: 100%;
+    padding: clamp(28px, 4vw, 40px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .tpl-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .tpl-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .tpl-card:hover::before {
+    opacity: 1;
+  }
+
+  /* A tiny drawn document, so each card has a visual without a stock image. */
+  .tpl-card__doc {
+    display: grid;
+    gap: 7px;
+    align-content: start;
+    inline-size: 56px;
+    block-size: 70px;
+    padding: 12px 10px;
+    border-radius: 6px;
+    background: var(--paper);
+    margin-block-end: 8px;
+  }
+
+  .tpl-card__doc span {
+    block-size: 4px;
+    border-radius: 2px;
+    background: var(--paper-2);
+  }
+
+  .tpl-card__doc span:first-child {
+    inline-size: 70%;
+    background: var(--red);
+  }
+
+  .tpl-card__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .tpl-card__lede {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .tpl-card__go {
+    margin-block-start: auto;
+    padding-block-start: 8px;
+    font-weight: 600;
+  }
+
+  .tpl-card:hover .tpl-card__go {
+    color: var(--red);
+  }
+</style>

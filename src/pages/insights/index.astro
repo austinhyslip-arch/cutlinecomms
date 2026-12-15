@@ -55,6 +55,12 @@ const schema = [
           ))
         }
       </ol>
+
+      <a class="free" href="/templates/" data-reveal>
+        <span class="free__label">Free templates</span>
+        <span class="free__title">Press release, message house and ICP templates in Word. No email required.</span>
+        <span class="free__go" aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
@@ -135,5 +141,46 @@ const schema = [
 
   .post:hover .post__go {
     color: var(--red);
+  }
+
+  .free {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 20px;
+    align-items: center;
+    margin-block-start: 20px;
+    padding: clamp(24px, 3vw, 32px) clamp(28px, 4vw, 44px);
+    border-radius: var(--radius-l);
+    background: var(--red);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .free:hover {
+    transform: translateY(-4px);
+  }
+
+  .free__label {
+    grid-column: 1;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .free__title {
+    grid-column: 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .free__go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 2rem;
   }
 </style>

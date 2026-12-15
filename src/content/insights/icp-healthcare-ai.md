@@ -64,7 +64,7 @@ Every one of those people reads your website and your deck before they meet you.
 
 ## A simple ICP worksheet
 
-Answer these in writing. One page, no more.
+Answer these in writing. One page, no more. For a fuller version with a buying group table, [download the free ICP template](/templates/icp-template/).
 
 1. What type and size of organization gets the most value from us, fastest?
 2. What has to already be true inside that organization for a deal to work?

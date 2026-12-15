@@ -70,3 +70,19 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
   `service` it supports, so it shows up on that service page, and lists its `sources`. Every statistic must link to a
   real source in that list. `seoTitle` must stay at 60 characters or fewer.
 - After publishing a new article, add it to `public/llms.txt` and run `npm run indexnow` once it's live.
+
+## Free templates
+
+- Template content lives in `src/data/templates.js`. It builds both the pages at `/templates/[slug]/` and the Word files
+  in `public/templates/`. After editing it, run `npm run templates` to rebuild the Word files and commit them.
+- Templates are free with no email gate. The site has no forms, and the privacy policy says so.
+- The sitemap's last-modified dates come from git history (see `astro.config.mjs`), so they only change when a page's
+  files change.
+
+## Booking a call
+
+- The Google Calendar booking link lives in `site.booking` in `src/data/site.js`. Any link with `data-book` and
+  `href={site.booking.url}` opens the site's own pop-up (`src/components/BookingDialog.astro`, script in
+  `src/scripts/motion.js`). Without JavaScript, the same link just opens Google's page.
+- The pop-up frame is ours. The calendar inside is Google's page and can't be restyled.
+- The privacy page mentions Google Calendar bookings. Keep it in sync if the booking tool changes.

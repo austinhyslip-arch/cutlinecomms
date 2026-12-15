@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { services } from '../../data/services.js';
+import { site } from '../../data/site.js';
 import { formatDate, readMinutes } from '../../data/insights.js';
 
 export async function getStaticPaths() {
@@ -73,9 +74,12 @@ const schema = [
             <p class="hire__label">Want help with this?</p>
             <p class="hire__title">{service.title}</p>
             <p>{service.intro}</p>
-            <a class="btn btn--red" href={`/services/${service.slug}/`}>
-              See how it works and what it costs <span class="arrow" aria-hidden="true">→</span>
-            </a>
+            <div class="hire__actions">
+              <a class="btn btn--red" href={`/services/${service.slug}/`}>
+                See how it works and what it costs <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--ghost" href={site.booking.url} data-book>Book a call</a>
+            </div>
           </aside>
         )
       }
@@ -340,7 +344,10 @@ const schema = [
     letter-spacing: -0.03em;
   }
 
-  .hire .btn {
+  .hire__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-block-start: 8px;
   }
 

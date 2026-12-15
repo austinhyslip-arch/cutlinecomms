@@ -8,6 +8,7 @@ import Faq from '../../components/Faq.astro';
 import { services } from '../../data/services.js';
 import { pricing, money } from '../../data/pricing.js';
 import { cases } from '../../data/cases.js';
+import { site } from '../../data/site.js';
 import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
@@ -90,7 +91,8 @@ const schema = [
       <div class="section-head section-head--split">
         <h2 class="display-m" data-reveal>What it costs.</h2>
         <p class="lede" data-reveal style="--delay: 0.08s">
-          These are starting prices. You'll get a written quote after a short call, before anything starts.
+          These are starting prices. You'll get a written quote after a{' '}
+          <a href={site.booking.url} data-book>short call</a>, before anything starts.
           {' '}<a href="/pricing/">See every price</a>.
         </p>
       </div>

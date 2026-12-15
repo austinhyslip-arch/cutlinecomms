@@ -1,0 +1,358 @@
+---
+// One page per free template. The same data builds the Word download (scripts/build-templates.mjs).
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { templates } from '../../data/templates.js';
+
+export function getStaticPaths() {
+  return templates.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+
+const { t } = Astro.props;
+const origin = Astro.site.href.replace(/\/$/, '');
+const path = `/templates/${t.slug}/`;
+const fileUrl = `/templates/${t.file}`;
+const article = t.article ? await getEntry('insights', t.article) : null;
+const others = templates.filter((o) => o.slug !== t.slug);
+
+const schema = [
+  {
+    '@type': 'DigitalDocument',
+    '@id': `${origin}${path}#template`,
+    name: `${t.name} (free)`,
+    description: t.description,
+    url: `${origin}${path}`,
+    isAccessibleForFree: true,
+    author: { '@id': `${origin}/#austin` },
+    publisher: { '@id': `${origin}/#org` },
+    associatedMedia: {
+      '@type': 'MediaObject',
+      contentUrl: `${origin}${fileUrl}`,
+      encodingFormat: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    },
+  },
+];
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  schema={schema}
+  breadcrumbs={[
+    { name: 'Templates', path: '/templates/' },
+    { name: t.name, path },
+  ]}
+>
+  <PageHero eyebrow="Free template">
+    <Fragment slot="title">{t.h1}{' '}<span class="serif red">{t.h1Accent}</span></Fragment>
+    <p>{t.lede}</p>
+  </PageHero>
+
+  <section class="get wrap" aria-label="Download">
+    <a class="btn btn--red" href={fileUrl} download>
+      Download the Word file <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+    <p>Free, no email required. Opens in Word or Google Docs.</p>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap tpl">
+      <h2 class="display-m">The template.</h2>
+      <p class="tpl__note">Everything in [brackets] is yours to fill in. The notes under each heading explain what goes there.</p>
+
+      <ol class="tpl__list">
+        {
+          t.sections.map((s) => (
+            <li class="tpl__section">
+              <h3>{s.heading}</h3>
+              <p class="tpl__guide">{s.guide}</p>
+              {s.fill && (
+                <div class="tpl__fill">
+                  {s.fill.map((line) => (
+                    <p>{line}</p>
+                  ))}
+                </div>
+              )}
+              {s.table && (
+                <div class="tpl__table">
+                  <table>
+                    <thead>
+                      <tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {Array.from({ length: 2 }).map(() => (
+                        <tr>{s.table.head.map(() => <td>[ ]</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      {
+        t.example && (
+          <div class="tpl__example">
+            <h2 class="display-m">A filled-in example.</h2>
+            <p>{t.example.intro}</p>
+            <dl>
+              {t.example.rows.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+
+      <div class="tpl__tips">
+        <h2 class="display-m">Tips.</h2>
+        <ul>
+          {t.tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+
+      <div class="tpl__links">
+        <a class="btn btn--red" href={fileUrl} download>
+          Download the Word file <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+        {article && (
+          <a class="tpl__read" href={`/insights/${article.id}/`}>
+            Read: {article.data.title} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section more">
+    <div class="wrap">
+      <h2 class="display-m">More free templates.</h2>
+      <ul class="more__list">
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/templates/${o.slug}/`}>
+                <span class="more__title">{o.name}</span>
+                <span class="more__meta">Free Word download</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Rather have it done for you?" />
+</Base>
+
+<style>
+  .get {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding-block: 32px;
+  }
+
+  .get p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .tpl {
+    max-inline-size: calc(80ch + 2 * var(--gutter));
+    color: var(--ink);
+  }
+
+  .tpl__note {
+    margin-block: 12px 32px;
+    color: var(--muted-dark);
+  }
+
+  .tpl__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: tpl;
+  }
+
+  .tpl__section {
+    counter-increment: tpl;
+    padding-block: 28px;
+    border-block-start: 1px solid var(--line-dark);
+  }
+
+  .tpl__section h3 {
+    font-size: 1.35rem;
+  }
+
+  .tpl__section h3::before {
+    content: counter(tpl, decimal-leading-zero);
+    margin-inline-end: 12px;
+    color: var(--red-deep);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .tpl__guide {
+    margin-block: 8px 14px;
+    color: var(--muted-dark);
+  }
+
+  .tpl__fill {
+    padding: 16px 20px;
+    border-inline-start: 4px solid var(--red);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  .tpl__fill p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .tpl__fill p + p {
+    margin-block-start: 6px;
+  }
+
+  .tpl__table {
+    overflow-x: auto;
+  }
+
+  .tpl__table table {
+    inline-size: 100%;
+    min-inline-size: 560px;
+    border-collapse: collapse;
+    background: var(--white);
+    font-size: 0.95rem;
+  }
+
+  .tpl__table th,
+  .tpl__table td {
+    padding: 10px 12px;
+    border: 1px solid var(--line-dark);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .tpl__table th {
+    background: var(--paper-2);
+  }
+
+  .tpl__table td {
+    color: var(--muted-dark);
+  }
+
+  .tpl__example,
+  .tpl__tips {
+    margin-block-start: 56px;
+  }
+
+  .tpl__example > p {
+    margin-block: 12px 20px;
+    color: var(--muted-dark);
+  }
+
+  .tpl__example dl {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .tpl__example dl div {
+    display: grid;
+    gap: 4px 20px;
+    padding: 16px 20px;
+    border-radius: var(--radius-s);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  @media (min-width: 640px) {
+    .tpl__example dl div {
+      grid-template-columns: 160px 1fr;
+    }
+  }
+
+  .tpl__example dt {
+    font-weight: 700;
+    color: var(--red-deep);
+  }
+
+  .tpl__example dd {
+    margin: 0;
+  }
+
+  .tpl__tips ul {
+    margin-block: 16px 0;
+    padding-inline-start: 1.2em;
+  }
+
+  .tpl__tips li {
+    margin-block-end: 8px;
+  }
+
+  .tpl__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-block-start: 48px;
+  }
+
+  .tpl__read {
+    color: var(--red-deep);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .tpl__read:hover {
+    color: var(--ink);
+  }
+
+  .more__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+
+  .more__list a {
+    display: grid;
+    gap: 8px;
+    padding: 24px;
+    border-radius: var(--radius-m);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .more__list a:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .more__title {
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .more__meta {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+</style>

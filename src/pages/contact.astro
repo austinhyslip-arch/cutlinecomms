@@ -12,26 +12,31 @@ const helpful = [
 
 <Base
   title="Contact Austin Hyslip | Cutline Communications"
-  description="Get in touch with Austin Hyslip at Cutline Communications about messaging and website work, or a fractional communications role for your healthcare or fintech company."
+  description="Book a 30-minute call or email Austin Hyslip at Cutline Communications about messaging and website work for your healthcare or fintech company."
   breadcrumbs={[{ name: 'Contact', path: '/contact/' }]}
 >
   <PageHero eyebrow="Contact">
     <Fragment slot="title">Let's <span class="serif red">talk.</span></Fragment>
     <p>
-      Email is the easiest way to reach me. Tell me a little about your company and what you're trying to get done. I read
-      every note myself and usually reply within a couple of days.
+      The quickest way to start is a 30-minute call. Pick a time that works for you. If you'd rather write first, email
+      is great too. I read every note myself and usually reply within a couple of days.
     </p>
   </PageHero>
 
   <section class="section contact">
     <div class="wrap contact__grid">
-      <a class="mail" href={`mailto:${site.email}`} data-spotlight data-reveal>
-        <span class="mail__label">Email</span>
-        <span class="mail__address">{site.email}</span>
+      <a class="mail" href={site.booking.url} data-book data-spotlight data-reveal>
+        <span class="mail__label">Book a call</span>
+        <span class="mail__address">Grab {site.booking.minutes} minutes on my calendar.</span>
         <span class="mail__go" aria-hidden="true">→</span>
       </a>
 
       <div class="contact__side">
+        <a class="li email" href={`mailto:${site.email}`} data-reveal style="--delay: 0.03s">
+          <span class="mail__label">Email</span>
+          <span class="email__address">{site.email}</span>
+        </a>
+
         <a class="li" href={site.linkedin} target="_blank" rel="noopener" data-reveal style="--delay: 0.06s">
           <span class="mail__label">LinkedIn</span>
           <span class="li__who">
@@ -154,6 +159,14 @@ const helpful = [
 
   .li:hover {
     background: var(--ink-3);
+  }
+
+  .email__address {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
   }
 
   .li__who {

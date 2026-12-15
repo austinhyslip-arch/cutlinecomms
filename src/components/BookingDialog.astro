@@ -1,0 +1,230 @@
+---
+// The booking pop-up. Any link with [data-book] opens it (see src/scripts/motion.js).
+// The frame, header and buttons are ours. The calendar inside is Google's page and keeps Google's styling,
+// because browsers don't let one site restyle another site's page.
+import { site } from '../data/site.js';
+const { booking } = site;
+---
+
+<dialog class="book" id="book" aria-labelledby="book-title" data-book-dialog>
+  <div class="book__panel">
+    <header class="book__head">
+      <img class="book__avatar" src="/images/austin-hyslip-160.webp" width="160" height="160" alt="" />
+      <div class="book__intro">
+        <h2 id="book-title" class="book__title">Book a {booking.minutes}-minute call</h2>
+        <p class="book__sub">Pick a time that works. If you can, send a quick note first so I come prepared.</p>
+      </div>
+      <button class="book__close" type="button" data-book-close>
+        <span class="sr-only">Close</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+      </button>
+    </header>
+
+    <div class="book__frame">
+      <p class="book__loading" aria-hidden="true">Loading the calendar…</p>
+      <iframe title="Booking calendar for a call with Austin Hyslip" data-src={booking.embed} loading="lazy"></iframe>
+    </div>
+
+    <footer class="book__foot">
+      <a href={`mailto:${site.email}`}>Email {site.email}</a>
+      <a href={booking.url} target="_blank" rel="noopener">Calendar not loading? Open it in a new tab <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</dialog>
+
+<style>
+  .book {
+    inline-size: min(960px, calc(100vw - 32px));
+    block-size: min(820px, calc(100dvh - 32px));
+    max-inline-size: none;
+    max-block-size: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    color: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 30px 80px rgb(0 0 0 / 0.5);
+    overflow: hidden;
+  }
+
+  .book::backdrop {
+    background: rgb(24 25 30 / 0.72);
+    backdrop-filter: blur(6px);
+  }
+
+  .book[open] {
+    animation: book-in 0.35s var(--ease);
+  }
+
+  .book[open]::backdrop {
+    animation: book-fade 0.35s ease;
+  }
+
+  @keyframes book-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+
+  @keyframes book-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .book__panel {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    block-size: 100%;
+  }
+
+  .book__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px clamp(20px, 3vw, 28px);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .book__avatar {
+    flex: none;
+    inline-size: 52px;
+    block-size: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 3px var(--ink-2),
+      0 0 0 5px var(--red);
+  }
+
+  .book__intro {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .book__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .book__sub {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .book__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink-3);
+    color: var(--paper);
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+
+  .book__close:hover {
+    background: var(--red);
+    color: var(--ink);
+  }
+
+  .book__close svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Google's page is light, so it sits on a light card inside the dark frame. */
+  .book__frame {
+    position: relative;
+    margin: 12px;
+    border-radius: var(--radius-m);
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .book__frame iframe {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  .is-loaded .book__loading {
+    display: none;
+  }
+
+  .book__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--muted-dark);
+  }
+
+  .book__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 4px clamp(20px, 3vw, 28px) 16px;
+    font-size: 0.9rem;
+  }
+
+  .book__foot a {
+    color: var(--muted);
+    text-underline-offset: 3px;
+  }
+
+  .book__foot a:hover {
+    color: var(--paper);
+  }
+
+  /* On phones the pop-up takes the whole screen. */
+  @media (max-width: 640px) {
+    .book {
+      inline-size: 100vw;
+      block-size: 100dvh;
+      border-radius: 0;
+    }
+
+    .book__frame {
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .book__sub {
+      display: none;
+    }
+
+    .book__foot {
+      padding-block: 12px;
+      justify-content: center;
+    }
+
+    .book__foot a:first-child {
+      display: none;
+    }
+  }
+
+  :global(html.book-open) {
+    overflow: hidden;
+  }
+</style>
