@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Samples from '../components/Samples.astro';
+import Testimonial from '../components/Testimonial.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import { cases, earlier } from '../data/cases.js';
 
@@ -22,6 +23,8 @@ import { cases, earlier } from '../data/cases.js';
   </PageHero>
 
   {cases.map((c, i) => <CaseStudy c={c} i={i} paper={i % 2 === 1} />)}
+
+  <Testimonial ids={['ferrum-health', 'heartsciences']} paper />
 
   <Samples />
 

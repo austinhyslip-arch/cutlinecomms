@@ -104,6 +104,9 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     </div>
   </section>
 
+  <!-- What clients say, right under the numbers they back up -->
+  <Testimonial ids={['ferrum-health', 'heartsciences']} />
+
   <!-- Services -->
   <section class="section services">
     <div class="wrap">
@@ -184,8 +187,6 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   </section>
 
   <!-- Latest insights -->
-  <Testimonial ids={['ferrum-health', 'heartsciences']} />
-
   <section class="section section--paper notes">
     <div class="wrap">
       <div class="section-head section-head--split">

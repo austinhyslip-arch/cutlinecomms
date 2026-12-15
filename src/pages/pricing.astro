@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Testimonial from '../components/Testimonial.astro';
 import Faq from '../components/Faq.astro';
 import { pricing, rates, money } from '../data/pricing.js';
 import { pricingFaq } from '../data/faq.js';
@@ -138,6 +139,8 @@ const schema = [
       </section>
     ))
   }
+
+  <Testimonial ids={['ferrum-health', 'heartsciences']} paper />
 
   <Faq items={pricingFaq} title="Pricing questions" />
 
