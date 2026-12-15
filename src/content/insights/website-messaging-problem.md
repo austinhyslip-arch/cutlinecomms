@@ -71,7 +71,7 @@ If those five steps make you uncomfortable, good. That's useful information, and
 
 Fix the message before you touch the design. Teams that start with design end up rewriting the copy six months later, and sometimes rebuilding the site again.
 
-When I build a site, I write the messaging first and then build it with custom code ([see how website messaging projects work](/services/websites/)), so the story and the site come out of the same work. You stay hands free and review at the points that matter. A homepage messaging refresh starts at $2,000, and a new site with the messaging written in starts at $11,000.
+When I build a site, I write the [website messaging](/services/websites/) first and then build it with custom code, so the story and the site come out of the same work. You stay hands free and review at the points that matter. A homepage messaging refresh starts at $2,000, and a new site with the messaging written in starts at $11,000.
 
 ## The bottom line
 
