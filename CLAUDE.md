@@ -49,9 +49,15 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 
 ## Tracking and legal pages
 
-- `src/layouts/Base.astro` loads the Google tag (GTM-TTTKVXF4) and Microsoft Clarity (zt4hd0hxdc) in the head, as
-  `is:inline` scripts so Astro leaves them alone.
-- `/privacy/`, `/accessibility/` and `/terms/` share `src/components/LegalPage.astro`. Their "last updated" dates live in
+- Tracking is consent gated. `src/layouts/Base.astro` sets Google Consent Mode to denied by default and defines
+  `window.cutlineApplyConsent`, which is the only thing that loads the Google tag (GTM-TTTKVXF4, if analytics or
+  marketing is allowed) and Microsoft Clarity (zt4hd0hxdc, if analytics is allowed), then sends Clarity `consentv2`.
+  Never add a tracking script that loads outside that function.
+- `src/components/CookieBanner.astro` is the banner. Accept all and Reject all stay equally prominent. The choice lives
+  in localStorage `cutline-consent` as `{ v: 1, analytics, marketing, at }`. Any `[data-cookie-settings]` element
+  reopens it (the footer has one). Withdrawing consent clears tracking cookies and reloads. If a new tracker or cookie
+  is added, list it on `/cookies/` and update its date.
+- `/privacy/`, `/accessibility/`, `/terms/` and `/cookies/` share `src/components/LegalPage.astro`. Their "last updated" dates live in
   `src/data/legal.js`. If a tracking script, host or form is added or removed, update the privacy page and its date.
 - The homepage ticker has a pause button for keyboard and touch users. The accessibility statement mentions it, so
   keep it.

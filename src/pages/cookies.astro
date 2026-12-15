@@ -1,0 +1,122 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site.js';
+import { legalUpdated } from '../data/legal.js';
+---
+
+<LegalPage
+  title="Cookie Policy | Cutline Communications"
+  description="Which cookies the Cutline Communications website uses, what each one does, and how to change your choice at any time."
+  heading="Cookie policy"
+  path="/cookies/"
+  updated={legalUpdated.cookies}
+>
+  <div class="legal__short">
+    <h2>The short version</h2>
+    <p>
+      Analytics and marketing cookies only run if you say yes in the cookie banner. If you say no, or never answer, they
+      stay off and the site works the same. You can change your mind any time.
+    </p>
+    <p>
+      <button class="cookie-policy__btn" type="button" data-cookie-settings>Change my cookie settings</button>
+    </p>
+  </div>
+
+  <h2>What a cookie is</h2>
+  <p>
+    A cookie is a small file a website saves in your browser so it can remember something between pages or visits.
+    Some sites also use local storage, which works in a similar way. This page covers both.
+  </p>
+
+  <h2>Necessary</h2>
+  <p>These are always on because the site needs them. They don't track you.</p>
+  <ul>
+    <li>
+      <strong>cutline-consent</strong> (local storage, set by this site). Remembers what you chose in the cookie banner
+      so it doesn't ask again on every page. It stays until you clear your browser data.
+    </li>
+    <li>
+      <strong>__cf_bm and similar</strong> (set by Cloudflare). The site is hosted on Cloudflare, which may set a short
+      lived cookie to tell people apart from bots and protect the site from attacks. These last about 30 minutes or
+      less.
+    </li>
+  </ul>
+
+  <h2>Analytics</h2>
+  <p>
+    These only run if you allow analytics. They help me see which pages people read and where the site could be
+    clearer. Neither tool tells me who you are by name.
+  </p>
+  <ul>
+    <li>
+      <strong>_ga and _ga_*</strong> (Google Analytics, loaded through Google Tag Manager). Count visits and tell one
+      visitor from another. They last up to two years.
+    </li>
+    <li>
+      <strong>_clck and _clsk</strong> (Microsoft Clarity). Keep a visit together so Clarity can show heatmaps and
+      session recordings of clicks and scrolling. _clck lasts up to a year and _clsk lasts one day.
+    </li>
+    <li>
+      <strong>CLID and MUID</strong> (Microsoft). Set on Microsoft's own domains to recognize a browser across sites
+      that use Clarity. They last up to a year.
+    </li>
+  </ul>
+
+  <h2>Marketing</h2>
+  <p>
+    These only run if you allow marketing. They let Google and Microsoft use your visit to measure ads and for
+    advertising. If you leave this off, Google tags on this site run in a limited mode that doesn't store ad cookies.
+  </p>
+  <ul>
+    <li>
+      <strong>_gcl_* and similar</strong> (Google). Connect a visit to an ad that someone clicked. They last up to 90
+      days.
+    </li>
+  </ul>
+
+  <h2>The booking calendar</h2>
+  <p>
+    When you click "Book a call," the calendar opens in a window on this site, but it's served by Google Calendar.
+    Google may set its own cookies inside that window, the same way it would if you visited Google Calendar directly.
+    The calendar only loads when you open it. Google handles that under the
+    {' '}<a href="https://policies.google.com/technologies/cookies" rel="noopener" target="_blank">Google cookie policy</a>.
+  </p>
+
+  <h2>How Google and Microsoft use consent</h2>
+  <p>
+    This site uses Google Consent Mode and the Microsoft Clarity consent setting. Until you choose, both are told that
+    analytics and ad storage are denied. Google Tag Manager and Clarity don't load at all unless you allow analytics or
+    marketing. If you allow analytics but not marketing, they're told so and ad cookies stay off.
+  </p>
+
+  <h2>Changing your choice</h2>
+  <p>
+    Use the "Cookie settings" link at the bottom of any page, or the button at the top of this one. If you turn off
+    something you had allowed before, the site removes the cookies it can reach and reloads the page without those
+    tools. You can also block or clear cookies in your browser settings at any time.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    The <a href="/privacy/">privacy policy</a> explains how the site handles your information more broadly. If you have
+    a question about cookies, email me at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>
+
+<style>
+  .cookie-policy__btn {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+
+  .cookie-policy__btn:hover {
+    background: var(--paper);
+  }
+</style>

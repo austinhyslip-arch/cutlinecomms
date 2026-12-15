@@ -3,10 +3,12 @@ export const legalUpdated = {
   privacy: 'December 15, 2026',
   accessibility: 'December 14, 2026',
   terms: 'December 14, 2026',
+  cookies: 'December 15, 2026',
 };
 
 export const legalLinks = [
   { href: '/privacy/', label: 'Privacy' },
   { href: '/accessibility/', label: 'Accessibility' },
   { href: '/terms/', label: 'Terms' },
+  { href: '/cookies/', label: 'Cookies' },
 ];

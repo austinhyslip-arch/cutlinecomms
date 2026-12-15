@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import BookingDialog from '../components/BookingDialog.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
@@ -116,20 +117,64 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Google tag (GTM-TTTKVXF4). is:inline keeps Astro from bundling or moving it. -->
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-TTTKVXF4"></script>
+    <!--
+      Consent first. Nothing that tracks visitors loads until they choose in the cookie banner.
+      Google Consent Mode starts with everything denied. Once a visitor makes a choice, cutlineApplyConsent()
+      updates Consent Mode and loads Google Tag Manager (GTM-TTTKVXF4) and Microsoft Clarity (zt4hd0hxdc).
+      A saved choice is applied right away on later visits. The banner itself lives in CookieBanner.astro.
+    -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
       gtag('js', new Date());
-    </script>
-    <!-- Microsoft Clarity (zt4hd0hxdc) -->
-    <script is:inline type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zt4hd0hxdc");
+
+      window.cutlineApplyConsent = function (c) {
+        var on = function (b) { return b ? 'granted' : 'denied'; };
+        gtag('consent', 'update', {
+          analytics_storage: on(c.analytics),
+          ad_storage: on(c.marketing),
+          ad_user_data: on(c.marketing),
+          ad_personalization: on(c.marketing)
+        });
+        dataLayer.push({ event: 'consent_update', consent_analytics: c.analytics, consent_marketing: c.marketing });
+
+        // Google Tag Manager loads only if the visitor allowed analytics or marketing.
+        if ((c.analytics || c.marketing) && !window.__cutlineGtm) {
+          window.__cutlineGtm = true;
+          dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var g = document.createElement('script');
+          g.async = true;
+          g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TTTKVXF4';
+          document.head.appendChild(g);
+        }
+
+        // Microsoft Clarity loads only if the visitor allowed analytics.
+        if (c.analytics && !window.__cutlineClarity) {
+          window.__cutlineClarity = true;
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zt4hd0hxdc");
+        }
+        if (window.clarity) {
+          window.clarity('consentv2', { analytics_Storage: on(c.analytics), ad_Storage: on(c.marketing) });
+        }
+      };
+
+      try {
+        var saved = JSON.parse(localStorage.getItem('cutline-consent'));
+        if (saved && saved.v === 1) window.cutlineApplyConsent(saved);
+      } catch (e) {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -166,6 +211,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
     </main>
     <Footer />
     <BookingDialog />
+    <CookieBanner />
     <script>
       import '../scripts/motion.js';
     </script>
