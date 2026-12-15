@@ -86,10 +86,23 @@ const schema = [
     </div>
   </section>
 
+  {
+    s.extra && (
+      <section class="section extra">
+        <div class="wrap extra__inner" data-reveal>
+          <h2 class="display-m">{s.extra.heading}</h2>
+          <div class="extra__body">
+            {s.extra.paragraphs.map((para) => <p set:html={para} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <section class="section section--paper" id="prices">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-m" data-reveal>What it costs.</h2>
+        <h2 class="display-m" data-reveal>{s.costsHeading ?? 'What it costs.'}</h2>
         <p class="lede" data-reveal style="--delay: 0.08s">
           These are starting prices. You'll get a written quote after a{' '}
           <a href={site.booking.url} data-book>short call</a>, before anything starts.
@@ -229,6 +242,39 @@ const schema = [
 
   .section--paper .lede a {
     color: var(--red-deep);
+  }
+
+  .extra {
+    padding-block-start: 0;
+  }
+
+  .extra__inner {
+    display: grid;
+    gap: 24px 64px;
+  }
+
+  @media (min-width: 900px) {
+    .extra__inner {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+
+  .extra__body p {
+    margin: 0 0 1em;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-inline-size: 62ch;
+  }
+
+  .extra__body a {
+    color: var(--paper);
+    text-decoration-color: var(--red);
+    text-underline-offset: 4px;
+  }
+
+  .extra__body a:hover {
+    color: var(--red);
   }
 
   .offers {

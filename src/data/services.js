@@ -2,11 +2,23 @@
 // pricingIds point at items in pricing.js, so prices only live in one place.
 // Every "proof" line comes from Austin's resume or work he has confirmed. Don't add numbers that aren't there.
 // Austin does not offer media pitching. Press releases are writing only.
+// costsHeading is the H2 over each page's prices. extra is an optional section shown after "What you get."
+// Its paragraphs are trusted HTML, so links can go inside them.
 export const services = [
   {
     id: 'messaging',
     slug: 'messaging-and-positioning',
-    pageTitle: 'Messaging and Positioning Consultant | Cutline',
+    pageTitle: 'Brand Positioning and Messaging Strategy | Cutline',
+    costsHeading: 'What messaging and positioning work costs.',
+    extra: {
+      heading: 'Value proposition and positioning statement.',
+      paragraphs: [
+        'Messaging work gives you two short pieces of writing that people often mix up. They come out of the ICP work, and they sit at the top of your message house.',
+        "Your value proposition is written for the buyer. It says what changes for them when they pick you, in words they'd use themselves. It's what goes on your homepage and into the first minute of a sales call.",
+        "Your positioning statement is written for your team. It names who you're for and what makes you different from the other options they're weighing. Customers never see it, but it's what everyone checks their work against.",
+        'Getting those two right is most of what brand positioning means in practice. If you want to see how they fit with everything else, here is <a href="/insights/what-is-a-message-house/">how a message house works</a>.',
+      ],
+    },
     description:
       'Messaging and positioning for AI companies in healthcare and finance. ICP work starts at $3,500 and a message house at $4,000.',
     h1: 'Messaging and positioning for healthcare and fintech',
@@ -50,9 +62,10 @@ export const services = [
     id: 'brand',
     slug: 'brand-storytelling',
     pageTitle: 'Brand Storytelling Consultant | Cutline Communications',
+    costsHeading: 'What brand storytelling work costs.',
     description:
       'Brand story and voice work for healthcare and fintech companies. A written brand story and a voice guide your team can use, from $5,000.',
-    h1: 'A brand story your whole team can',
+    h1: 'Brand storytelling your whole team can',
     h1Accent: 'use.',
     pricingIds: ['brand-story'],
     samples: [],
@@ -89,6 +102,7 @@ export const services = [
     id: 'websites',
     slug: 'websites',
     pageTitle: 'Website Messaging and Custom Sites | Cutline Communications',
+    costsHeading: 'What a website costs.',
     description:
       'Custom websites with the messaging written in, for healthcare and fintech companies. Rebuilds start at $8,000 and new sites at $11,000.',
     h1: 'Websites with the messaging built',
@@ -133,6 +147,7 @@ export const services = [
     id: 'content',
     slug: 'content-writing',
     pageTitle: 'Content and Executive Writing | Cutline Communications',
+    costsHeading: 'What content and executive writing costs.',
     description:
       'Ghostwritten executive articles and blog posts for healthcare and fintech companies, plus press releases. Press releases start at $750.',
     h1: 'Content and executive writing that sounds like',
@@ -177,9 +192,10 @@ export const services = [
     id: 'enablement',
     slug: 'sales-enablement',
     pageTitle: 'Sales Enablement Consultant | Cutline Communications',
+    costsHeading: 'What sales enablement work costs.',
     description:
       'Pitch decks and one-pagers for healthcare and fintech sales teams, plus workshops that help reps use the new story. One-pagers start at $800.',
-    h1: 'Sales materials that tell the same',
+    h1: 'Sales enablement content that tells one',
     h1Accent: 'story.',
     pricingIds: ['one-pager', 'pitch-deck', 'sales-workshop', 'conference'],
     samples: [],
@@ -187,7 +203,7 @@ export const services = [
     faq: [
       {
         q: 'What is sales enablement?',
-        a: "It's everything that helps your sales team sell, from the pitch deck to the way reps explain what you do on a call. My part is the story and the words, then the coaching that helps the team use them.",
+        a: "It's everything that helps your sales team sell, from the pitch deck to the way reps explain what you do on a call. My part of a sales enablement strategy is the story and the words, then the coaching that helps the team use them.",
       },
       {
         q: 'Do you design the pitch deck?',
@@ -206,7 +222,7 @@ export const services = [
     title: 'Sales enablement',
     from: 'From $800',
     intro:
-      'Messaging only works if sales is telling the same story. I build the materials and then help the team get comfortable using them.',
+      'Messaging only works if sales is telling the same story. I build the sales enablement content and then help the team get comfortable using it.',
     includes: [
       'Pitch deck story and copy',
       'One-pagers and executive briefings',
