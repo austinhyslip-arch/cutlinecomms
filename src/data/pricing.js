@@ -2,7 +2,6 @@
 // These numbers also feed structured data, the FAQ and llms.txt. Change them here and update llms.txt to match.
 export const rates = {
   hourly: 200,
-  call: 300,
   rush: 25, // percent
 };
 

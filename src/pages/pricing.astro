@@ -33,13 +33,6 @@ const schema = [
         },
         seller: { '@id': `${origin}/#org` },
       },
-      {
-        '@type': 'Offer',
-        name: '60-minute strategy call',
-        price: rates.call,
-        priceCurrency: 'USD',
-        seller: { '@id': `${origin}/#org` },
-      },
       ...pricing.flatMap((cat) =>
         cat.items.map((item) => ({
           '@type': 'Offer',
@@ -87,11 +80,12 @@ const schema = [
       <span class="basic__price">{money(rates.hourly)}<small>/hour</small></span>
       <span class="basic__note">For advisory work and anything that doesn't fit a package.</span>
     </div>
-    <div class="basic basic--red" data-reveal style="--delay: 0.06s">
-      <span class="basic__label">Strategy call</span>
-      <span class="basic__price">{money(rates.call)}<small> for 60 minutes</small></span>
-      <span class="basic__note">An hour on your messaging or a specific problem, with written notes after.</span>
-    </div>
+    <a class="basic basic--red basic--link" href={site.booking.url} data-book data-reveal style="--delay: 0.06s">
+      <span class="basic__label">Intro call</span>
+      <span class="basic__price">{site.booking.minutes}<small> minutes</small></span>
+      <span class="basic__note">A quick talk about your project, so I can give you an exact quote.</span>
+      <span class="basic__go">Book a time <span aria-hidden="true">→</span></span>
+    </a>
     <div class="basic" data-reveal style="--delay: 0.12s">
       <span class="basic__label">Rush work</span>
       <span class="basic__price">+{rates.rush}%</span>
@@ -171,6 +165,19 @@ const schema = [
     border-radius: var(--radius-l);
     background: var(--ink-2);
     box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .basic--link {
+    text-decoration: none;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .basic--link:hover {
+    transform: translateY(-4px);
+  }
+
+  .basic__go {
+    font-weight: 700;
   }
 
   .basic--red {

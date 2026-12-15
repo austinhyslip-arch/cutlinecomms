@@ -62,7 +62,7 @@ export const pricingFaq = [
   },
   {
     q: 'What is your hourly rate?',
-    a: "My hourly rate is $200. Most work is priced as a project, which usually comes out cheaper than paying by the hour. A 60-minute strategy call is $300.",
+    a: "My hourly rate is $200. Most work is priced as a project, which usually comes out cheaper than paying by the hour.",
   },
   {
     q: 'Do you offer rush work?',
