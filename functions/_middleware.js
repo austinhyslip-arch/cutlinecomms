@@ -1,4 +1,4 @@
-// Cloudflare Pages middleware. Tags every HTML page with the visitor's privacy region so the consent script in
+// Cloudflare Pages middleware. Redirects www to the bare domain, and tags every HTML page with the visitor's privacy region so the consent script in
 // src/layouts/Base.astro knows which mode to use:
 //   data-region="opt-in"   EU, EEA, UK and Switzerland. Nothing tracks until the visitor says yes.
 //   data-region="opt-out"  Everywhere else, including the US. Analytics runs by default and can be turned off.
@@ -13,6 +13,14 @@ const OPT_IN = new Set([
 ]);
 
 export async function onRequest(context) {
+  // One address for the whole site. www.cutlinecomms.com permanently redirects to cutlinecomms.com, which is what
+  // the canonical tags, the sitemap and IndexNow use.
+  const url = new URL(context.request.url);
+  if (url.hostname === 'www.cutlinecomms.com') {
+    url.hostname = 'cutlinecomms.com';
+    return Response.redirect(url.toString(), 301);
+  }
+
   const response = await context.next();
   const type = response.headers.get('content-type') || '';
   if (!type.includes('text/html')) return response;

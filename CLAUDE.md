@@ -49,6 +49,8 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 
 ## Tracking and legal pages
 
+- `functions/_middleware.js` also 301 redirects www.cutlinecomms.com to cutlinecomms.com. The bare domain is the only
+  address: canonical tags, the sitemap, robots.txt, llms.txt and IndexNow all use it.
 - Tracking has two modes. `functions/_middleware.js` (a Cloudflare Pages Function) sets `data-region` on `<html>`
   from the visitor's country: `opt-in` for the EU, EEA, UK, Switzerland and unknown countries, `opt-out` everywhere
   else. With no attribute (local preview) the page acts as opt-in. In opt-out regions analytics and marketing start on
