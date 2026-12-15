@@ -37,7 +37,7 @@ These are starting prices. The final price depends on what's learned in a discov
 
 - [Home](https://cutlinecomms.com/): What Cutline does and who it's for
 - [Services](https://cutlinecomms.com/services/): Messaging and positioning, brand and storytelling, websites and messaging, content and executive writing, sales enablement, FAQ
-- [Messaging and positioning](https://cutlinecomms.com/services/messaging-and-positioning/): ICP work, message houses and the messaging sprint, with prices
+- [Brand positioning and messaging strategy](https://cutlinecomms.com/services/messaging-and-positioning/): ICP work, message houses, the value proposition and positioning statement, and the messaging sprint, with prices
 - [Brand storytelling](https://cutlinecomms.com/services/brand-storytelling/): Brand story and voice work, with prices
 - [Websites](https://cutlinecomms.com/services/websites/): Custom websites with the messaging written in, from homepage refreshes to new sites, with prices
 - [Content and executive writing](https://cutlinecomms.com/services/content-writing/): Press releases (writing only), blog posts, ghostwritten articles and LinkedIn posts, with prices
@@ -47,13 +47,13 @@ These are starting prices. The final price depends on what's learned in a discov
 - [How much does a press release cost to write in 2026?](https://cutlinecomms.com/insights/press-release-cost/)
 - [What is a message house? A simple template](https://cutlinecomms.com/insights/what-is-a-message-house/)
 - [How to tell if your website messaging is the problem](https://cutlinecomms.com/insights/website-messaging-problem/)
-- [ICP work for healthcare AI companies](https://cutlinecomms.com/insights/icp-healthcare-ai/)
+- [How to build an ideal customer profile (ICP) for healthcare AI](https://cutlinecomms.com/insights/icp-healthcare-ai/)
 - [Free templates](https://cutlinecomms.com/templates/): Free Word templates, no email required
 - [Press release template](https://cutlinecomms.com/templates/press-release-template/)
 - [Message house template](https://cutlinecomms.com/templates/message-house-template/)
 - [ICP template](https://cutlinecomms.com/templates/icp-template/)
-- [Communications for healthcare AI companies](https://cutlinecomms.com/industries/healthcare-ai/)
-- [Communications for fintech and banking](https://cutlinecomms.com/industries/fintech/)
+- [Healthcare marketing and communications for AI companies](https://cutlinecomms.com/industries/healthcare-ai/)
+- [Marketing and communications for fintech and banking companies](https://cutlinecomms.com/industries/fintech/)
 - [Work](https://cutlinecomms.com/work/): Case studies, websites and writing samples
 - [Ferrum Health case study](https://cutlinecomms.com/work/ferrum-health/)
 - [Feedzai case study](https://cutlinecomms.com/work/feedzai/)
