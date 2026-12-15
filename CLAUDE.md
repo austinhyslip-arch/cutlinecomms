@@ -44,6 +44,9 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
 - The sitemap comes from `@astrojs/sitemap`. `public/robots.txt` points to it. Pass `noindex` for pages that shouldn't be indexed.
 - `public/llms.txt` is a plain summary for AI tools. Update it when pages or facts change.
 - `public/images/og.jpg` is the 1200x630 social preview image.
+- Client quotes live in `src/data/testimonials.js` and render through `src/components/Testimonial.astro`. Only add a
+  quote the person approved word for word. Services and industries opt in with a `testimonial` id. Keep `public/llms.txt`
+  in sync.
 - Case studies live in `src/data/cases.js` and render on `/work/` (short) and `/work/[slug]/` (full).
 - Industry pages live in `src/data/industries.js` and render at `/industries/[slug]/`.
 

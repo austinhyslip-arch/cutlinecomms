@@ -32,7 +32,7 @@ export const industries = [
       },
       {
         title: 'Websites that make the case',
-        body: 'Messaging and a custom-built site that speaks to health system buyers. I did this for Ferrum Health and HeartSciences.',
+        body: 'Messaging and a custom-built site that speaks to health system buyers. I did this for Ferrum Health, and for HeartSciences, which trades on the Nasdaq.',
       },
       {
         title: 'Content that builds trust',
@@ -45,6 +45,7 @@ export const industries = [
       { big: '0 → 1,500', small: 'blog followers at Ferrum' },
     ],
     cases: ['ferrum-health'],
+    testimonial: 'heartsciences',
     sampleGroups: ['websites', 'writing', 'releases'],
     faq: [
       {

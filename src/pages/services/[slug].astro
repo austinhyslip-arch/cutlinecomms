@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Samples from '../../components/Samples.astro';
 import Faq from '../../components/Faq.astro';
+import Testimonial from '../../components/Testimonial.astro';
 import { services } from '../../data/services.js';
 import { pricing, money } from '../../data/pricing.js';
 import { cases } from '../../data/cases.js';
@@ -98,6 +99,8 @@ const schema = [
       </section>
     )
   }
+
+  {s.testimonial && <Testimonial id={s.testimonial} />}
 
   <section class="section section--paper" id="prices">
     <div class="wrap">

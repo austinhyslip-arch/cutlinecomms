@@ -1,4 +1,5 @@
 ---
+import Testimonial from '../components/Testimonial.astro';
 import Base from '../layouts/Base.astro';
 import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -183,6 +184,8 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   </section>
 
   <!-- Latest insights -->
+  <Testimonial id="heartsciences" />
+
   <section class="section section--paper notes">
     <div class="wrap">
       <div class="section-head section-head--split">

@@ -109,6 +109,7 @@ export const services = [
     h1Accent: 'in.',
     pricingIds: ['homepage-refresh', 'site-remessage', 'site-rebuild', 'site-new', 'extra-page', 'care-plan'],
     samples: ['websites'],
+    testimonial: 'heartsciences',
     caseSlug: 'ferrum-health',
     faq: [
       {
@@ -141,7 +142,7 @@ export const services = [
       'Launch support and a clean handoff',
     ],
     proof:
-      'I built and wrote the messaging for the Ferrum Health and HeartSciences websites. I did the same for Vinestops, a local food marketplace.',
+      'I built and wrote the messaging for the Ferrum Health website, and for HeartSciences, a Nasdaq-listed medical technology company. I did the same for Vinestops, a local food marketplace.',
   },
   {
     id: 'content',
@@ -154,6 +155,7 @@ export const services = [
     h1Accent: 'you.',
     pricingIds: ['press-release', 'wire-distribution', 'media-kit', 'launch-kit', 'blog-post', 'exec-article', 'linkedin-post', 'case-study', 'content-retainer'],
     samples: ['writing', 'releases'],
+    testimonial: 'heartsciences',
     caseSlug: 'ferrum-health',
     faq: [
       {
@@ -186,7 +188,7 @@ export const services = [
       'Newsletters and webinar content',
     ],
     proof:
-      'At Ferrum I started the blog from zero and grew it to 1,500 followers. A ghostwritten piece I wrote there outperformed everything else we published.',
+      'At Ferrum I started the blog from zero and grew it to 1,500 followers. A ghostwritten piece I wrote there outperformed everything else we published. At HeartSciences I wrote the press releases and blog posts.',
   },
   {
     id: 'enablement',

@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Samples from '../../components/Samples.astro';
 import Faq from '../../components/Faq.astro';
+import Testimonial from '../../components/Testimonial.astro';
 import { industries } from '../../data/industries.js';
 import { cases } from '../../data/cases.js';
 
@@ -104,6 +105,8 @@ const schema = [
       </ul>
     </div>
   </section>
+
+  {ind.testimonial && <Testimonial id={ind.testimonial} />}
 
   <Samples only={ind.sampleGroups} industry={ind.slug} heading="Work from this space." />
 

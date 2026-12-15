@@ -1,0 +1,152 @@
+---
+// One client quote, with the person's photo and their company's logo. Quotes live in src/data/testimonials.js.
+// Use paper on a light section so the right logo shows.
+import { testimonial } from '../data/testimonials.js';
+
+interface Props {
+  id: string;
+  paper?: boolean;
+  heading?: string;
+}
+
+const { id, paper = false, heading = 'What clients say' } = Astro.props;
+const t = testimonial(id);
+if (!t) throw new Error(`No testimonial with id "${id}"`);
+---
+
+<section class:list={['section', 'tq', { 'section--paper': paper }]}>
+  <div class="wrap">
+    <h2 class="eyebrow tq__label" data-reveal>{heading}</h2>
+    <figure class="tq__card" data-reveal style="--delay: 0.06s">
+      <span class="tq__mark" aria-hidden="true">“</span>
+      <blockquote class="tq__quote">
+        <p>{t.quote}</p>
+      </blockquote>
+      <figcaption class="tq__by">
+        <img class="tq__photo" src={t.photo} alt={t.name} width="72" height="72" loading="lazy" decoding="async" />
+        <span class="tq__who">
+          <span class="tq__name">{t.name}</span>
+          <span class="tq__role">{t.title}, {t.company}{t.listing && <> <span class="tq__nowrap">({t.listing})</span></>}</span>
+        </span>
+        <a class="tq__logo" href={t.companyUrl} rel="noopener" target="_blank">
+          <img
+            src={paper ? t.logoOnLight : t.logoOnDark}
+            alt={`${t.company} website`}
+            width="160"
+            height="31"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .tq__label {
+    margin-block-end: 20px;
+  }
+
+  .tq__card {
+    position: relative;
+    margin: 0;
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+
+  .section--paper .tq__card {
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--line-dark);
+  }
+
+  .tq__mark {
+    display: block;
+    block-size: 0.5em;
+    margin-block-end: 0.12em;
+    font-family: var(--font-serif);
+    font-size: clamp(4.5rem, 8vw, 6.5rem);
+    line-height: 0.9;
+    color: var(--red);
+  }
+
+  .tq__quote {
+    position: relative;
+    margin: 0;
+    max-inline-size: 58ch;
+  }
+
+  .tq__quote p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+  }
+
+  .tq__by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+    margin-block-start: clamp(28px, 4vw, 40px);
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .section--paper .tq__by {
+    border-color: var(--line-dark);
+  }
+
+  .tq__photo {
+    inline-size: 64px;
+    block-size: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px var(--red);
+  }
+
+  .tq__who {
+    display: grid;
+    flex: 1 1 200px;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  .tq__name {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .tq__role {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .section--paper .tq__role {
+    color: var(--muted-dark);
+  }
+
+  .tq__nowrap {
+    white-space: nowrap;
+  }
+
+  .tq__logo {
+    display: block;
+    line-height: 0;
+    opacity: 0.9;
+    transition: opacity 0.25s;
+  }
+
+  .tq__logo:hover {
+    opacity: 1;
+  }
+
+  .tq__logo img {
+    inline-size: 150px;
+    block-size: auto;
+  }
+</style>
