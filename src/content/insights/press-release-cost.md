@@ -34,16 +34,35 @@ That's the number you came for. Here's the part most pricing pages skip.
 
 The freelance ranges come from industry guides like [Prowly's](https://prowly.com/magazine/press-release-cost/), not a formal survey. Treat them as a rough map. Nobody tracks this market carefully, which is part of why it's so confusing.
 
-## Distribution is a separate bill
+## Distribution costs: PR Newswire, Business Wire, GlobeNewswire and Cision
 
-Writing and distribution get bundled together in a lot of quotes, so it's worth pulling them apart. Wire services charge to push your release out to newsrooms and news sites. According to [Prezly's comparison of distribution services](https://www.prezly.com/academy/best-press-release-distribution):
+Writing and distribution get bundled together in a lot of quotes, so it's worth pulling them apart. Wire services charge to push your release out to newsrooms and news sites. National and international circuits cost more than the starting prices below, and extra words or images add to the bill. There are also free sites, but you get what you pay for there. Unless noted, these prices come from [Prezly's comparison of distribution services](https://www.prezly.com/academy/best-press-release-distribution).
 
-- **PRWeb** starts at $120 for online publication.
-- **eReleases** starts at $399 for a U.S. national release.
-- **PR Newswire** starts at $355, and the price climbs with the size of the circuit.
-- **Business Wire** publishes a starting price of $475 for up to 400 words on a U.S. local circuit.
+### PR Newswire
 
-National and international circuits cost more, and extra words or images add to the bill. There are also free sites, but you get what you pay for there.
+PR Newswire starts at $355, and the price climbs with the size of the circuit.
+
+### Business Wire
+
+Business Wire publishes a starting price of $475 for up to 400 words on a U.S. local circuit.
+
+### GlobeNewswire
+
+[TODO: Austin to add current pricing and a source]
+
+### Cision
+
+[TODO: Austin to add current pricing and a source. Cision owns PR Newswire, so check whether this needs its own section.]
+
+### PRWeb
+
+PRWeb starts at $120 for online publication.
+
+### eReleases
+
+eReleases starts at $399 for a U.S. national release.
+
+### Which one do you need?
 
 Here's my honest opinion. Most growth-stage companies overspend on the wire and underspend on the writing. A national circuit won't rescue a release that doesn't say anything. A sharp release posted on your own site and sent to ten reporters who cover your space will usually do more.
 
@@ -78,7 +97,7 @@ If you're writing your own, start with my [free press release template](/templat
 
 I spent years in PR and in newsrooms, so I know how pitching works. I've decided not to sell it. Writing a release and getting it covered are two different jobs, and I'd rather be very good at the first one. Your team or your agency handles outreach, and I make sure they're sending something worth reading.
 
-If that sounds like what you need, a release from Cutline starts at $750 and usually takes three business days. For a bigger moment, the launch writing kit at $2,500 adds the blog and social posts that go with it, so everything tells the same story.
+If that sounds like what you need, [press release writing from Cutline](/services/content-writing/) starts at $750 and usually takes three business days. For a bigger moment, the launch writing kit at $2,500 adds the blog and social posts that go with it, so everything tells the same story.
 
 ## The bottom line
 

@@ -74,6 +74,12 @@ Notice what's missing. There's no "AI-powered" or "end-to-end." There's no "next
 
 **Written by committee, then filed away.** The worst outcome isn't a bad message house. It's a decent one that nobody uses. Put it in front of the people writing your website and building your sales deck. Then check every new piece against it.
 
+## Message house vs. messaging framework
+
+"Messaging framework" is the umbrella term. It means any document that sets out what a company says and how it backs that up. A message house is one kind of [messaging framework](/services/messaging-and-positioning/), the one drawn like a house, and it's the one I use most because it fits on a page.
+
+Some teams use a longer brand messaging framework that adds a section for each audience, with its own proof and wording. Start with a message house when you need one story everyone can remember. Add the longer version once you're selling to several buyers who need different proof, and build it on top of the house instead of replacing it.
+
 ## The bottom line
 
 A message house isn't a branding exercise. It's the fastest way to get your website and your sales team telling the same story, at a time when buyers make up their minds before you ever meet them.

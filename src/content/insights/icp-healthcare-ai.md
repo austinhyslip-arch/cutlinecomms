@@ -1,6 +1,6 @@
 ---
-title: ICP work for healthcare AI companies, and why "hospitals" isn't an ICP
-seoTitle: How to Define an ICP for Healthcare AI | Cutline
+title: How to build an ideal customer profile (ICP) for healthcare AI
+seoTitle: Ideal Customer Profile (ICP) for Healthcare AI | Cutline
 description: How healthcare AI companies should define their ideal customer profile now that AI governance committees decide, with real 2025 data and a worksheet you can use.
 dek: If your ideal customer profile fits on a sticky note that says "hospitals," your sales team is guessing. And the people who sign have changed.
 date: 2026-12-14
@@ -80,4 +80,4 @@ If you can't answer number four, start there. That gap is where most healthcare 
 
 The healthcare AI market is real and moving fast, but the buyer got bigger and more careful. An ICP that only describes the department you sell into is describing last year's sale.
 
-ICP work from Cutline starts at $3,500 and takes about two weeks. It's also part of the messaging sprint, which builds the message house and new homepage copy on top of it for $6,500.
+[ICP work from Cutline](/services/messaging-and-positioning/) starts at $3,500 and takes about two weeks. It's also part of the messaging sprint, which builds the message house and new homepage copy on top of it for $6,500.
