@@ -12,6 +12,8 @@
   --paper-2: #ebe9e4;
   --white: #ffffff;
   --red: #e8492d;
+  /* Lighter red for small text on the gray cards (--ink-2), where --red is under 4.5:1. */
+  --red-text: #f0654b;
   --red-deep: #b83218;
   --amber: #ffb02e;
   --violet: #7c5cff;
@@ -378,4 +380,12 @@ p {
   .site-header {
     view-transition-name: site-header;
   }
+}
+
+/* Keep single words from ending up alone on the last line of a paragraph. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
 }

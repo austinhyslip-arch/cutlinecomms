@@ -222,8 +222,8 @@ const schema = [
   .note p {
     margin-block-start: 16px;
     padding: 18px 22px;
-    border-inline-start: 3px solid var(--red);
-    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
     background: var(--ink-2);
     color: var(--muted);
     max-inline-size: 80ch;
@@ -344,7 +344,7 @@ const schema = [
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--red);
+    color: var(--red-text);
   }
 
   .section--paper .offer__from {

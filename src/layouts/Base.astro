@@ -139,6 +139,19 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
       });
       gtag('js', new Date());
 
+      // Runs fn about 2 seconds after the page has loaded, once the browser is idle.
+      // That leaves room for the opening text to fade in before the tags start working.
+      function afterLoad(fn) {
+        var idle = function () {
+          setTimeout(function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2000 });
+            else fn();
+          }, 2000);
+        };
+        if (document.readyState === 'complete') idle();
+        else window.addEventListener('load', idle, { once: true });
+      }
+
       window.cutlineApplyConsent = function (c) {
         window.__cutlineConsent = c;
         var on = function (b) { return b ? 'granted' : 'denied'; };
@@ -151,23 +164,30 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
         dataLayer.push({ event: 'consent_update', consent_analytics: c.analytics, consent_marketing: c.marketing });
 
         // Google Tag Manager loads only if the visitor allowed analytics or marketing.
+        // The script itself waits until the page has finished loading (see afterLoad),
+        // so it doesn't slow down the first paint on phones. Consent above is applied right away.
         if ((c.analytics || c.marketing) && !window.__cutlineGtm) {
           window.__cutlineGtm = true;
           dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          var g = document.createElement('script');
-          g.async = true;
-          g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TTTKVXF4';
-          document.head.appendChild(g);
+          afterLoad(function () {
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TTTKVXF4';
+            document.head.appendChild(g);
+          });
         }
 
-        // Microsoft Clarity loads only if the visitor allowed analytics.
+        // Microsoft Clarity loads only if the visitor allowed analytics. The queue stub is
+        // set up now so calls are kept, and the script itself waits for the page to load.
         if (c.analytics && !window.__cutlineClarity) {
           window.__cutlineClarity = true;
-          (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "zt4hd0hxdc");
+          window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+          afterLoad(function () {
+            var t = document.createElement('script');
+            t.async = true;
+            t.src = 'https://www.clarity.ms/tag/zt4hd0hxdc';
+            document.head.appendChild(t);
+          });
         }
         if (window.clarity) {
           window.clarity('consentv2', { analytics_Storage: on(c.analytics), ad_Storage: on(c.marketing) });

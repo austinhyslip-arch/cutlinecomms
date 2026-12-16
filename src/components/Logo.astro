@@ -16,6 +16,7 @@ const { size = 's', sub = false, animate = false } = Astro.props;
     <span class="logo__word">cutline</span>
     <span class="logo__line" aria-hidden="true"></span>
   </span>
+  {sub && ' '}
   {sub && <span class="logo__sub">Communications</span>}
 </span>
 
