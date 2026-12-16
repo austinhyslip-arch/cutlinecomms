@@ -360,3 +360,22 @@ p {
     transform: none;
   }
 }
+
+/* Page transitions: a short crossfade between pages, CSS only, no JavaScript.
+   Browsers without support just load the next page normally. The header is named
+   so it holds still while the page under it fades. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+    animation-timing-function: var(--ease);
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+}
