@@ -17,7 +17,7 @@ export const services = [
         "Your value proposition is written for the buyer. It says what changes for them when they pick you, in words they'd use themselves. It's what goes on your homepage and into the first minute of a sales call.",
         "Your positioning statement is written for your team. It names who you're for and what makes you different from the other options they're weighing. Customers never see it, but it's what everyone checks their work against.",
         'Getting those two right is most of what brand positioning means in practice. If you want to see how they fit with everything else, here is <a href="/insights/what-is-a-message-house/">how a message house works</a>.',
-        'If you want to start on your own first, there is a free <a href="/templates/message-house-template/">message house template</a> you can fill in.',
+        'If you want to start on your own first, you can <a href="/templates/cutline-message-house-template.docx">download the message house template</a> and fill it in. The <a href="/templates/icp-template/">ideal customer profile template</a> is a good place to begin, since the message house builds on it, and you can <a href="/templates/cutline-icp-template.docx">download it as a Word file</a> too.',
       ],
     },
     description:
@@ -151,6 +151,13 @@ export const services = [
     slug: 'content-writing',
     pageTitle: 'Content and Executive Writing | Cutline Communications',
     costsHeading: 'What content and executive writing costs.',
+    extra: {
+      heading: 'Writing your own release first?',
+      paragraphs: [
+        'Plenty of people write the first draft themselves, and that is fine. My <a href="/templates/cutline-press-release-template.docx">press release template</a> is free to download and has a note on every section, so you can see what each part is for.',
+        'If you want a second pair of eyes or would rather hand it off, that is what the writing is for. I also wrote about <a href="/insights/press-release-cost/">what a press release costs</a> and what you get at each price.',
+      ],
+    },
     description:
       'Ghostwritten executive articles and blog posts for healthcare and fintech companies, plus press releases. Press releases start at $750.',
     h1: 'Content and executive writing that sounds like',
@@ -197,6 +204,13 @@ export const services = [
     slug: 'sales-enablement',
     pageTitle: 'Sales Enablement Consultant | Cutline Communications',
     costsHeading: 'What sales enablement work costs.',
+    extra: {
+      heading: 'Start with who you are selling to.',
+      paragraphs: [
+        'Sales materials work best when everyone agrees on the buyer. If your team describes the customer three different ways, the deck and the one-pager will end up doing the same.',
+        'If you want to get that down on paper first, you can <a href="/templates/cutline-icp-template.docx">download the ideal customer profile template</a> with a table for the people in the buying group and what each of them needs to hear.',
+      ],
+    },
     description:
       'Pitch decks and one-pagers for healthcare and fintech sales teams, plus workshops that help reps use the new story. One-pagers start at $800.',
     h1: 'Sales enablement content that tells one',

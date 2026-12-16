@@ -1,7 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
 import { site } from '../data/site.js';
+
+const fit = [
+  'You are launching, repositioning or rebuilding your website.',
+  'Sales calls take longer than they should because the story is hard to explain.',
+  'You want messaging your sales team will actually use.',
+];
+
+const faq = [
+  {
+    q: 'Do I need a budget before I reach out?',
+    a: 'No. A range helps me suggest the right scope, but you can write first and ask. Starting prices for each project are on the pricing page, so you can get a rough idea before we talk.',
+  },
+  {
+    q: 'What happens on the 30-minute call?',
+    a: "We talk about what you're working on and where the messaging gets stuck. I'll tell you honestly whether I can help and what a first step could look like. There's no obligation to hire me.",
+  },
+  {
+    q: 'Will I work with you or with a team?',
+    a: 'With me. Cutline is one person, and I do the writing and building myself, so you deal with me directly from the first call to delivery.',
+  },
+  {
+    q: 'Can my developer or agency use what you write?',
+    a: 'Yes. For messaging and copy projects, your developer can put the work into your current site, or I can do it.',
+  },
+  {
+    q: 'Do you work remotely?',
+    a: 'Yes. I work remotely with clients across the United States, over video and email.',
+  },
+];
 
 const helpful = [
   'What your company does, in your own words',
@@ -60,6 +90,40 @@ const helpful = [
       </div>
     </div>
   </section>
+
+  <section class="section contact-more">
+    <div class="wrap contact-more__grid">
+      <div data-reveal>
+        <h2 class="display-m">Who I work with</h2>
+        <p>
+          I work with AI companies in healthcare and finance that have a product that works and a story that hasn't
+          caught up yet. If a founder or a small team is writing the messaging on the side, that's a good time to talk.
+        </p>
+        <ul>
+          {fit.map((f) => <li>{f}</li>)}
+        </ul>
+        <p>
+          If you need a large team running many workstreams at once, a bigger firm is probably a better match. I'd rather
+          tell you that on the first call than after you've paid.
+        </p>
+      </div>
+      <div data-reveal style="--delay: 0.06s">
+        <h2 class="display-m">What happens after you write</h2>
+        <p>
+          I read your note myself and reply with a few questions, or with a time to talk. If a call makes sense, we use
+          the 30 minutes to see whether I can help. If I'm not the right fit, I'll say so and point you somewhere
+          useful if I can.
+        </p>
+        <p>
+          You can see rough prices on the <a href="/pricing/">pricing page</a> before you reach out. If you'd like to
+          start on your own first, there is a free <a href="/templates/message-house-template/">message house template</a>{' '}
+          you can fill in.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Before you reach out" paper />
 </Base>
 
 <style>
@@ -219,5 +283,42 @@ const helpful = [
   .helpful p {
     color: var(--muted-dark);
     font-size: 0.95rem;
+  }
+</style>
+
+<style>
+  .contact-more__grid {
+    display: grid;
+    gap: clamp(32px, 5vw, 64px);
+  }
+
+  @media (min-width: 960px) {
+    .contact-more__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact-more h2 {
+    margin-block-end: 16px;
+  }
+
+  .contact-more p,
+  .contact-more li {
+    max-inline-size: 56ch;
+  }
+
+  .contact-more p + p,
+  .contact-more ul + p {
+    margin-block-start: 1em;
+  }
+
+  .contact-more ul {
+    margin-block: 1em;
+    padding-inline-start: 1.2em;
+  }
+
+  .contact-more a {
+    color: var(--red-text);
+    text-underline-offset: 3px;
   }
 </style>

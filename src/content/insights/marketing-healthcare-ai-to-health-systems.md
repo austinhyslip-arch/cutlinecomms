@@ -34,7 +34,7 @@ Account-based marketing means you choose a short list of organizations you want 
 
 Here's how I'd approach it.
 
-1. **Pick your accounts.** Choose the health systems that fit your [ideal customer profile](/insights/icp-healthcare-ai/) and that your sales team can realistically reach. Start with a list short enough that you can learn each one.
+1. **Pick your accounts.** Choose the health systems that fit your [ideal customer profile](/insights/icp-healthcare-ai/) and that your sales team can realistically reach. Start with a list short enough that you can learn each one. If you don't have an ICP written down yet, the [free ICP template](/templates/icp-template/) is a quick way to start.
 2. **Map the people.** For each account, find out who the champion is, who signs, and who else has a say.
 3. **Learn what they care about.** Read their public announcements and strategy documents. A health system focused on cost will hear your message differently from one focused on clinician burnout.
 4. **Write for each role.** The core story stays the same. What changes is which proof you lead with, and how you say it.
