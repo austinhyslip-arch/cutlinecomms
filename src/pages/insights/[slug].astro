@@ -214,6 +214,19 @@ const schema = [
     margin: 0;
   }
 
+  /* No italics on this site. Emphasis is upright and a little heavier. A paragraph that is all emphasis
+     (a worked example or fill-in template) gets the red rule instead, so it still reads as set apart. */
+  .prose :global(em) {
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .prose :global(p > em:only-child) {
+    display: block;
+    padding-inline-start: 18px;
+    border-inline-start: 3px solid var(--red);
+  }
+
   .prose :global(table) {
     display: block;
     inline-size: 100%;
