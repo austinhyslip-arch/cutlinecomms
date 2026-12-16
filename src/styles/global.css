@@ -83,10 +83,29 @@ a {
   white-space: nowrap;
 }
 
+/* Focus ring: light on dark sections, dark on light ones, so it always clears 3:1 against what's around it. */
+:root {
+  --focus: var(--paper);
+}
+
+.section--paper {
+  --focus: var(--ink);
+}
+
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Links and controls ease their color changes instead of snapping. :where() keeps this at zero specificity,
+   so any component with its own transition keeps it. */
+:where(a, button, summary) {
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    text-decoration-color 0.2s var(--ease);
 }
 
 h1,
@@ -194,7 +213,7 @@ p {
   text-decoration: none;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+  transition: transform 0.3s var(--ease), color 0.3s var(--ease);
 }
 
 .btn::before {
@@ -204,7 +223,7 @@ p {
   z-index: -1;
   background: var(--red);
   transform: translateY(101%);
-  transition: transform 0.45s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .btn:hover::before,
@@ -236,7 +255,7 @@ p {
 }
 
 .btn .arrow {
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .btn:hover .arrow {

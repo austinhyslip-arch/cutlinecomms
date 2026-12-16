@@ -175,12 +175,16 @@ const ratio = (t) => (t.logoOnDark.endsWith('.svg') ? 31 / 82 : 117 / 600);
   .tq__logo {
     display: block;
     line-height: 0;
-    opacity: 0.9;
-    transition: opacity 0.25s;
+    opacity: 0.75;
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.3s var(--ease);
   }
 
-  .tq__logo:hover {
+  .tq__logo:hover,
+  .tq__logo:focus-visible {
     opacity: 1;
+    transform: translateY(-2px);
   }
 
   .tq__logo img {

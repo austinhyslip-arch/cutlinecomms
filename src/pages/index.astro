@@ -233,6 +233,13 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     font-weight: 600;
     color: var(--red-deep);
     text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: color 0.2s var(--ease), text-decoration-thickness 0.2s var(--ease);
+  }
+
+  .notes__free:hover {
+    color: var(--ink);
+    text-decoration-thickness: 2px;
   }
 
   .notes__list {
@@ -547,7 +554,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     background: var(--red);
     transform: scaleY(0);
     transform-origin: bottom;
-    transition: transform 0.5s var(--ease);
+    transition: transform 0.3s var(--ease);
   }
 
   .svc-row:hover::before,
@@ -576,7 +583,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     font-size: clamp(1.7rem, 4.2vw, 3.4rem);
     letter-spacing: -0.03em;
     line-height: 1;
-    transition: transform 0.5s var(--ease);
+    transition: transform 0.3s var(--ease);
   }
 
   .svc-row:hover .svc-row__title {
@@ -593,7 +600,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     box-shadow: inset 0 0 0 1.5px var(--line);
     font-size: 1.3rem;
     transition:
-      transform 0.5s var(--ease),
+      transform 0.3s var(--ease),
       background 0.3s;
   }
 
@@ -650,7 +657,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     box-shadow: inset 0 0 0 1px var(--line);
     text-decoration: none;
     overflow: hidden;
-    transition: background 0.4s var(--ease), color 0.4s var(--ease);
+    transition: background 0.3s var(--ease), color 0.3s var(--ease);
   }
 
   .home-ind:hover,
@@ -690,7 +697,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     background: var(--paper);
     color: var(--ink);
     font-size: 1.3rem;
-    transition: transform 0.5s var(--ease), background 0.3s;
+    transition: transform 0.3s var(--ease), background 0.3s;
   }
 
   .home-ind:hover .home-ind__arrow {
@@ -728,7 +735,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
 
   .card__stat,
   .card__company span {
-    transition: transform 0.4s var(--ease);
+    transition: transform 0.3s var(--ease);
   }
 
   .card:hover .card__stat {

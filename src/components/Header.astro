@@ -55,7 +55,7 @@ const path = Astro.url.pathname;
     backdrop-filter: blur(14px);
     box-shadow: 0 1px 0 var(--line);
     opacity: 0;
-    transition: opacity 0.4s var(--ease);
+    transition: opacity 0.3s var(--ease);
   }
 
   .site-header:global(.is-scrolled)::before {
@@ -107,7 +107,7 @@ const path = Astro.url.pathname;
     background: var(--red);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.4s var(--ease);
+    transition: transform 0.3s var(--ease);
   }
 
   .site-nav ul a:hover,
@@ -155,7 +155,7 @@ const path = Astro.url.pathname;
       block-size: 2px;
       background: currentColor;
       border-radius: 2px;
-      transition: transform 0.35s var(--ease);
+      transition: transform 0.3s var(--ease);
     }
 
     :global(.nav-open) .bars span:first-child {
@@ -199,7 +199,7 @@ const path = Astro.url.pathname;
       transform: translateY(12px);
       transition:
         opacity 0.3s ease,
-        transform 0.4s var(--ease);
+        transform 0.3s var(--ease);
     }
 
     :global(.nav-open) .site-nav ul li {
