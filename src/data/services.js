@@ -8,7 +8,7 @@ export const services = [
   {
     id: 'messaging',
     slug: 'messaging-and-positioning',
-    pageTitle: 'Brand Positioning and Messaging Strategy | Cutline',
+    pageTitle: 'Brand Positioning Consultant and Messaging | Cutline',
     costsHeading: 'What messaging and positioning work costs.',
     extra: {
       heading: 'Value proposition and positioning statement.',
@@ -62,7 +62,7 @@ export const services = [
   {
     id: 'brand',
     slug: 'brand-storytelling',
-    pageTitle: 'Brand Storytelling Consultant | Cutline Communications',
+    pageTitle: 'Brand Messaging and Storytelling Consultant | Cutline',
     costsHeading: 'What brand storytelling work costs.',
     description:
       'Brand story and voice work for healthcare and fintech companies. A written brand story and a voice guide your team can use, from $5,000.',
@@ -102,7 +102,7 @@ export const services = [
   {
     id: 'websites',
     slug: 'websites',
-    pageTitle: 'Website Messaging and Custom Sites | Cutline Communications',
+    pageTitle: 'Website Copywriting and Custom Websites | Cutline',
     costsHeading: 'What a website costs.',
     description:
       'Custom websites with the messaging written in, for healthcare and fintech companies. Rebuilds start at $8,000 and new sites at $11,000.',

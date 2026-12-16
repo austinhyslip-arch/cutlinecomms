@@ -16,7 +16,7 @@ interface Props {
 }
 
 const {
-  title = 'Healthcare and Fintech Communications Consultant | Cutline',
+  title = 'Cutline Communications: Healthcare and Fintech Consultant',
   description = 'Austin Hyslip helps AI companies in healthcare and finance tell a clear story, from ICP work and messaging to the website and content that carry it.',
   schema = [],
   breadcrumbs = [],
@@ -31,7 +31,7 @@ const origin = Astro.site.href.replace(/\/$/, '');
 // Site-wide structured data: who Cutline is, who runs it, and the site itself.
 const graph = [
   {
-    '@type': ['Organization', 'ProfessionalService'],
+    '@type': 'Organization',
     '@id': `${origin}/#org`,
     name: site.name,
     alternateName: ['Cutline', 'Cutline Comms'],
@@ -237,6 +237,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <!-- Cloudflare would otherwise rewrite email links into /cdn-cgi/ addresses that crawlers see as broken. -->
+    <!--email_off-->
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
@@ -248,5 +250,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
     <script>
       import '../scripts/motion.js';
     </script>
+    <!--/email_off-->
   </body>
 </html>

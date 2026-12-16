@@ -28,6 +28,7 @@ const year = new Date().getFullYear();
       </ul>
       <div class="site-footer__legal">
         <p>© {year} {site.name}. {site.location}</p>
+        <p>A one-person consultancy run by {site.owner}. Not connected to any other company with a similar name.</p>
         <ul aria-label="Legal">
           {legalLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
           <li><button class="site-footer__cookie" type="button" data-cookie-settings>Cookie settings</button></li>
