@@ -1,14 +1,15 @@
 ---
 // Shared hero for inner pages.
+// `back` is an optional link to the parent page, shown above the title on detail pages.
 interface Props {
-  eyebrow?: string;
+  back?: { href: string; label: string };
 }
-const { eyebrow } = Astro.props;
+const { back } = Astro.props;
 ---
 
 <section class="page-hero grain">
   <div class="wrap page-hero__inner">
-    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+    {back && <a class="page-hero__back" href={back.href} data-reveal><span aria-hidden="true">←</span> {back.label}</a>}
     <h1 class="display-l" data-reveal style="--delay: 0.08s"><slot name="title" /></h1>
     <div class="lede" data-reveal style="--delay: 0.16s"><slot /></div>
   </div>
@@ -26,6 +27,28 @@ const { eyebrow } = Astro.props;
     position: relative;
     display: grid;
     gap: 28px;
+  }
+
+  .page-hero__back {
+    justify-self: start;
+    display: inline-flex;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .page-hero__back:hover {
+    color: var(--paper);
+  }
+
+  .page-hero__back span {
+    transition: transform 0.3s var(--ease);
+  }
+
+  .page-hero__back:hover span {
+    transform: translateX(-4px);
   }
 
   .page-hero h1 {

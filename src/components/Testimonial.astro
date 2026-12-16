@@ -21,7 +21,9 @@ const ratio = (t) => (t.logoOnDark.endsWith('.svg') ? 31 / 82 : 117 / 600);
 
 <section class:list={['section', 'tq', { 'section--paper': paper }]}>
   <div class="wrap">
-    <h2 class="eyebrow tq__label" data-reveal>{heading}</h2>
+    <div class="section-head">
+      <h2 class="display-m" data-reveal>{heading}</h2>
+    </div>
     <div class:list={['tq__grid', { 'tq__grid--two': items.length > 1 }]}>
       {
         items.map((t, i) => (
@@ -60,10 +62,6 @@ const ratio = (t) => (t.logoOnDark.endsWith('.svg') ? 31 / 82 : 117 / 600);
 </section>
 
 <style>
-  .tq__label {
-    margin-block-end: 20px;
-  }
-
   .tq__grid {
     display: grid;
     gap: 20px;

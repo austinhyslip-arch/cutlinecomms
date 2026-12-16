@@ -75,6 +75,11 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
   color blobs, nothing that scrolls or moves on its own (the accessibility statement says so). The red band under the
   homepage hero (`ProofBand.astro`) names where Austin did the work; HeartSciences was a client and the rest were
   in-house roles, so never label it "clients". Impeccable lives in `.claude/skills/impeccable/`. Four SkillDB skills sit beside it (astro-view-transitions, core-web-vitals, case-studies, visual-polish); each opens with project notes that override its original text.
+- Design refinement (Dec 2026, Austin approved the look): headlines, numbers and buttons use Atkinson Hyperlegible
+  Next (`--font-display`), body stays Inter. Every `.section-head` opens with the logo's cut line (a short red stroke
+  overhanging a thin rule). One red accent word per page, in its main headline only. No small labels above headings
+  (detail pages get a "back" link through PageHero's `back` prop instead). No pointer spotlights or radial glows.
+  Product truth for design work lives in PRODUCT.md.
 - IndexNow: `public/b692f73b54944d269ca48907bbccc101.txt` is the key file. Keep it. After a deploy that adds or changes
   pages, run `npm run indexnow` to tell Bing about every URL in the live sitemap.
 

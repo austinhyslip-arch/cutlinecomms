@@ -49,7 +49,7 @@ const schema = [
     { name: d.title, path },
   ]}
 >
-  <PageHero eyebrow="Insights">
+  <PageHero back={{ href: '/insights/', label: 'All insights' }}>
     <Fragment slot="title">{d.title}</Fragment>
     <p>{d.dek}</p>
   </PageHero>

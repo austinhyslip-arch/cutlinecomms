@@ -63,7 +63,7 @@ const schema = [
       <div class="others__grid">
         {
           others.map((o, n) => (
-            <a class="other" href={`/work/${o.slug}/`} data-spotlight data-reveal style={`--delay: ${n * 0.08}s`}>
+            <a class="other" href={`/work/${o.slug}/`} data-reveal style={`--delay: ${n * 0.08}s`}>
               <span class="other__field">{o.field}</span>
               <span class="other__name">{o.company}</span>
               <span class="other__stat">
@@ -119,23 +119,11 @@ const schema = [
     transition: transform 0.5s var(--ease);
   }
 
-  .other::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
 
   .other:hover {
     transform: translateY(-4px);
   }
 
-  .other:hover::before {
-    opacity: 1;
-  }
 
   .other__field {
     font-size: 0.78rem;

@@ -35,7 +35,7 @@ const schema = [
   schema={schema}
   breadcrumbs={[{ name: ind.name, path: `/industries/${ind.slug}/` }]}
 >
-  <PageHero eyebrow={ind.name}>
+  <PageHero back={{ href: '/services/', label: 'Services' }}>
     <Fragment slot="title">{ind.h1}{' '}<span class="serif red">{ind.h1Accent}</span></Fragment>
     <p>{ind.lede}</p>
   </PageHero>
@@ -213,7 +213,7 @@ const schema = [
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(2.4rem, 4vw, 3.4rem);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     line-height: 1;
   }
 

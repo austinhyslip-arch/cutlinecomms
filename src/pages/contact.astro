@@ -15,7 +15,7 @@ const helpful = [
   description="Book a 30-minute call or email Austin Hyslip at Cutline Communications about messaging and website work for your healthcare or fintech company."
   breadcrumbs={[{ name: 'Contact', path: '/contact/' }]}
 >
-  <PageHero eyebrow="Contact">
+  <PageHero>
     <Fragment slot="title">Let's <span class="serif red">talk.</span></Fragment>
     <p>
       The quickest way to start is a 30-minute call. Pick a time that works for you. If you'd rather write first, email
@@ -25,7 +25,7 @@ const helpful = [
 
   <section class="section contact">
     <div class="wrap contact__grid">
-      <a class="mail" href={site.booking.url} data-book data-spotlight data-reveal>
+      <a class="mail" href={site.booking.url} data-book data-reveal>
         <span class="mail__label">Book a call</span>
         <span class="mail__address">Grab {site.booking.minutes} minutes on my calendar.</span>
         <span class="mail__go" aria-hidden="true">→</span>
@@ -90,19 +90,7 @@ const helpful = [
     transition: transform 0.5s var(--ease);
   }
 
-  .mail::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.25), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
 
-  .mail:hover::before {
-    opacity: 1;
-  }
 
   .mail:hover {
     transform: translateY(-6px);

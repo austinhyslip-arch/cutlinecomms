@@ -42,7 +42,7 @@ const groups = sampleGroups
           <ul class:list={['grid', `grid--${g.items.filter((i) => !i.featured).length}`]}>
             {g.items.map((item, i) => (
               <li class:list={{ 'is-featured': item.featured }} data-reveal style={`--delay: ${i * 0.06}s`}>
-                <a class:list={['sample', { 'sample--site': item.image }]} href={item.url} target="_blank" rel="noopener" data-spotlight>
+                <a class:list={['sample', { 'sample--site': item.image }]} href={item.url} target="_blank" rel="noopener">
                   {item.image && (
                     <span class="browser" aria-hidden="true">
                       <span class="browser__bar">
@@ -147,23 +147,11 @@ const groups = sampleGroups
     transition: transform 0.5s var(--ease);
   }
 
-  .sample::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.22), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
 
   .sample:hover {
     transform: translateY(-4px);
   }
 
-  .sample:hover::before {
-    opacity: 1;
-  }
 
   .is-featured .sample {
     background: var(--paper);

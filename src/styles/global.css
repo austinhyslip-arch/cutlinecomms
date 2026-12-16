@@ -1,4 +1,7 @@
 @import '@fontsource-variable/inter';
+/* Headline face: Atkinson Hyperlegible Next, made by the Braille Institute for legibility. Picked by Austin, December 2026. */
+@import '@fontsource/atkinson-hyperlegible-next/700.css';
+@import '@fontsource/atkinson-hyperlegible-next/800.css';
 
 /* ---------- Tokens ---------- */
 :root {
@@ -17,12 +20,12 @@
   --line: rgb(255 255 255 / 0.12);
   --line-dark: rgb(24 25 30 / 0.14);
 
-  --font-display: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Atkinson Hyperlegible Next', 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
 
   --radius-s: 10px;
-  --radius-m: 18px;
-  --radius-l: 28px;
+  --radius-m: 12px;
+  --radius-l: 16px;
 
   --wrap: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -92,9 +95,10 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   margin: 0;
+  text-wrap: balance;
 }
 
 p {
@@ -154,11 +158,11 @@ p {
 }
 
 .display-xl {
-  font-size: clamp(3.1rem, 10.5vw, 9.5rem);
+  font-size: clamp(3rem, 8vw, 6rem);
 }
 
 .display-l {
-  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-size: clamp(2.5rem, 6vw, 5rem);
 }
 
 .display-m {
@@ -180,12 +184,13 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 26px;
-  border-radius: 999px;
+  padding: 16px 24px;
+  border-radius: 8px;
   background: var(--bg);
   color: var(--fg);
-  font-weight: 600;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
   text-decoration: none;
   overflow: hidden;
   isolation: isolate;
@@ -255,9 +260,28 @@ p {
 }
 
 .section-head {
+  position: relative;
   display: grid;
   gap: 24px;
+  padding-block-start: clamp(28px, 3vw, 40px);
+  border-block-start: 1px solid var(--line);
   margin-block-end: clamp(48px, 7vw, 88px);
+}
+
+/* The logo's cut line, reused as the one signature on every section heading:
+   a short red stroke on the rule that runs past its left end, the way the logo's line overhangs the word. */
+.section-head::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-start: -14px;
+  inline-size: 88px;
+  block-size: 3px;
+  background: var(--red);
+}
+
+.section--paper .section-head {
+  border-block-start-color: var(--line-dark);
 }
 
 @media (min-width: 900px) {

@@ -35,7 +35,7 @@ const schema = [
         {
           templates.map((t, i) => (
             <li data-reveal style={`--delay: ${i * 0.06}s`}>
-              <a class="tpl-card" href={`/templates/${t.slug}/`} data-spotlight>
+              <a class="tpl-card" href={`/templates/${t.slug}/`}>
                 <span class="tpl-card__doc" aria-hidden="true">
                   <span />
                   <span />
@@ -83,23 +83,11 @@ const schema = [
     transition: transform 0.5s var(--ease);
   }
 
-  .tpl-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
 
   .tpl-card:hover {
     transform: translateY(-4px);
   }
 
-  .tpl-card:hover::before {
-    opacity: 1;
-  }
 
   /* A tiny drawn document, so each card has a visual without a stock image. */
   .tpl-card__doc {

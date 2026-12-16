@@ -96,15 +96,6 @@ if (header) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-// Spotlight that follows the pointer on cards with [data-spotlight]
-document.querySelectorAll('[data-spotlight]').forEach((card) => {
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
-});
-
 // Booking pop-up. Links with [data-book] point at the Google booking page, so they still work without
 // JavaScript. With it, they open the site's own pop-up and load the calendar inside it on first open.
 const bookDialog = document.querySelector('[data-book-dialog]');

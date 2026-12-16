@@ -32,10 +32,10 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <!-- Hero -->
   <section class="hero grain">
     <div class="wrap hero__grid">
+      <h1 class="display-xl hero__title" data-reveal style="--delay: 0.08s">
+        Clear stories for <span class="serif red">complicated</span> companies.
+      </h1>
       <div class="hero__copy">
-        <h1 class="display-xl" data-reveal style="--delay: 0.08s">
-          Clear stories for <span class="serif red">complicated</span> companies.
-        </h1>
         <p class="lede" data-reveal style="--delay: 0.16s">
           I work with AI companies in healthcare and finance that have a strong product and a story that hasn't caught
           up yet. I build the messaging that tells that story clearly, then turn it into the website and content that carry it.
@@ -68,7 +68,6 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
         <Headshot tilt caption="Austin Hyslip, founder of Cutline Communications. This line is a cutline." />
       </div>
       <div class="why__copy">
-      <p class="eyebrow" data-reveal>Why “Cutline”</p>
       <p class="why__text" data-reveal style="--delay: 0.08s">
         In a newsroom, the <span class="why__cut">cutline</span> is the short caption under a photo. It's often the first
         thing people read and sometimes the only thing. <span class="why__dim">I think about company messaging the same way.
@@ -109,7 +108,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <section class="section services">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-l" data-reveal>What I can <span class="serif red">help</span> with.</h2>
+        <h2 class="display-l" data-reveal>What I can help with.</h2>
         <p class="lede" data-reveal style="--delay: 0.08s">
           I work as an independent communications consultant, so you can bring me in for one piece or for all of it.
           Most projects start with the first one, because everything else gets easier once the story is clear.
@@ -139,7 +138,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <section class="section home-inds">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-l" data-reveal>Where I know the <span class="serif red">ground.</span></h2>
+        <h2 class="display-l" data-reveal>Where I know the ground.</h2>
         <p class="lede" data-reveal style="--delay: 0.08s">
           I've spent the last several years in healthcare and finance, mostly at companies building AI.
         </p>
@@ -162,7 +161,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <section class="section work-preview">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-l" data-reveal>Selected <span class="serif">work.</span></h2>
+        <h2 class="display-l" data-reveal>Selected work.</h2>
         <div class="section-head__end" data-reveal style="--delay: 0.08s">
           <a class="btn btn--ghost" href="/work/">All case studies <span class="arrow" aria-hidden="true">→</span></a>
         </div>
@@ -170,7 +169,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
       <div class="cards">
         {
           featured.map((f, i) => (
-            <a class="card" href={`/work/${f.slug}/`} data-spotlight data-reveal style={`--delay: ${i * 0.08}s`}>
+            <a class="card" href={`/work/${f.slug}/`} data-reveal style={`--delay: ${i * 0.08}s`}>
               <span class="card__field">{f.field}</span>
               <span class="card__stat">{f.stat}</span>
               <span class="card__note">{f.note}</span>
@@ -188,7 +187,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <section class="section section--paper notes">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-l" data-reveal>Straight <span class="serif">answers.</span></h2>
+        <h2 class="display-l" data-reveal>Straight answers.</h2>
         <div class="notes__actions section-head__end" data-reveal style="--delay: 0.08s">
           <a class="btn btn--ghost notes__btn" href="/insights/">All insights <span class="arrow" aria-hidden="true">→</span></a>
           <a class="notes__free" href="/templates/">Free templates</a>
@@ -255,17 +254,14 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     flex-direction: column;
     gap: 12px;
     block-size: 100%;
-    padding: 28px;
-    border-radius: var(--radius-l);
-    background: var(--white);
-    box-shadow: inset 0 0 0 1px var(--line-dark);
+    padding-block: 24px 4px;
+    border-block-start: 2px solid var(--ink);
     color: var(--ink);
     text-decoration: none;
-    transition: transform 0.5s var(--ease);
   }
 
-  .note:hover {
-    transform: translateY(-4px);
+  .note:hover .note__title {
+    color: var(--red-deep);
   }
 
   .note__meta {
@@ -276,10 +272,11 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
 
   .note__title {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.35rem;
+    font-weight: 800;
+    font-size: clamp(1.45rem, 2vw, 1.75rem);
     letter-spacing: -0.02em;
-    line-height: 1.2;
+    line-height: 1.15;
+    transition: color 0.3s var(--ease);
   }
 
   .note__dek {
@@ -306,13 +303,26 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   .hero__grid {
     position: relative;
     display: grid;
-    gap: clamp(56px, 7vw, 80px);
+    gap: clamp(40px, 5vw, 64px) clamp(56px, 7vw, 96px);
     align-items: center;
   }
 
+  /* Headline and intro stack on the left; the edit card sits in the space beside them. */
   @media (min-width: 1040px) {
     .hero__grid {
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+      align-items: start;
+    }
+
+    .hero__title,
+    .hero__copy {
+      grid-column: 1;
+    }
+
+    .edit {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
     }
   }
 
@@ -322,7 +332,8 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-size: clamp(3rem, 7.4vw, 6rem);
+    max-inline-size: 15ch;
   }
 
   .hero__actions {
@@ -335,7 +346,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   /* The edit card */
   .edit {
     margin: 0;
-    transform: rotate(2deg);
+    transform: rotate(1.5deg);
   }
 
   .edit__card {
@@ -384,7 +395,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.03em;
-    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
     line-height: 1.08;
     opacity: 0;
     transform: translateY(10px);
@@ -488,8 +499,8 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   .stat__num {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(3rem, 4.6vw, 4.6rem);
-    letter-spacing: -0.05em;
+    font-size: clamp(3.4rem, 5.6vw, 5.6rem);
+    letter-spacing: -0.04em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
@@ -563,7 +574,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(1.7rem, 4.2vw, 3.4rem);
-    letter-spacing: -0.045em;
+    letter-spacing: -0.03em;
     line-height: 1;
     transition: transform 0.5s var(--ease);
   }
@@ -635,24 +646,29 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     padding: clamp(28px, 4vw, 44px);
     padding-inline-end: 96px;
     border-radius: var(--radius-l);
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgb(232 73 45 / 0.22), transparent 60%),
-      var(--ink-2);
+    background: var(--ink-2);
     box-shadow: inset 0 0 0 1px var(--line);
     text-decoration: none;
     overflow: hidden;
-    transition: transform 0.5s var(--ease), background 0.5s var(--ease);
+    transition: background 0.4s var(--ease), color 0.4s var(--ease);
   }
 
-  .home-ind:hover {
-    transform: translateY(-6px);
+  .home-ind:hover,
+  .home-ind:focus-visible {
+    background: var(--red);
+    color: var(--ink);
+  }
+
+  .home-ind:hover .home-ind__card,
+  .home-ind:focus-visible .home-ind__card {
+    color: var(--ink);
   }
 
   .home-ind__name {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(2.4rem, 5vw, 4.2rem);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.035em;
     line-height: 0.95;
   }
 
@@ -678,7 +694,8 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   }
 
   .home-ind:hover .home-ind__arrow {
-    background: var(--red);
+    background: var(--ink);
+    color: var(--paper);
     transform: rotate(-45deg);
   }
 
@@ -690,7 +707,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   .cards {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 48px clamp(24px, 3vw, 40px);
   }
 
   @media (min-width: 760px) {
@@ -700,37 +717,26 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   }
 
   .card {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    min-block-size: 360px;
-    padding: 32px;
-    border-radius: var(--radius-l);
-    background: var(--ink-2);
-    box-shadow: inset 0 0 0 1px var(--line);
+    min-block-size: 320px;
+    padding-block: 24px 4px;
+    border-block-start: 2px solid var(--paper);
     text-decoration: none;
-    overflow: hidden;
-    isolation: isolate;
-    transition: transform 0.5s var(--ease);
   }
 
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.3), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
+  .card__stat,
+  .card__company span {
+    transition: transform 0.4s var(--ease);
   }
 
-  .card:hover {
-    transform: translateY(-6px);
+  .card:hover .card__stat {
+    transform: translateX(6px);
   }
 
-  .card:hover::before {
-    opacity: 1;
+  .card:hover .card__company {
+    color: var(--red);
   }
 
   .card__field {
@@ -745,8 +751,8 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     padding-block-start: 48px;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(4rem, 7vw, 5.8rem);
-    letter-spacing: -0.06em;
+    font-size: clamp(4rem, 7vw, 6rem);
+    letter-spacing: -0.04em;
     line-height: 0.9;
     color: var(--red);
   }

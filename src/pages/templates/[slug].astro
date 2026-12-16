@@ -45,7 +45,7 @@ const schema = [
     { name: t.name, path },
   ]}
 >
-  <PageHero eyebrow="Free template">
+  <PageHero back={{ href: '/templates/', label: 'All free templates' }}>
     <Fragment slot="title">{t.h1}{' '}<span class="serif red">{t.h1Accent}</span></Fragment>
     <p>{t.lede}</p>
   </PageHero>

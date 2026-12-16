@@ -40,7 +40,7 @@ const schema = [
         {
           posts.map((p, i) => (
             <li data-reveal style={`--delay: ${(i % 2) * 0.06}s`}>
-              <a class="post" href={`/insights/${p.id}/`} data-spotlight>
+              <a class="post" href={`/insights/${p.id}/`}>
                 <span class="post__meta">
                   <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time> ·{' '}
                   {readMinutes(p.body)} min read
@@ -98,23 +98,11 @@ const schema = [
     transition: transform 0.5s var(--ease);
   }
 
-  .post::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgb(232 73 45 / 0.25), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
 
   .post:hover {
     transform: translateY(-4px);
   }
 
-  .post:hover::before {
-    opacity: 1;
-  }
 
   .post__meta {
     font-size: 0.9rem;
