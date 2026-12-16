@@ -10,11 +10,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer grain">
   <div class="wrap">
     <div class="site-footer__top">
-      <p class="site-footer__ask">Have a story that isn't landing yet?</p>
-      <div class="site-footer__reach">
-        <a class="site-footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="site-footer__book" href={site.booking.url} data-book>Or book a {site.booking.minutes}-minute call <span aria-hidden="true">→</span></a>
-      </div>
+      <a class="site-footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
 
     <a href="/" class="site-footer__mark" aria-label="Cutline Communications, home">
@@ -57,15 +53,6 @@ const year = new Date().getFullYear();
     gap: 16px 40px;
   }
 
-  .site-footer__ask {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-    letter-spacing: -0.02em;
-    max-inline-size: 18ch;
-    line-height: 1.1;
-  }
-
   .site-footer__mail {
     font-size: clamp(1.1rem, 2.2vw, 1.5rem);
     font-weight: 500;
@@ -73,22 +60,6 @@ const year = new Date().getFullYear();
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
     overflow-wrap: anywhere;
-  }
-
-  .site-footer__reach {
-    display: grid;
-    gap: 10px;
-    justify-items: start;
-  }
-
-  .site-footer__book {
-    font-weight: 600;
-    color: var(--muted);
-    text-decoration: none;
-  }
-
-  .site-footer__book:hover {
-    color: var(--red);
   }
 
   .site-footer__mail:hover {

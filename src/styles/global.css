@@ -1,5 +1,4 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource/instrument-serif/400-italic.css';
 
 /* ---------- Tokens ---------- */
 :root {
@@ -20,7 +19,6 @@
 
   --font-display: 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
 
   --radius-s: 10px;
   --radius-m: 18px;
@@ -101,6 +99,7 @@ h4 {
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 .wrap {
@@ -124,11 +123,9 @@ p {
   inset-block-start: 16px;
 }
 
+/* Accent words in headlines. Upright, same face as the headline: color does the work, never italics. */
 .serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-style: normal;
 }
 
 .red {
@@ -268,6 +265,11 @@ p {
     grid-template-columns: 1.3fr 1fr;
     align-items: end;
     gap: 64px;
+  }
+
+  /* When the right column holds only buttons, line them up with the right edge instead of floating mid-row. */
+  .section-head__end {
+    justify-self: end;
   }
 }
 

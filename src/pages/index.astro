@@ -1,16 +1,16 @@
 ---
 import Testimonial from '../components/Testimonial.astro';
 import Base from '../layouts/Base.astro';
-import Marquee from '../components/Marquee.astro';
+import ProofBand from '../components/ProofBand.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Headshot from '../components/Headshot.astro';
 import { services } from '../data/services.js';
 import { site } from '../data/site.js';
 import { industries } from '../data/industries.js';
 import { getCollection } from 'astro:content';
-import { readMinutes } from '../data/insights.js';
 
-const ticker = ['Messaging that matters', 'Message houses', 'ICP work', 'Brand stories', 'Custom websites', 'Executive writing', 'Sales stories'];
+// HeartSciences was a client; the other three were in-house roles. Keep the label honest about that.
+const workedAt = ['Ferrum Health', 'HeartSciences', 'Feedzai', 'Arvest Bank'];
 
 const stats = [
   { count: 80, prefix: '$', suffix: 'M+', label: 'in business impact from executive visibility and integrated campaigns' },
@@ -24,15 +24,13 @@ const featured = [
   { slug: 'feedzai', company: 'Feedzai', field: 'Fintech and AI', stat: '150%+', note: 'more global media coverage in about six months' },
   { slug: 'arvest-bank', company: 'Arvest Bank', field: 'Banking', stat: '67%', note: 'more earned media for a $26B bank' },
 ];
+const serviceTitle = (id) => services.find((s) => s.id === id)?.title;
 const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.data.date).slice(0, 3);
 ---
 
 <Base>
   <!-- Hero -->
   <section class="hero grain">
-    <div class="hero__blob hero__blob--a" aria-hidden="true"></div>
-    <div class="hero__blob hero__blob--b" aria-hidden="true"></div>
-
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <h1 class="display-xl" data-reveal style="--delay: 0.08s">
@@ -61,7 +59,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     </div>
   </section>
 
-  <Marquee label="What I do" items={ticker} />
+  <ProofBand label="Where I've done this work" items={workedAt} />
 
   <!-- Why Cutline -->
   <section class="section why">
@@ -94,7 +92,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
           stats.map((s, i) => (
             <li class="stat" data-reveal style={`--delay: ${i * 0.08}s`}>
               <span class="stat__num" data-count={s.count} data-prefix={s.prefix} data-suffix={s.suffix}>
-                {s.prefix}{s.count}{s.suffix}
+                {s.prefix}{s.count.toLocaleString('en-US')}{s.suffix}
               </span>
               <span class="stat__label">{s.label}</span>
             </li>
@@ -165,7 +163,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 class="display-l" data-reveal>Selected <span class="serif">work.</span></h2>
-        <div data-reveal style="--delay: 0.08s">
+        <div class="section-head__end" data-reveal style="--delay: 0.08s">
           <a class="btn btn--ghost" href="/work/">All case studies <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -191,7 +189,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 class="display-l" data-reveal>Straight <span class="serif">answers.</span></h2>
-        <div class="notes__actions" data-reveal style="--delay: 0.08s">
+        <div class="notes__actions section-head__end" data-reveal style="--delay: 0.08s">
           <a class="btn btn--ghost notes__btn" href="/insights/">All insights <span class="arrow" aria-hidden="true">→</span></a>
           <a class="notes__free" href="/templates/">Free templates</a>
         </div>
@@ -201,7 +199,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
           latest.map((p, i) => (
             <li data-reveal style={`--delay: ${i * 0.08}s`}>
               <a class="note" href={`/insights/${p.id}/`}>
-                <span class="note__meta">{readMinutes(p.body)} min read</span>
+                <span class="note__meta">{serviceTitle(p.data.service)}</span>
                 <span class="note__title">{p.data.title}</span>
                 <span class="note__dek">{p.data.dek}</span>
                 <span class="note__go">
@@ -305,43 +303,6 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
     padding-block: clamp(108px, 11vw, 132px) clamp(90px, 10vw, 140px);
   }
 
-  .hero__blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    pointer-events: none;
-  }
-
-  .hero__blob--a {
-    inline-size: min(60vw, 720px);
-    aspect-ratio: 1;
-    inset-block-start: -18%;
-    inset-inline-end: -12%;
-    background: radial-gradient(circle, rgb(232 73 45 / 0.42), transparent 65%);
-    animation: float-a 16s ease-in-out infinite alternate;
-  }
-
-  .hero__blob--b {
-    inline-size: min(50vw, 560px);
-    aspect-ratio: 1;
-    inset-block-end: -30%;
-    inset-inline-start: -14%;
-    background: radial-gradient(circle, rgb(124 92 255 / 0.24), transparent 65%);
-    animation: float-b 20s ease-in-out infinite alternate;
-  }
-
-  @keyframes float-a {
-    to {
-      transform: translate(-10%, 14%) scale(1.15);
-    }
-  }
-
-  @keyframes float-b {
-    to {
-      transform: translate(14%, -10%) scale(1.1);
-    }
-  }
-
   .hero__grid {
     position: relative;
     display: grid;
@@ -361,7 +322,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 8.4vw, 7.6rem);
+    font-size: clamp(3rem, 6vw, 5.5rem);
   }
 
   .hero__actions {
@@ -420,6 +381,9 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
 
   .edit__after {
     margin-block-start: 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
     font-size: clamp(1.9rem, 3.4vw, 2.75rem);
     line-height: 1.08;
     opacity: 0;
@@ -524,8 +488,8 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   .stat__num {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(3.4rem, 6vw, 5.2rem);
-    letter-spacing: -0.06em;
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
+    letter-spacing: -0.05em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }

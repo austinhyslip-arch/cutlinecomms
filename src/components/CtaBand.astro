@@ -22,10 +22,8 @@ const { heading = 'Tell me what you’re trying to say.' } = Astro.props;
 
 <style>
   .cta {
-    background:
-      radial-gradient(60% 80% at 85% 20%, rgb(232 73 45 / 0.25), transparent 70%),
-      radial-gradient(50% 70% at 10% 90%, rgb(124 92 255 / 0.18), transparent 70%),
-      var(--ink);
+    background: var(--ink);
+    border-block-start: 1px solid var(--line);
     text-align: center;
   }
 

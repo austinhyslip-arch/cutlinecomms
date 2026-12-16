@@ -71,8 +71,10 @@ Built with Astro as a fully static site. Hosted on Cloudflare Pages, where the d
   is added, list it on `/cookies/` and update its date.
 - `/privacy/`, `/accessibility/`, `/terms/` and `/cookies/` share `src/components/LegalPage.astro`. Their "last updated" dates live in
   `src/data/legal.js`. If a tracking script, host or form is added or removed, update the privacy page and its date.
-- The homepage ticker has a pause button for keyboard and touch users. The accessibility statement mentions it, so
-  keep it.
+- Design rules from the Impeccable review (Dec 2026): no italics anywhere (accent words are upright, in red), no glowing
+  color blobs, nothing that scrolls or moves on its own (the accessibility statement says so). The red band under the
+  homepage hero (`ProofBand.astro`) names where Austin did the work; HeartSciences was a client and the rest were
+  in-house roles, so never label it "clients". Impeccable lives in `.claude/skills/impeccable/`.
 - IndexNow: `public/b692f73b54944d269ca48907bbccc101.txt` is the key file. Keep it. After a deploy that adds or changes
   pages, run `npm run indexnow` to tell Bing about every URL in the live sitemap.
 
