@@ -7,6 +7,11 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/austin-hyslip',
   // Cutline's company page. The personal profile above is Austin's.
   linkedinCompany: 'https://www.linkedin.com/company/cutline-comms',
+  // Directory profiles. Only Austin's own listings: the plain "cutline-communications" pages on
+  // Clutch and Crunchbase belong to an unrelated company, so never link those.
+  clutch: 'https://clutch.co/profile/cutline-communications-0',
+  crunchbase: 'https://www.crunchbase.com/organization/cutline-communications-llc',
+  contra: 'https://contra.com/austin_hyslip_kje67lf5',
   location: 'Remote, based in the U.S.',
   // Google Calendar booking page. `url` is the public link (used when JavaScript is off or the pop-up can't load).
   // `embed` is the same page in Google's embeddable form, shown inside the site's own pop-up.
