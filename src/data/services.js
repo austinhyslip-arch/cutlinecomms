@@ -34,7 +34,7 @@ export const services = [
       },
       {
         q: 'What is ICP work?',
-        a: "ICP stands for ideal customer profile. It's the work of defining who actually buys from you, who makes the decision and what each of them needs to hear. Good messaging starts here, because you can't write for everyone at once. ICP work starts at $3,500.",
+        a: "ICP stands for ideal customer profile. It's the work of figuring out who buys from you and who makes the final call. Then you work out what each of them needs to hear. Good messaging starts here, because you can't write for everyone at once. ICP work starts at $3,500.",
       },
       {
         q: 'How long does messaging work take?',
@@ -180,7 +180,7 @@ export const services = [
     title: 'Content and executive writing',
     from: 'From $200',
     intro:
-      "Once the message is clear, content is how people actually hear it. I write the blog posts and executive articles, plus the releases and LinkedIn posts that keep a company visible. I write the press release, and your team or agency handles outreach.",
+      "Once the message is clear, content is how people actually hear it. I write blog posts and executive articles, plus the releases and LinkedIn posts that keep a company visible. For press, I write the release and your team or agency handles outreach.",
     includes: [
       'Blog posts and customer stories',
       'Ghostwritten executive articles and op-eds',

@@ -28,15 +28,15 @@ That's the number you came for. Here's the part most pricing pages skip.
 
 > You're not paying for the writing. You're paying for someone who can tell you whether you have news at all.
 
-## What each price actually gets you
+## What each price gets you
 
-| Option | Typical writing cost | What you're really getting |
+| Option | Typical writing cost | What you're getting |
 | --- | --- | --- |
 | Write it yourself with AI | $0 | A release that sounds like every other AI release |
 | Gig marketplaces | From about $5 | Speed, and not much judgment |
 | Freelance writers | $100 to $500 is common, up to about $1,000 | Depends entirely on who you hire |
 | PR agencies | Usually bundled into a retainer | Writing plus pitching, at agency prices |
-| Cutline | From $750 | Ten years of doing this, writing and edits included, no pitching |
+| Cutline | From $750 | Ten years of doing this. Writing and edits included, no pitching. |
 
 The freelance ranges come from industry guides like [Prowly's](https://prowly.com/magazine/press-release-cost/), not a formal survey. Treat them as a rough map. Nobody tracks this market carefully, which is part of why it's so confusing.
 
@@ -109,4 +109,4 @@ If that sounds like what you need, [press release writing from Cutline](/service
 
 ## The bottom line
 
-Pay for judgment, not word count. A $750 release that's actually news will beat a $50 release about nothing every single time, and it's not close.
+Pay for judgment, not word count. A $750 release that's news will beat a $50 release about nothing every single time, and it's not close.

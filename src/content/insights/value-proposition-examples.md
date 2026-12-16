@@ -1,7 +1,7 @@
 ---
 title: Value proposition examples for healthcare AI and fintech companies
 seoTitle: Value Proposition Examples for Healthcare AI | Cutline
-description: What a value proposition is, how it differs from a positioning statement, and before and after examples for made-up healthcare AI and fintech companies.
+description: What a value proposition is and how it differs from a positioning statement, with before and after examples for made-up healthcare AI and fintech companies.
 dek: Most value propositions describe the product. The good ones describe the buyer's week after the problem is gone.
 date: 2026-12-15
 service: messaging

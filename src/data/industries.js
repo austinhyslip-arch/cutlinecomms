@@ -6,7 +6,7 @@ export const industries = [
     faqTitle: 'Healthcare AI questions',
     title: 'Healthcare AI Marketing and Communications | Cutline',
     description:
-      'Messaging, ICP work and custom websites for healthcare AI companies that sell to health systems. From Austin Hyslip, former Director of Communications at Ferrum Health.',
+      'Messaging and custom websites for healthcare AI companies that sell to health systems. From Austin Hyslip, former Director of Communications at Ferrum Health.',
     h1: 'Healthcare marketing and communications for AI',
     h1Accent: 'companies.',
     lede:
@@ -69,7 +69,7 @@ export const industries = [
     faqTitle: 'Fintech and banking questions',
     title: 'Fintech Marketing and Communications | Cutline',
     description:
-      'Messaging, brand storytelling and executive writing for fintech companies and banks. From Austin Hyslip, former Global PR Manager at Feedzai.',
+      'Messaging and executive writing for fintech companies and banks. From Austin Hyslip, former Global PR Manager at Feedzai.',
     h1: 'Marketing and communications for fintech and banking',
     h1Accent: 'companies.',
     lede:

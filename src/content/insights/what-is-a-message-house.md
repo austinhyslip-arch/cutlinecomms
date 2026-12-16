@@ -1,7 +1,7 @@
 ---
 title: What is a message house? A simple template you can steal
 seoTitle: What Is a Message House? Simple Template | Cutline
-description: A message house is a one-page framework for your core message, its pillars and the proof under each. Here's a simple template and a worked example.
+description: A message house is a one-page framework for your core message and the pillars and proof that hold it up. Here's a simple template and a worked example.
 dek: If your team can't explain what you do the same way twice, you don't have a message. You have a collection of opinions.
 date: 2026-12-14
 service: messaging

@@ -1,7 +1,7 @@
 ---
 title: How to write a positioning statement, with a template
 seoTitle: How to Write a Positioning Statement (Template) | Cutline
-description: A positioning statement tells your team who you're for and why you're different. Here's a fill-in template, a worked example and the mistakes to avoid.
+description: A positioning statement tells your team who you're for and why you're different. Here's a fill-in template with a worked example, plus the mistakes to avoid.
 dek: Your customers will never read your positioning statement. That's exactly why so many companies write a vague one.
 date: 2026-12-15
 service: messaging
