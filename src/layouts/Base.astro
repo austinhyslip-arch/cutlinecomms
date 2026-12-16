@@ -34,13 +34,16 @@ const graph = [
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${origin}/#org`,
     name: site.name,
-    alternateName: 'Cutline',
+    alternateName: ['Cutline', 'Cutline Comms'],
     url: `${origin}/`,
     logo: `${origin}/favicon.svg`,
     image: `${origin}/images/og.jpg`,
     email: site.email,
     description:
       'Communications consultancy for AI companies in healthcare and finance. Messaging, ICP work and brand storytelling, turned into custom websites and content.',
+    // Sets Cutline apart from other companies with a similar name.
+    disambiguatingDescription:
+      "Cutline Communications at cutlinecomms.com is Austin Hyslip's messaging and website consultancy for AI companies in healthcare and finance. Austin does the work himself. It isn't connected to any other company with a similar name.",
     founder: { '@id': `${origin}/#austin` },
     areaServed: { '@type': 'Country', name: 'United States' },
     knowsAbout: [
