@@ -13,10 +13,10 @@ import { getCollection } from 'astro:content';
 const workedAt = ['Ferrum Health', 'HeartSciences', 'Feedzai', 'Arvest Bank'];
 
 const stats = [
-  { count: 80, prefix: '$', suffix: 'M+', label: 'in business impact from executive visibility and integrated campaigns' },
+  { count: 2, suffix: 'x', label: 'ARR at Ferrum during a go-to-market shift I helped lead' },
   { count: 1500, label: 'blog followers at Ferrum Health, grown from zero at a 31% engagement rate' },
   { count: 8, suffix: 'x', label: 'more monthly MQLs at Ferrum Health, going from 10 to 80+' },
-  { count: 2, suffix: 'x', label: 'ARR at Ferrum during a go-to-market shift I helped lead' },
+  { count: 80, prefix: '$', suffix: 'M+', label: 'in business impact from executive visibility and integrated campaigns' },
 ];
 
 const featured = [
@@ -138,7 +138,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <section class="section home-inds">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-l" data-reveal>Where I know the ground.</h2>
+        <h2 class="display-l" data-reveal>The markets I know.</h2>
         <p class="lede" data-reveal style="--delay: 0.08s">
           I've spent the last several years in healthcare and finance, mostly at companies building AI.
         </p>
@@ -187,7 +187,7 @@ const latest = (await getCollection('insights')).sort((a, b) => b.data.date - a.
   <section class="section section--paper notes">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="display-l" data-reveal>Straight answers.</h2>
+        <h2 class="display-l" data-reveal>Notes on messaging.</h2>
         <div class="notes__actions section-head__end" data-reveal style="--delay: 0.08s">
           <a class="btn btn--ghost notes__btn" href="/insights/">All insights <span class="arrow" aria-hidden="true">→</span></a>
           <a class="notes__free" href="/templates/">Free templates</a>

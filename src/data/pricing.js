@@ -76,7 +76,7 @@ export const pricing = [
         price: 11000,
         turnaround: '6 to 8 weeks',
         featured: 'Most complete',
-        body: 'A site built from scratch with the messaging written in. Up to 6 pages, hands free for you with reviews at key points.',
+        body: 'A site built from scratch with the messaging written in. Up to 6 pages. You review at a few key points and I handle the rest.',
       },
       {
         id: 'extra-page',

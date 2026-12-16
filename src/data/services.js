@@ -86,7 +86,7 @@ export const services = [
       },
     ],
     num: '02',
-    title: 'Brand and storytelling',
+    title: 'Brand story and voice',
     from: 'From $5,000',
     intro:
       "A brand is mostly the story people repeat about you. I help you find that story and give it a voice your whole team can use, whether they're writing a LinkedIn post or a board update.",
@@ -131,10 +131,10 @@ export const services = [
       },
     ],
     num: '03',
-    title: 'Websites and messaging',
+    title: 'Websites',
     from: 'From $2,000',
     intro:
-      "Your website is usually where a buyer decides whether they get it. I write the messaging and build the site myself with custom code, not a template. You stay hands free and step in to review at the points that matter.",
+      "Your website is usually where a buyer decides whether they get it. I write the messaging and build the site myself with custom code, not a template. You review at a few key points and I handle the rest.",
     includes: [
       'Messaging and copy for every page',
       'A custom site built with hand-written HTML and CSS',
