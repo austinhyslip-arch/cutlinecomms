@@ -17,11 +17,12 @@ export const services = [
         "Your value proposition is written for the buyer. It says what changes for them when they pick you, in words they'd use themselves. It's what goes on your homepage and into the first minute of a sales call.",
         "Your positioning statement is written for your team. It names who you're for and what makes you different from the other options they're weighing. Customers never see it, but it's what everyone checks their work against.",
         'Getting those two right is most of what brand positioning means in practice. If you want to see how they fit with everything else, here is <a href="/insights/what-is-a-message-house/">how a message house works</a>.',
+        'If you want to start on your own first, there is a free <a href="/templates/message-house-template/">message house template</a> you can fill in.',
       ],
     },
     description:
       'Messaging and positioning for AI companies in healthcare and finance. ICP work starts at $3,500 and a message house at $4,000.',
-    h1: 'Messaging and positioning for healthcare and fintech',
+    h1: 'Positioning and messaging consultant for healthcare and fintech',
     h1Accent: 'companies.',
     pricingIds: ['icp', 'message-house', 'messaging-sprint'],
     samples: [],
@@ -89,7 +90,7 @@ export const services = [
     title: 'Brand story and voice',
     from: 'From $5,000',
     intro:
-      "A brand is mostly the story people repeat about you. I help you find that story and give it a voice your whole team can use, whether they're writing a LinkedIn post or a board update.",
+      "Brand messaging starts with the story people repeat about you. I help you find that story and give it a voice your whole team can use, whether they're writing a LinkedIn post or a board update.",
     includes: [
       'Your brand story, written down',
       'Voice and tone guide with real examples',
@@ -106,8 +107,8 @@ export const services = [
     costsHeading: 'What a website costs.',
     description:
       'Custom websites with the messaging written in, for healthcare and fintech companies. Rebuilds start at $8,000 and new sites at $11,000.',
-    h1: 'Websites with the messaging built',
-    h1Accent: 'in.',
+    h1: 'Website copywriting and a custom site, built',
+    h1Accent: 'together.',
     pricingIds: ['homepage-refresh', 'site-remessage', 'site-rebuild', 'site-new', 'extra-page', 'care-plan'],
     samples: ['websites'],
     testimonials: ['heartsciences'],

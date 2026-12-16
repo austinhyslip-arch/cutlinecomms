@@ -70,7 +70,7 @@ export const industries = [
     title: 'Fintech Marketing and Communications Consultant | Cutline',
     description:
       'Messaging and executive writing for fintech companies and banks. From Austin Hyslip, former Global PR Manager at Feedzai.',
-    h1: 'Marketing and communications for fintech and banking',
+    h1: 'Fintech marketing and communications for banks and fintech',
     h1Accent: 'companies.',
     lede:
       "Fintech buyers hear big claims every day. I help fintech companies and banks build messaging that's specific and easy to believe, then carry it into the website and content.",
