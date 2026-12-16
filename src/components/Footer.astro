@@ -23,7 +23,8 @@ const year = new Date().getFullYear();
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/templates/">Free templates</a></li>
         {industries.map((ind) => <li><a href={`/industries/${ind.slug}/`}>{ind.name}</a></li>)}
-        <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.linkedinCompany} rel="noopener" target="_blank">Cutline on LinkedIn</a></li>
+        <li><a href={site.linkedin} rel="noopener" target="_blank">Austin on LinkedIn</a></li>
       </ul>
       <div class="site-footer__legal">
         <p>© {year} {site.name}. {site.location}</p>
