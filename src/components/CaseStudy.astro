@@ -20,7 +20,15 @@ const Label = full ? 'h2' : 'h3';
         <p class="case__meta">
           {c.field} <span aria-hidden="true">/</span> {c.years}
         </p>
-        <Heading class="display-l">{c.company}</Heading>
+        <Heading class="display-l">
+          {c.company}
+          {full && c.headline && (
+            <>
+              <span class="sr-only">: </span>
+              <span class="case__headline">{c.headline}</span>
+            </>
+          )}
+        </Heading>
         <p class="case__role">{c.role}</p>
       </div>
     </header>
@@ -38,6 +46,12 @@ const Label = full ? 'h2' : 'h3';
       <div data-reveal>
         <Label class="case__label">The situation</Label>
         <p class="case__situation">{c.situation}</p>
+        {full && c.story && (
+          <div class="case__story">
+            <h2 class="case__label">What changed</h2>
+            {c.story.map((p) => <p>{p}</p>)}
+          </div>
+        )}
         {!full && (
           <a class="btn btn--ghost case__more" href={`/work/${c.slug}/`}>
             Read the full {c.company} case study <span class="arrow" aria-hidden="true">→</span>
@@ -171,6 +185,31 @@ const Label = full ? 'h2' : 'h3';
   .case__situation {
     font-size: clamp(1.2rem, 1.8vw, 1.45rem);
     line-height: 1.5;
+  }
+
+  .case__headline {
+    display: block;
+    margin-block-start: 16px;
+    max-inline-size: 22ch;
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+
+  .case__story {
+    margin-block-start: 40px;
+  }
+
+  .case__story p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    max-inline-size: 60ch;
+  }
+
+  .case__story p + p {
+    margin-block-start: 16px;
   }
 
   .case__did {

@@ -49,8 +49,8 @@ const schema = [
   {industry && (
     <section class="wrap more-in">
       <p data-reveal>
-        More on how I work in this space:
-        <a href={`/industries/${industry.slug}/`}>communications for {industry.name.toLowerCase()}</a>.
+        More on how I work in this space:{' '}
+        <a href={`/industries/${industry.slug}/`}>communications for {industry.name.charAt(0).toLowerCase() + industry.name.slice(1)}</a>.
       </p>
     </section>
   )}
