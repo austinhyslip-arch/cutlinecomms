@@ -228,9 +228,10 @@ const schema = [
   }
 
   .prose :global(table) {
-    display: block;
+    display: table;
     inline-size: 100%;
-    overflow-x: auto;
+    overflow-wrap: break-word;
+    hyphens: auto;
     margin-block: 1.4em;
     border-collapse: collapse;
     font-size: 0.98rem;
@@ -249,6 +250,22 @@ const schema = [
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted-dark);
+  }
+
+  @media (max-width: 640px) {
+    .prose :global(table) {
+      font-size: 0.9rem;
+    }
+
+    .prose :global(th),
+    .prose :global(td) {
+      padding: 10px 7px;
+    }
+
+    .prose :global(th) {
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
   }
 
   /* A simple message house diagram, used inside an article. */

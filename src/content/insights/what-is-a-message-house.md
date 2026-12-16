@@ -76,7 +76,7 @@ Notice what's missing. There's no "AI-powered" or "end-to-end." There's no "next
 
 ## Message house vs. messaging framework
 
-"Messaging framework" is the umbrella term. It means any document that sets out what a company says and how it backs that up. A message house is one kind of [messaging framework](/services/messaging-and-positioning/), the one drawn like a house, and it's the one I use most because it fits on a page.
+"Messaging framework" is the umbrella term, and I cover the different kinds in my [guide to B2B messaging frameworks](/insights/messaging-framework-b2b/). It means any document that sets out what a company says and how it backs that up. A message house is one kind of [messaging framework](/services/messaging-and-positioning/), the one drawn like a house, and it's the one I use most because it fits on a page.
 
 Some teams use a longer brand messaging framework that adds a section for each audience, with its own proof and wording. Start with a message house when you need one story everyone can remember. Add the longer version once you're selling to several buyers who need different proof, and build it on top of the house instead of replacing it.
 
